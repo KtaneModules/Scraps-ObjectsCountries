@@ -1,7 +1,0 @@
-alright so the j
-
-LED not white & lit FRK:					Chungus, Swag, Awesome, Based, Balls, Fortnite, Epic
-LED not orange & even last digit of serial:	Based, Epic, Balls, Swag, Fortnite, Awesome, Chungus
-LED not green & serial & parallel port:		Epic, Chungus, Fortnite, Balls, Based, Swag, Awesome
-LED not red & at least 3 batteries:			Fortnite, Epic, Swag, Based, Chungus, Awesome, Balls
-Else:										Swag, Chungus, Balls, Based, Fortnite, Awesome, Epic
