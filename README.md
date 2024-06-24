@@ -2,4 +2,4 @@
 
 A project to display my evolution
 
-mewing in ohio
+mewing NOT in ohio >::3c
