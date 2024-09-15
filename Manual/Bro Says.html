@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1" />
+    <title>Bro Says — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css" />
+    <link rel="stylesheet" type="text/css" href="css/normalize.css" />
+    <link rel="stylesheet" type="text/css" href="css/main.css" />
+    <script src="js/ktane-utils.js"></script>
+    <!-- Remove the whole style tag if empty -->
+    <style>
+        /* Remove this if you do not have any tables */
+        .dark table,
+        table {
+            margin: 1em auto;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Bro Says</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Bro Says.svg" class="diagram" />
+                <h2>On the Subject of Bro Says</h2>
+                <p class="flavour-text">Bro moduled his friend.</p>
+                <p>
+                    On this module are two people having a conversation. The person on
+                    the left will be wearing an interactable shirt with a Simon Says
+                    layout on it, and will say something along the lines of “yeah so the
+                    expert told me to press this color/position” and the person on the
+                    right will respond either accurately or inaccurately. Additionally,
+                    one of the buttons will flash.
+                </p>
+                <p>
+                    In the appropriate order, press all of the buttons that have been
+                    pressed before pressing the button corresponding to the current
+                    conversation and flash. Each time a correct sequence is inputted,
+                    the conversation will change and a new button will flash after the
+                    previous button(s). Nothing will change if an incorrect button is
+                    pressed.
+                </p>
+                <table style="text-align: center; font-size: 14px; float: left">
+                    <tbody>
+                        <tr>
+                            <th colspan="3">
+                                Both Referring to the Same Button, and Said Button is Flashing
+                            </th>
+                            <th colspan="3">
+                                Both Referring to the Same Button, and Different Button is
+                                Flashing
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="width: 10%" rowspan="2">Left Referring To</th>
+                            <th colspan="2" style="border-bottom: hidden">
+                                Right Referring To
+                            </th>
+                            <th style="width: 10%" rowspan="2">Left Referring To</th>
+                            <th colspan="2" style="border-bottom: hidden">
+                                Right Referring To
+                            </th>
+                        </tr>
+                        <tr style="border-top: hidden">
+                            <th style="border-right: hidden">Color</th>
+                            <th style="border-left: hidden">Position</th>
+                            <th style="border-right: hidden">Color</th>
+                            <th style="border-left: hidden">Position</th>
+                        </tr>
+                        <tr>
+                            <th>Color</th>
+                            <td>Flashing Button</td>
+                            <td>Button 1 Position Clockwise</td>
+                            <th>Color</th>
+                            <td>Flashing Button</td>
+                            <td>Button Opposite of Button Referred To</td>
+                        </tr>
+                        <tr>
+                            <th>Position</th>
+                            <td>Button Opposite of Flashing Button</td>
+                            <td>Button 1 Position Counter-<br />clockwise</td>
+                            <th>Position</th>
+                            <td>Button Opposite of Flashing Button</td>
+                            <td>Button Referred To</td>
+                        </tr>
+                        <tr>
+                            <th colspan="3">
+                                Both Referring to Different Buttons, One Of Which Is Flashing
+                            </th>
+                            <th colspan="3">
+                                Both Referring to Different Buttons, Neither Of Which Are
+                                Flashing
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="width: 10%" rowspan="2">Button Matches</th>
+                            <th colspan="2" style="border-bottom: hidden">
+                                Other Referring To
+                            </th>
+                            <th style="width: 10%" rowspan="2">Left Referring To</th>
+                            <th colspan="2" style="border-bottom: hidden">
+                                Right Referring To
+                            </th>
+                        </tr>
+                        <tr style="border-top: hidden">
+                            <th style="border-right: hidden">Color</th>
+                            <th style="border-left: hidden">Position</th>
+                            <th style="border-right: hidden">Color</th>
+                            <th style="border-left: hidden">Position</th>
+                        </tr>
+                        <tr>
+                            <th>Left</th>
+                            <td>Left’s Button</td>
+                            <td>Right’s Button</td>
+                            <th>Color</th>
+                            <td>Flashing Button</td>
+                            <td>Left’s Button</td>
+                        </tr>
+                        <tr>
+                            <th>Right</th>
+                            <td>Flashing Button</td>
+                            <td>Button Referred To That Is Not Flashing</td>
+                            <th>Position</th>
+                            <td>Button Neither Referred To Nor Flashing</td>
+                            <td>Right’s Button</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+
+</html>
