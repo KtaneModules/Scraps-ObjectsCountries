@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Minecraft Mobs — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <!-- Remove the whole style tag if empty -->
+    <style>
+        /* Remove this if you do not have any tables */
+        .dark table, table {
+            margin: 1em auto;
+            border: none;
+        }
+
+        /* Remove this if you only have a single page */
+        .page-footer::before { content: 'Page '; }
+        .page-footer::after { content: ' of 5'; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Minecraft Mobs</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Minecraft Mobs.svg" class="diagram">
+                <h2>On the Subject of Minecraft Mobs</h2>
+                <p class="flavour-text">Your flavor text should go here.</p>
+                <p>This module features 4 buttons each featuring a mob (creature) from the video game <i>Minecraft</i>, 7 buttons which play audio, and a large button at the bottom saying “Bruh”. To solve, enter a sequence of button pushes based on the mobs shown, edgework, and audio played.</p>
+                <h3>Interacting with the Module</h3>
+                <p>4 to 7 of the sounds played by the audio buttons will be noises played by Minecraft mobs, and will not always be made by the mobs on the mob buttons. The rest of them will be the <u>Bruh Sound Effect #2</u> audio, and  will correspond to the button reading “Bruh” in the final sequence. Once any of the mob buttons or the “Bruh” button has been pressed, if 6 other non-audio buttons are pressed and the sequence is incorrect, a strike will be given out, and new mobs and audio will be generated. Pressing the third audio button from the top down will clear the sequence.<br>Mobs can appear in 3 or 4 different ways: Adult, Face, Spawn Egg, or Baby. Not every mob has a baby variant. Mobs are classified by behavior, as hostile, neutral, or passive, and by type (Animal, Undead, Water-based, Nether, Arthropod, and Illager). Appendix M0BS has a reference for every mob.
+                <h3>Special Mob Classification</h3>
+                The Iron Golem, a “utility mob”, is neutral if naturally spawned in villages. Snow Golems are passive. The Ender Dragon, Wither boss, jockeys (Chicken Jockeys/Spider Jockeys/Skeleton Horsemen AKA Skeleton Traps), Trader Llamas, unused and removed mobs, and mobs exclusive to Minecraft: Education Edition, Minecraft Earth, and Minecraft Dungeons do not make an appearance in this module.</p>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Minecraft Mobs</span>
+            </div>
+            <div class="page-content">
+                <h3>Section</h3>
+                <p>More info.</p>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Minecraft Mobs</span>
+            </div>
+            <div class="page-content">
+                <h2>Buttons to Press</h2>
+                <p>Each button has at least one place in the final sequence. The sequence is always 7 presses long. If more than one button claims a spot in the sequence, use a set of button priorities determined by the button numbers in reading order, and altered by the final condition of a certain table (the table of the top left button's number, in bold). <b>NOTE: THE BOLD CONDITIONS ONLY AFFECT THE PRIORITY SEQUENCE, AND NOT THE NUMBERING OF THE BUTTONS THEMSELVES.</b><br>Example: Numbering is 1243 in reading order, priority is 1243, condition: shift CCW, sequence 2314, button 1 and 3 claim spot 6, spot given to button 3.</p>
+                <p>If a button does not have a place in the sequence, replace the first occurrence of the most common button with it.</p>
+                <table style="text-align:center">
+                    <thead>
+                        <tr><th scope="col">Button</th><th scope="col" width=150>Condition</th><th scope="col" width=150>True</th><th scope="col" width=150>False</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th rowspan=5>1</td><td>2 hostile mobs, at least one spawn egg</td><td>3 & 4</td><td>7</td></tr>
+                        <tr><td>Either a cow face or a full body Drowned, but not both</td><td>5</td><td>If button 2 is in spot 1, 6;<br>otherwise, 1</td></tr>
+                        <tr><td>Button 3 has an Animal</td><td>2</td><td>1 & 4</td></tr>
+                        <tr><td>Audio buttons #2 and #6 are Bruh sounds, and button 2 is a Nether mob</td><td>6</td><td>2 & 6</td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><th rowspan=5>2</td><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><th rowspan=5>3</td><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><th rowspan=5>4</td><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Minecraft Mobs</span>
+            </div>
+            <div class="page-content">
+                <h3>Section</h3>
+                <p>More info.</p>
+            </div>
+            <div class="page-footer relative-footer">4</div>
+        </div>
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Minecraft Mobs</span>
+            </div>
+            <div class="page-content">
+                <h3>Section</h3>
+                <p>More info.</p>
+            </div>
+            <div class="page-footer relative-footer">5</div>
+        </div>
+    </div>
+</body>
+</html>

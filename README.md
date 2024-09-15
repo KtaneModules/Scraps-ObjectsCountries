@@ -1,3 +1,3 @@
-# 13 (obama), 15 (Swag Module), 17 (???)
+# Scraps
 
-A project to display my evolution
+Scrapped modules.

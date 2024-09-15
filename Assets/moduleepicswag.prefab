@@ -1606,9 +1606,9 @@ MonoBehaviour:
   - {r: 0, g: 1, b: 0, a: 1}
   - {r: 1, g: 0, b: 0, a: 1}
   buttonNames:
-  - {fileID: 8300000, guid: 5238f0d4041428a4a80994893e529f61, type: 3}
-  - {fileID: 8300000, guid: e77f8ce6581d016459596b6feec75134, type: 3}
-  - {fileID: 8300000, guid: 9f6209ab0eee9e34bad760cee11536a9, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &114210973484812012
 MonoBehaviour:
   m_ObjectHideFlags: 1
