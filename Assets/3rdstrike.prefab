@@ -4018,12 +4018,15 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 854a6b172a3b149dd8cca619b1cb2976, type: 3}
   - {fileID: 2800000, guid: 52ffcef95f98941b881246616a136741, type: 3}
   - {fileID: 2800000, guid: de61381272e684c288b6108c6accaba9, type: 3}
+  background: {fileID: 23896315714536860}
+  solvedBG: {fileID: 2800000, guid: 55d2b61d77a014b2289b2837ea446e2a, type: 3}
   p1portrait: {fileID: 23391764155454990}
   p1nameBanner: {fileID: 23283713300135572}
   p2portrait: {fileID: 23398427866796152}
   p2nameBanner: {fileID: 23099994178685290}
   p1Circle: {fileID: 4411809307393434}
   p2Circle: {fileID: 4464494195176890}
+  rosterImage: {fileID: 1927221157919228}
   directions:
   - {fileID: 114136252259520116}
   - {fileID: 114081437201345388}

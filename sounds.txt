@@ -1,0 +1,11 @@
+move piece: 0x60
+select: 0x62
+"Yeah! I've been waiting for this!": 0x96
+"That's what I expected!": 0x93
+"Yeah! That makes sense!": 0x95
+"Yeah, I see.": 0x97
+"Well, I got the picture.": 0x94
+"Alright": 0x9B
+"That's cool!": 0x9C
+"Welcome to the...": 0x9D
+"You need to practice more!": 0x9E

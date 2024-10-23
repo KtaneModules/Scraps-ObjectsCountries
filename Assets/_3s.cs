@@ -1,5 +1,5 @@
 using Wawa.Extensions;
-﻿using Wawa.Modules;
+using Wawa.Modules;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,8 +12,11 @@ public class _3s:ModdedModule{
     public _3sCharacter[]roster;
     public _3sCharacter p1char,p2char;
     public Texture[]p1Anim,p2Anim;
+    public MeshRenderer background;
+    public Texture2D solvedBG;
     public MeshRenderer p1portrait,p1nameBanner,p2portrait,p2nameBanner;
     public Transform p1Circle,p2Circle;
+    public GameObject rosterImage;
     public KMSelectable[]directions,buttons;
     public GameObject p1super,p2super;
     public TextMesh p1superName,p2superName;
@@ -21,6 +24,20 @@ public class _3s:ModdedModule{
     private enum RomanNumeral{I,II,III};
     public KMRuleSeedable rs;
     public KMBombInfo bomb;
+    private string[]voiceLines = new string[]{
+        "Yeah! I've been waiting for this!",
+        "Yeah! That makes sense!",
+        "Well, I got the picture.",
+        "Yeah, I see.",
+        "That's what I expected!"
+    };
+    private Dictionary<string, string> lineToAudio = new Dictionary<string, string>{
+        {"Yeah! I've been waiting for this!", "waiting"},
+        {"Yeah! That makes sense!", "sense"},
+        {"Well, I got the picture.", "picture"},
+        {"Yeah, I see.", "yeahisee"},
+        {"That's what I expected!", "expected"}
+    };
     private string[]characterNames=new string[]{
         "Yang",
         "Ken",
@@ -84,6 +101,8 @@ public class _3s:ModdedModule{
         "Akuma",
         "Yun"
     };
+    private List<string> supers1d = new List<string>();
+    private List<List<string>> p2supersGrid = new List<List<string>>();
     private int currentSAp1=0,currentSAp2=0,correctSAp1,correctSAp2;
     private string[][]p1CharSets=new string[][]{
         new string[]{},
@@ -114,9 +133,32 @@ public class _3s:ModdedModule{
 	    Log("Button "+p1button+" should be used to select the character.");
 	    foreach(string[]superArt in supers)
 	        rnd.ShuffleFisherYates(superArt);
+        rnd.ShuffleFisherYates(voiceLines);
+        for(int i = 0; i < supers.Length; i++){
+            for(int j = 0; j < 3; j++){
+                supers1d.Add(supers[i][j]);
+            }
+        }
+        rnd.ShuffleFisherYates(supers1d);
+        for(int i=0;i<9;i++){
+            List<string> temp = new List<string>();
+            for(int j=0;j<4;j++){
+                temp.Add(supers1d[j+(4*i)]);
+            }
+            p2supersGrid.Add(temp);
+        }
+        for(int i=0;i<7;i++){
+            List<string> temp = new List<string>();
+            for(int j=0;j<3;j++){
+                temp.Add(supers1d[j+(3*i)]);
+            }
+            p2supersGrid.Add(temp);
+        }
+        rnd.ShuffleFisherYates(p2supersGrid);
         StartCoroutine(circleAnim(p1Circle.GetComponent<MeshRenderer>(),p1Anim));
         StartCoroutine(circleAnim(p2Circle.GetComponent<MeshRenderer>(),p2Anim));
         directions[0].Set(onInteract:()=>{
+            Play("move");
             if(!p1charSelected){
                 if(Array.IndexOf(roster,p1char)==17)
                     p1char=roster[2];
@@ -148,6 +190,7 @@ public class _3s:ModdedModule{
             }
         });
         directions[1].Set(onInteract:()=>{
+            Play("move");
             if(!p1charSelected){
                 p1char=roster[(Array.IndexOf(roster,p1char)+18)%19];
                 p1Circle.position=p1char.transform.position;
@@ -161,6 +204,7 @@ public class _3s:ModdedModule{
             }
         });
         directions[2].Set(onInteract:()=>{
+            Play("move");
             if(!p1charSelected){
                 p1char=roster[(Array.IndexOf(roster,p1char)+1)%19];
                 p1Circle.position=p1char.transform.position;
@@ -174,6 +218,7 @@ public class _3s:ModdedModule{
             }
         });
         directions[3].Set(onInteract:()=>{
+            Play("move");
             if(!p1charSelected){
                 if(Array.IndexOf(roster,p1char)==2)
                     p1char=roster[17];
@@ -204,9 +249,11 @@ public class _3s:ModdedModule{
                 p2superName.text=""+((RomanNumeral)currentSAp2)+": "+p2char.superArtsEN[currentSAp2];
             }
         });
-
+        int p1Sound = UnityEngine.Random.Range(0,5);
+        string[] p2Chars = new string[]{};
         foreach(KMSelectable button in buttons){//if i use a for loop, the variable i will be 6 when logging
             button.Set(onInteract:()=>{
+                Play("select");
                 if(!p1charSelected){
                     if(!p1Chars.Contains(p1char.nameEN)){
                         Strike("Tried to select "+p1char.nameEN+" with button "+Array.IndexOf(buttons,button)+", incorrect character.");
@@ -226,24 +273,103 @@ public class _3s:ModdedModule{
                     }
                 }else if(!p1superSelected){
                     if(currentSAp1==correctSAp1){
+                        Play(lineToAudio[voiceLines[p1Sound]]);
                         p1superSelected=true;
                         Log("Correct Super Art selected.");
+                        p2Chars = solveP2Char(p1char.nameEN, p1button, p1Sound).ToArray();
+                        Log("Button "+p2button+" should be used to select the character.");
                     }else{
                         Strike("Tried to select "+((RomanNumeral)currentSAp1)+": "+p1char.superArtsEN[currentSAp1]+", incorrect.");
                     }
                 }else if(!p2charSelected){
-                    p2charSelected=true;
-                    p2super.SetActive(true);
-                    p2superName.text="I: "+p2char.superArtsEN[0];
-                    Log("Selected "+p2char.nameEN+" for player 2 using button "+Array.IndexOf(buttons,button)+".");
+                    if(!p2Chars.Contains(p2char.nameEN)){
+                        Strike("Tried to select "+p2char.nameEN+" with button "+Array.IndexOf(buttons,button)+", incorrect character.");
+                    }else if(Array.IndexOf(buttons,button)!=p2button){
+                        Strike("Tried to select "+p2char.nameEN+" with button "+Array.IndexOf(buttons,button)+", incorrect button.");
+                    }else{
+                        p2charSelected=true;
+                        p2super.SetActive(true);
+                        p2superName.text="I: "+p2char.superArtsEN[0];
+                        Log("Selected "+p2char.nameEN+" for player 2 using button "+Array.IndexOf(buttons,button)+".");
+                    }
                 }else if(!p2superSelected){
                     p2superSelected=true;
                     Log("Selected "+p2superName.text+" for player 2's Super Art.");
+                    background.material.mainTexture = solvedBG;
+                    rosterImage.SetActive(false);
+                    p1Circle.gameObject.SetActive(false);
+                    p2Circle.gameObject.SetActive(false);
+                    Play("solved");
                     Solve("Selected both characters and Super Arts successfully.");
                 }
             });
         }
 	}
+
+    private List<string> solveP2Char(string character, int button, int line){
+        Log("The spoken line was \""+voiceLines[line]+"\".");
+        Log("Determing options for player 2's character.");
+        List<string> possibleChars = new List<string>(characterNames.ToList());
+        Dictionary<int, string[]> tierList = new Dictionary<int, string[]>{
+            {4, new string[]{"Chun-Li", "Yun", "Makoto", "Dudley"}},
+            {3, new string[]{"Akuma", "Ken", "Yang", "Ryu"}},
+            {2, new string[]{"Urien", "Oro", "Ibuki", "Alex"}},
+            {1, new string[]{"Hugo", "Elena", "Necro", "Q"}},
+            {0, new string[]{"Remy", "Sean", "Twelve"}}
+        };
+        List<string> temp = new List<string>();
+        if (bomb.GetOnIndicators().Count() > bomb.GetOffIndicators().Count()){
+            if (tierList[4].Contains(character)) {
+                temp = tierList[4].ToList();
+            } else {
+                int beginning = tierList.Where(x => x.Value.Contains(character)).Select(x => x.Key).First();
+                for(int i = beginning + 1; i <= 4; i++){
+                    temp.AddRange(tierList[i]);
+                }
+            }
+        }
+        else if (bomb.GetOnIndicators().Count() < bomb.GetOffIndicators().Count()){
+            if (tierList[0].Contains(character)) {
+                temp = tierList[0].ToList();
+            } else {
+                int beginning = tierList.Where(x => x.Value.Contains(character)).Select(x => x.Key).First();
+                for(int i = beginning - 1; i >= 0; i--){
+                    temp.AddRange(tierList[i]);
+                }
+            }
+        }
+        else {
+            int tier = tierList.Where(x => x.Value.Contains(character)).Select(x => x.Key).First();
+            temp.AddRange(tierList[tier]);
+        }
+        possibleChars = possibleChars.Intersect(temp).ToList();
+        Log("The first condition leaves the following characters: "+string.Join(", ", possibleChars.ToArray()));
+        temp.Clear();
+        if (possibleChars.Intersect(p1CharSets[line]).Count() == 0) {
+            Log("If the second condition were applied, there would be no characters remaining. No changes have been made to the list, and the reminaing conditions are ignored.");
+            return possibleChars;
+        } else if (possibleChars.Intersect(p1CharSets[line]).Count() == 1) {
+            possibleChars = possibleChars.Intersect(p1CharSets[line]).ToList();
+            Log("If the second condition were applied, there would be one character remaining: "+possibleChars[0]+". Use this character for player 2.");
+            return possibleChars;
+        } else {
+            possibleChars = possibleChars.Intersect(p1CharSets[line]).ToList();
+            Log("The second condition leaves the following characters: "+string.Join(", ", possibleChars.ToArray()));
+        }
+        string[][] columns = new string[][]{
+            new string[]{"Akuma", "Urien", "Necro", "Ibuki", "Sean", "Alex"},
+            new string[]{"Yun", "Remy", "Q", "Chun-Li", "Makoto", "Twelve", "Yang"},
+            new string[]{"Ryu", "Oro", "Dudley", "Elena", "Hugo", "Ken"}
+        };
+        if (possibleChars.Intersect(columns[button % 3]).Count() == 0) {
+            Log("If the third condition were applied, there would be no characters remaining. No changes have been made to the list, and the reminaing conditions are ignored.");
+            return possibleChars;
+        } else {
+            possibleChars = possibleChars.Intersect(columns[button % 3]).ToList();
+            Log("The third condition leaves the following characters: "+string.Join(", ", possibleChars.ToArray()));
+        }
+        return possibleChars;
+    }
 
 	private IEnumerator circleAnim(MeshRenderer circle,Texture[]frames){
         while(true){
