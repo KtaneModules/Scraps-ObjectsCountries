@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 33298404721251352}
   - component: {fileID: 23737746528147074}
   - component: {fileID: 114071336931230814}
+  - component: {fileID: 114215866601893708}
   m_Layer: 0
   m_Name: anotherepicbutton
   m_TagString: Untagged
@@ -57,6 +58,7 @@ GameObject:
   - component: {fileID: 33462285580616482}
   - component: {fileID: 65107407670847828}
   - component: {fileID: 23334814049512118}
+  - component: {fileID: 114398166618311254}
   m_Layer: 0
   m_Name: goku
   m_TagString: Untagged
@@ -93,6 +95,7 @@ GameObject:
   - component: {fileID: 33109312489998760}
   - component: {fileID: 65413789713075364}
   - component: {fileID: 23355229306640646}
+  - component: {fileID: 114268081986800550}
   m_Layer: 0
   m_Name: bedrock joergen
   m_TagString: Untagged
@@ -110,6 +113,7 @@ GameObject:
   - component: {fileID: 4663866350461496}
   - component: {fileID: 23065284331583822}
   - component: {fileID: 102990380803794980}
+  - component: {fileID: 114072362143006890}
   m_Layer: 0
   m_Name: text
   m_TagString: Untagged
@@ -145,6 +149,7 @@ GameObject:
   - component: {fileID: 33485675633416618}
   - component: {fileID: 65346553947470454}
   - component: {fileID: 23835408847282912}
+  - component: {fileID: 114444538148074926}
   m_Layer: 0
   m_Name: revager
   m_TagString: Untagged
@@ -179,6 +184,7 @@ GameObject:
   - component: {fileID: 33809910471627644}
   - component: {fileID: 65859836732056702}
   - component: {fileID: 23029617314121556}
+  - component: {fileID: 114985195016445888}
   m_Layer: 0
   m_Name: le monke
   m_TagString: Untagged
@@ -233,6 +239,7 @@ GameObject:
   - component: {fileID: 4745496300454488}
   - component: {fileID: 23294251741273656}
   - component: {fileID: 102476054545730208}
+  - component: {fileID: 114509033456459552}
   m_Layer: 0
   m_Name: text
   m_TagString: Untagged
@@ -269,6 +276,7 @@ GameObject:
   - component: {fileID: 33365459461667546}
   - component: {fileID: 23244403729605462}
   - component: {fileID: 114886194030333226}
+  - component: {fileID: 114650042949191372}
   m_Layer: 0
   m_Name: epicbutton
   m_TagString: Untagged
@@ -1115,6 +1123,19 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114072362143006890
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1460443128473896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - GUI/KT 3D Text
 --- !u!114 &114138101781785566
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1136,12 +1157,38 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 3c60516d9646e3c47bf2940a973122bb, type: 2}
   - {fileID: 2100000, guid: 8b3299bdc93d5584a8733972ec651984, type: 2}
   epicsphere: {fileID: 23404193572834382}
+--- !u!114 &114215866601893708
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1106253671236930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Blend Unlit
 --- !u!114 &114261355169396840
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1889111047409048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114268081986800550
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1409000749863336}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
@@ -1171,6 +1218,32 @@ MonoBehaviour:
   m_Script: {fileID: 2144496390, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &114398166618311254
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1179132061346674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Blend Unlit
+--- !u!114 &114444538148074926
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1522236571498062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Blend Unlit
 --- !u!114 &114494803329593374
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1185,6 +1258,32 @@ MonoBehaviour:
   ModuleType: obama
   ModuleDisplayName: obama module
   RequiresTimerVisibility: 0
+--- !u!114 &114509033456459552
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1761652832870952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - GUI/KT 3D Text
+--- !u!114 &114650042949191372
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1870513281947046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Blend Unlit
 --- !u!114 &114705311836960002
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1294,6 +1393,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 1, y: 1, z: 1}
   OutlineAmount: 0
+--- !u!114 &114985195016445888
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1545474555493470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Blend Unlit
 --- !u!135 &135287021474157174
 SphereCollider:
   m_ObjectHideFlags: 1

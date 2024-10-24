@@ -38,6 +38,7 @@ GameObject:
   - component: {fileID: 33585210233306222}
   - component: {fileID: 64229159292749522}
   - component: {fileID: 23391764155454990}
+  - component: {fileID: 114491591544238622}
   m_Layer: 0
   m_Name: p1portrait
   m_TagString: Untagged
@@ -74,6 +75,7 @@ GameObject:
   - component: {fileID: 33897418190569838}
   - component: {fileID: 136872363743051468}
   - component: {fileID: 23973433095179154}
+  - component: {fileID: 114252420646505670}
   m_Layer: 0
   m_Name: stick
   m_TagString: Untagged
@@ -124,6 +126,7 @@ GameObject:
   - component: {fileID: 33753633393547730}
   - component: {fileID: 64116701112828260}
   - component: {fileID: 23283713300135572}
+  - component: {fileID: 114954024500168138}
   m_Layer: 0
   m_Name: p1name
   m_TagString: Untagged
@@ -143,6 +146,7 @@ GameObject:
   - component: {fileID: 136852545645530982}
   - component: {fileID: 23485342176589448}
   - component: {fileID: 114369013665726580}
+  - component: {fileID: 114984059867554034}
   m_Layer: 0
   m_Name: LP
   m_TagString: Untagged
@@ -196,6 +200,7 @@ GameObject:
   - component: {fileID: 114456165369238628}
   - component: {fileID: 114605997045214192}
   - component: {fileID: 114193244657464030}
+  - component: {fileID: 114831499106217580}
   m_Layer: 0
   m_Name: 3rdstrike
   m_TagString: Untagged
@@ -230,6 +235,7 @@ GameObject:
   - component: {fileID: 33869754438827006}
   - component: {fileID: 23398845590276172}
   - component: {fileID: 114836176003765586}
+  - component: {fileID: 114545742745579398}
   m_Layer: 0
   m_Name: HL
   m_TagString: Untagged
@@ -249,6 +255,7 @@ GameObject:
   - component: {fileID: 136419294578003310}
   - component: {fileID: 23871965282583252}
   - component: {fileID: 114283537867515944}
+  - component: {fileID: 114329495303101360}
   m_Layer: 0
   m_Name: MK
   m_TagString: Untagged
@@ -283,6 +290,7 @@ GameObject:
   - component: {fileID: 33376402342347322}
   - component: {fileID: 64351349499039274}
   - component: {fileID: 23099994178685290}
+  - component: {fileID: 114697753949338734}
   m_Layer: 0
   m_Name: p2name
   m_TagString: Untagged
@@ -333,6 +341,7 @@ GameObject:
   - component: {fileID: 33668291503789826}
   - component: {fileID: 64271215035838144}
   - component: {fileID: 23210935942646900}
+  - component: {fileID: 114332066250442602}
   m_Layer: 0
   m_Name: p2select
   m_TagString: Untagged
@@ -368,6 +377,7 @@ GameObject:
   - component: {fileID: 33012265726721106}
   - component: {fileID: 23348019718761166}
   - component: {fileID: 114137629509547538}
+  - component: {fileID: 114263889499934664}
   m_Layer: 0
   m_Name: HL
   m_TagString: Untagged
@@ -386,6 +396,7 @@ GameObject:
   - component: {fileID: 33873757952588836}
   - component: {fileID: 23377314427610614}
   - component: {fileID: 114820382887534356}
+  - component: {fileID: 114182320208293066}
   m_Layer: 0
   m_Name: HL
   m_TagString: Untagged
@@ -405,6 +416,7 @@ GameObject:
   - component: {fileID: 136972162053766888}
   - component: {fileID: 23918577375085518}
   - component: {fileID: 114324140839564692}
+  - component: {fileID: 114053083020906182}
   m_Layer: 0
   m_Name: HPbase
   m_TagString: Untagged
@@ -423,6 +435,7 @@ GameObject:
   - component: {fileID: 33189526894327140}
   - component: {fileID: 64864761462067014}
   - component: {fileID: 23885452786089826}
+  - component: {fileID: 114322439543946040}
   m_Layer: 0
   m_Name: p1select
   m_TagString: Untagged
@@ -491,6 +504,7 @@ GameObject:
   - component: {fileID: 136117997640193934}
   - component: {fileID: 23322892098174750}
   - component: {fileID: 114460169730017122}
+  - component: {fileID: 114977687145677502}
   m_Layer: 0
   m_Name: MPbase
   m_TagString: Untagged
@@ -542,6 +556,7 @@ GameObject:
   - component: {fileID: 136729751278336340}
   - component: {fileID: 23160135891520706}
   - component: {fileID: 114089739707138394}
+  - component: {fileID: 114536693910863810}
   m_Layer: 0
   m_Name: HKbase
   m_TagString: Untagged
@@ -561,6 +576,7 @@ GameObject:
   - component: {fileID: 136584016397596764}
   - component: {fileID: 23893197492914758}
   - component: {fileID: 114811468933810442}
+  - component: {fileID: 114345688762204754}
   m_Layer: 0
   m_Name: MKbase
   m_TagString: Untagged
@@ -580,6 +596,7 @@ GameObject:
   - component: {fileID: 136246332887121856}
   - component: {fileID: 23574080283484280}
   - component: {fileID: 114107288133377994}
+  - component: {fileID: 114284490692537636}
   m_Layer: 0
   m_Name: MP
   m_TagString: Untagged
@@ -665,6 +682,7 @@ GameObject:
   - component: {fileID: 136902906125654162}
   - component: {fileID: 23120505234156962}
   - component: {fileID: 114362300180159880}
+  - component: {fileID: 114796319313406644}
   m_Layer: 0
   m_Name: HP
   m_TagString: Untagged
@@ -683,6 +701,7 @@ GameObject:
   - component: {fileID: 33032229478562470}
   - component: {fileID: 64269402039705956}
   - component: {fileID: 23398427866796152}
+  - component: {fileID: 114230881296636000}
   m_Layer: 0
   m_Name: p2portrait
   m_TagString: Untagged
@@ -766,6 +785,7 @@ GameObject:
   - component: {fileID: 136872298456457436}
   - component: {fileID: 23228480880372206}
   - component: {fileID: 114222620270752672}
+  - component: {fileID: 114549919588416850}
   m_Layer: 0
   m_Name: HK
   m_TagString: Untagged
@@ -785,6 +805,7 @@ GameObject:
   - component: {fileID: 136413047777879300}
   - component: {fileID: 23424808219749082}
   - component: {fileID: 114767504675460746}
+  - component: {fileID: 114282275681674264}
   m_Layer: 0
   m_Name: LK
   m_TagString: Untagged
@@ -819,6 +840,7 @@ GameObject:
   - component: {fileID: 33174659467898596}
   - component: {fileID: 135960253892592702}
   - component: {fileID: 23629782315825270}
+  - component: {fileID: 114604176437482158}
   m_Layer: 0
   m_Name: handle
   m_TagString: Untagged
@@ -951,6 +973,7 @@ GameObject:
   - component: {fileID: 136750124156942670}
   - component: {fileID: 23705584974230352}
   - component: {fileID: 114012195003612270}
+  - component: {fileID: 114169085909754314}
   m_Layer: 0
   m_Name: LPbase
   m_TagString: Untagged
@@ -986,6 +1009,7 @@ GameObject:
   - component: {fileID: 33803122932998052}
   - component: {fileID: 64683579600074700}
   - component: {fileID: 23920733904056142}
+  - component: {fileID: 114048169376947326}
   m_Layer: 0
   m_Name: roster
   m_TagString: Untagged
@@ -1004,6 +1028,7 @@ GameObject:
   - component: {fileID: 33692984447644326}
   - component: {fileID: 23656183692158972}
   - component: {fileID: 114525084267192748}
+  - component: {fileID: 114839233566988672}
   m_Layer: 0
   m_Name: HL
   m_TagString: Untagged
@@ -1022,6 +1047,7 @@ GameObject:
   - component: {fileID: 33814554110013260}
   - component: {fileID: 136811114616764442}
   - component: {fileID: 23438901375866170}
+  - component: {fileID: 114721445070215586}
   m_Layer: 0
   m_Name: base
   m_TagString: Untagged
@@ -1057,6 +1083,7 @@ GameObject:
   - component: {fileID: 136454912587937342}
   - component: {fileID: 23247129918610364}
   - component: {fileID: 114508493271750540}
+  - component: {fileID: 114475944646617304}
   m_Layer: 0
   m_Name: LKbase
   m_TagString: Untagged
@@ -1162,7 +1189,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1739836624326104}
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.05, y: 0.0111, z: 0.04}
+  m_LocalPosition: {x: -0.05, y: 0.012, z: 0.04}
   m_LocalScale: {x: 0.04, y: 0.015, z: 1}
   m_Children:
   - {fileID: 4817444510042210}
@@ -1176,7 +1203,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1927221157919228}
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.0102, z: 0}
+  m_LocalPosition: {x: 0, y: 0.013, z: 0}
   m_LocalScale: {x: 0.09758893, y: 0.09758892, z: 0.09758892}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1386,7 +1413,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1409911466784466}
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.038, y: 0.0103, z: -0.0327}
+  m_LocalPosition: {x: -0.038, y: 0.014, z: -0.0327}
   m_LocalScale: {x: 0.024894545, y: 0.015768647, z: 0.015768647}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1412,7 +1439,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1341498330359564}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0378, y: 0.0103, z: 0.0328}
+  m_LocalPosition: {x: 0.0378, y: 0.014, z: 0.0328}
   m_LocalScale: {x: 0.02489, y: 0.015770007, z: 0.015770007}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1651,7 +1678,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1144171737240048}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0414, y: 0.0101, z: 0.058}
+  m_LocalPosition: {x: -0.0414, y: 0.012, z: 0.058}
   m_LocalScale: {x: 0.08712491, y: 0.009426658, z: 0.068557344}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1664,7 +1691,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1023753019987062}
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0199, y: 0.0101, z: 0.0115}
+  m_LocalPosition: {x: -0.0199, y: 0.011, z: 0.0115}
   m_LocalScale: {x: 0.12708333, y: 0.1, z: 0.1}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1690,7 +1717,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1298305541480282}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0393, y: 0.0101, z: -0.0613}
+  m_LocalPosition: {x: 0.0393, y: 0.012, z: -0.0613}
   m_LocalScale: {x: 0.08712, y: 0.009430003, z: 0.06856003}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -1769,7 +1796,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1562603370358112}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0553, y: 0.0111, z: -0.0327}
+  m_LocalPosition: {x: 0.0553, y: 0.012, z: -0.0327}
   m_LocalScale: {x: 0.04, y: 0.015000007, z: 1.0000005}
   m_Children:
   - {fileID: 4573212600606484}
@@ -1885,7 +1912,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1705020349487308}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0202, y: 0.0101, z: -0.0026}
+  m_LocalPosition: {x: 0.0202, y: 0.011, z: -0.0026}
   m_LocalScale: {x: 0.12708, y: 0.10000005, z: 0.10000005}
   m_Children: []
   m_Father: {fileID: 4819335669336490}
@@ -3449,6 +3476,32 @@ MonoBehaviour:
   - "\u9B3C\u795E\u529B"
   - "\u591C\u884C\u9B42"
   - "\u5929\u72D7\u77F3"
+--- !u!114 &114048169376947326
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1927221157919228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
+--- !u!114 &114053083020906182
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1404203274906476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114081437201345388
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3541,6 +3594,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114169085909754314
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1901210487043592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114182320208293066
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1400219097710702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames: []
 --- !u!114 &114193244657464030
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3621,6 +3699,44 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114230881296636000
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1705020349487308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
+--- !u!114 &114252420646505670
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1088603341774778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114263889499934664
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1384375936630844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames: []
 --- !u!114 &114269956037798754
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3644,6 +3760,19 @@ MonoBehaviour:
   - 
   - 
   - 
+--- !u!114 &114282275681674264
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1761149825243002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114283537867515944
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3666,6 +3795,19 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114284490692537636
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1553805854372764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114308581518135654
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3677,6 +3819,19 @@ MonoBehaviour:
   m_Script: {fileID: 2144496390, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &114322439543946040
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1409911466784466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114324140839564692
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3690,6 +3845,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114329495303101360
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1244329480843628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114331666794958070
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3713,6 +3881,32 @@ MonoBehaviour:
   - "\u6C17\u529F\u638C"
   - "\u9CF3\u7FFC\u6247"
   - "\u5929\u661F\u4E71\u83EF"
+--- !u!114 &114332066250442602
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1341498330359564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
+--- !u!114 &114345688762204754
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1550314297539760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114349276086348420
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3902,6 +4096,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114475944646617304
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1973204670973104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114491591544238622
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1023753019987062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114508493271750540
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3941,6 +4161,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114536693910863810
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1524075210763648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114545742745579398
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1234224595665682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames: []
+--- !u!114 &114549919588416850
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1755293993239242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114565817847415878
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3975,6 +4233,19 @@ MonoBehaviour:
   m_Script: {fileID: -1675560866, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &114604176437482158
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1784658116226570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114605997045214192
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4091,6 +4362,19 @@ MonoBehaviour:
   - "\u63DA\u70AE"
   - "\u69CD\u96F7\u9023\u6483"
   - "\u5E7B\u5F71\u9663"
+--- !u!114 &114697753949338734
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1298305541480282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114699012962251234
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4159,6 +4443,19 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114721445070215586
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1962672691889060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114726167394032684
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4250,6 +4547,19 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114796319313406644
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1699595713469100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114811468933810442
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4276,6 +4586,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114831499106217580
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1182697825131602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a711f75e35de482baf8e6147676f4ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TwitchHelpMessage: '!{0} select character button to select a character (name) using
+    a button (0 to 5). !{0} superart number to select a super art number (1 to 3).'
+  TwitchManualCode: https://ktane.timwi.de/HTML/3rd%20Strike.html
+  TwitchAbandonModule: []
 --- !u!114 &114836176003765586
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4289,6 +4614,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 0, y: 0, z: 0}
   OutlineAmount: 0
+--- !u!114 &114839233566988672
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1940783539073988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames: []
 --- !u!114 &114848673881992750
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4372,6 +4709,19 @@ MonoBehaviour:
   - "\u8D85\u96FB\u78C1\u30B9\u30C8\u30FC\u30E0"
   - 
   - 
+--- !u!114 &114954024500168138
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1144171737240048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114963998027283094
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4385,6 +4735,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 1, y: 1, z: 1}
   OutlineAmount: 0
+--- !u!114 &114977687145677502
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1472363909594078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
+--- !u!114 &114984059867554034
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1161319476655022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!135 &135960253892592702
 SphereCollider:
   m_ObjectHideFlags: 1

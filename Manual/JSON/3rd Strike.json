@@ -1,0 +1,18 @@
+{
+  "Author": "ObjectsCountries",
+  "Compatibility": "Compatible",
+  "DefuserDifficulty": "Medium",
+  "Description": "Select the appropriate characters and Super Arts on the Street Fighter III character selection screen. Tags: orange-background, arcade-stick, yang, ken, alex, twelve, hugo, sean, makoto, elena, ibuki, chun-li, dudley, necro, Q, oro, urien, remy, ryu, akuma, yun",
+  "ExpertDifficulty": "Medium",
+  "ModuleID": "3rdstrike",
+  "Name": "3rd Strike",
+  "Origin": "Mods",
+  "Published": "2024-12-31",
+  "RuleSeedSupport": "Supported",
+  "SortKey": "3RDSTRIKE",
+  "SourceUrl": "https://github.com/ObjectsCountries/Scraps",
+  "Souvenir": { "Status": "NotACandidate" },
+  "SteamID": "0",
+  "Symbol": "3s",
+  "Type": "Regular"
+}

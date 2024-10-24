@@ -11,17 +11,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 615501dbe4f3fe94fbf4b564abb10237, type: 3}
   m_Name: ModConfig
   m_EditorClassIdentifier: 
-  id: objc-13-15-17
-  title: Journey 13, 15, 17
+  id: obj-scraps
+  title: Scraps
   author: ObjectsCountries
-  description: "Every two years, I followed Royal_Flu$h's KTaNE modding tutorial series
-    and created my own twist on it that really screams \"me at that point in time\".
-    At 13 (obama), I was nothing more than a middle school Redditor band kid who didn't
-    know basic Discord etiquette. At 15 (Swag Module), I had discovered my identity
-    as asexual, but I still hadn't matured internally. I write this now at the age
-    of 16, with my 17th birthday in only a few months. What may become of me then,
-    I have yet to discover.\n\r\n\r\n[url=https://github.com/ObjectsCountries/13-15-17]Github[/url]\r\n(note
-    to self: forgor)"
+  description: 'Old modules I''m only now resurrecting, all bundled into one workshop
+    item.
+
+    Note to self: fill in later'
   version: 1
-  outputFolder: build
+  outputFolder: /home/kasra/.local/share/Steam/steamapps/common/Keep Talking and Nobody
+    Explodes/mods
   previewImage: {fileID: 0}
