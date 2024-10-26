@@ -2,252 +2,480 @@
 <html>
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="initial-scale=1" />
-  <title>
-    The Guilty Gear Strive Jukebox — Keep Talking and Nobody Explodes Module
-  </title>
-  <link rel="stylesheet" type="text/css" href="css/font.css" />
-  <link rel="stylesheet" type="text/css" href="css/normalize.css" />
-  <link rel="stylesheet" type="text/css" href="css/main.css" />
-  <script src="js/ktane-utils.js"></script>
-  <!-- Remove the whole style tag if empty -->
-  <style>
-    /* Remove this if you do not have any tables */
-    .dark table,
-    table {
-      margin: 1em auto;
-      border: none;
-    }
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1" />
+    <title>
+        The Guilty Gear Strive Jukebox — Keep Talking and Nobody Explodes Module
+    </title>
+    <link rel="stylesheet" type="text/css" href="css/font.css" />
+    <link rel="stylesheet" type="text/css" href="css/normalize.css" />
+    <link rel="stylesheet" type="text/css" href="css/main.css" />
+    <script src="js/ktane-utils.js"></script>
+    <!-- Remove the whole style tag if empty -->
+    <style>
+        /* Remove this if you do not have any tables */
+        .dark table,
+        table {
+            margin: 1em auto;
+            border: none;
+        }
 
-    /* Remove this if you only have a single page */
-    .page-footer::before {
-      content: "Page ";
-    }
+        /* Remove this if you only have a single page */
+        .page-footer::before {
+            content: "Page ";
+        }
 
-    .page-footer::after {
-      content: " of 9";
-    }
+        .page-footer::after {
+            content: " of 9";
+        }
 
-    .punch {
-      color: #d96aca;
-    }
+        .punch {
+            color: #d96aca;
+        }
 
-    .kick {
-      color: #1ba6ff;
-    }
+        .kick {
+            color: #1ba6ff;
+        }
 
-    .slash {
-      color: #16df53;
-    }
+        .slash {
+            color: #16df53;
+        }
 
-    .heavyslash {
-      color: #ff0000;
-    }
+        .heavyslash {
+            color: #ff0000;
+        }
 
-    .dust {
-      color: #e8982c;
-    }
-  </style>
+        .dust {
+            color: #e8982c;
+        }
+    </style>
 </head>
 
 <body>
-  <div class="section">
-    <div class="page page-bg-01">
-      <div class="page-header">
-        <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-        <span class="page-header-section-title">The Guilty Gear Strive Jukebox</span>
-      </div>
-      <div class="page-content">
-        <img src="img/Component/The Guilty Gear Strive Jukebox.svg" class="diagram" />
-        <h2>On the Subject of The Guilty Gear Strive Jukebox</h2>
-        <p class="flavour-text">
-          In all honesty, I just want more people to listen to this OST.
-        </p>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">The Guilty Gear Strive Jukebox</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/The Guilty Gear Strive Jukebox.svg" class="diagram" />
+                <h2>On the Subject of The Guilty Gear Strive Jukebox</h2>
+                <p class="flavour-text">
+                    In all honesty, I just want more people to listen to this OST.
+                </p>
 
-        <p>
-          This module contains three buttons with three words each. Each set
-          of three words comes from a different character theme from
-          <i>GUILTY GEAR -STRIVE-</i>. One set will come from the first
-          available part, one will come from the second, and one from the
-          third. Use the words shown to determine which character’s theme and part is
-          displayed.
-        </p>
+                <p>
+                    This module contains three buttons with three words each. Each set
+                    of three words comes from a different character theme from
+                    <i>GUILTY GEAR -STRIVE-</i>. One set will come from the first
+                    available part, one will come from the second, and one from the
+                    third. Use the words shown to determine which character’s theme and part is
+                    displayed.
+                </p>
 
-        <p>
-          Take the first/second/third letter of the character’s three-letter
-          abbreviation depending on the part of the displayed theme, and
-          concatenate them into one three-letter sequence. Using the first
-          character’s most optimal <a href=https://www.dustloop.com/w/GGST/Mechanics#Homing_Jump>5[<span
-              class="dust">D</span>]</a> combo, take
-          each letter and apply the following to the sequence:
-        </p>
+                <p>
+                    Take the first/second/third letter of the character’s three-letter
+                    abbreviation depending on the part of the displayed theme, and
+                    concatenate them into one three-letter sequence. Using the first
+                    character’s most optimal <a href=https://www.dustloop.com/w/GGST/Mechanics#Homing_Jump>5[<span
+                            class="dust">D</span>]</a> combo, take
+                    each letter and apply the following to the sequence:
+                </p>
 
-        <ul>
-          <li><span class="punch">P</span>: Reverse</li>
-          <li><span class="kick">K</span>: Next letter (Z becomes A)</li>
-          <li><span class="slash">S</span>: Previous letter (A becomes Z)</li>
-          <li><span class="heavyslash">H</span>: Shift letters to right</li>
-          <li><span class="dust">D</span>: Shift letters to left</li>
-        </ul>
+                <ul>
+                    <li><span class="punch">P</span>: Reverse</li>
+                    <li><span class="kick">K</span>: Next letter (Z becomes A)</li>
+                    <li><span class="slash">S</span>: Previous letter (A becomes Z)</li>
+                    <li><span class="heavyslash">H</span>: Shift letters to right</li>
+                    <li><span class="dust">D</span>: Shift letters to left</li>
+                </ul>
 
-        <p>After this, use each character’s <a href=https://www.dustloop.com/w/GGST/Mechanics#Wild_Assault>Wild
-            Assault</a> to determine how to submit each letter (orange is <a
-            href=https://ktane.timwi.de/HTML/Morse%20Code.html>Morse Code</a>, blue is <a
-            href=https://ktane.timwi.de/HTML/Tap%20Code.html>Tap Code</a>, white is <a
-            href=https://ktane.timwi.de/HTML/Supermassive%20Black%20Hole.html>Supermassive Black Hole</a>). Regardless
-          of which character each letter came from, the letters are associated with the buttons in order.</p>
-      </div>
-      <div class="page-footer relative-footer">1</div>
+                <p>After this, use each character’s <a href=https://www.dustloop.com/w/GGST/Mechanics#Wild_Assault>Wild
+                        Assault</a> to determine how to submit each letter (orange is <a
+                        href=https://ktane.timwi.de/HTML/Morse%20Code.html>Morse Code</a>, blue is <a
+                        href=https://ktane.timwi.de/HTML/Tap%20Code.html>Tap Code</a>, white is <a
+                        href=https://ktane.timwi.de/HTML/Supermassive%20Black%20Hole.html>Supermassive Black Hole</a>).
+                    Regardless
+                    of which character each letter came from, the letters are associated with the buttons in order.</p>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix BL4Z1NG</span>
+            </div>
+            <div class="page-content">
+                <h2>Appendix BL4Z1NG</h2>
+                <p>These are the lyrics for each character, alongside their type of Wild Assault and 5[<span
+                        class="dust">D</span>]
+                    combo.</p>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan=3>SOL (Orange, <span class="dust">D</span><span class="dust">D</span><span
+                                    class="slash">S</span><span class="dust">D</span><span class="slash">S</span><span
+                                    class="kick">K</span><span class="dust">D</span>)</td>
+                            <td>Need it back, yes, nobody is gone<br>
+                                I’m just saying to step it, buddy<br>
+                                Do it out of turn<br></td>
+                        </tr>
+                        <tr>
+                            <td>Strike back (go excited)<br>
+                                Get them out of your way<br>
+                                (You don’t care) if along the way’s a little sacrifice</td>
+                        </tr>
+                        <tr>
+                            <td>You are not me, you’re not the law<br>
+                                You are not my downfall either<br>
+                                If your voices will fill the sky</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>KSK (Orange, <span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span
+                                    class="kick">K</span><span class="slash">S</span>)</td>
+                            <td>Through the darkest sky, groping for the light<br>
+                                Like crying for the moon<br>
+                                Never-ending black, forgot what I want<br>
+                                Never felt that hard to me</td>
+                        </tr>
+                        <tr>
+                            <td>Under the sacred briars<br>
+                                Never stop, just go<br>
+                                I don’t care how many more scars I get</td>
+                        </tr>
+                        <tr>
+                            <td>Dive the deep blue sea, it is hard to breathe<br>
+                                The light goes out again<br>
+                                Never-ending road, a place without color<br>
+                                That’s the world we can dye</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>MAY (Orange, <span class="dust">D</span><span class="heavyslash">H</span><span
+                                    class="heavyslash">H</span><span class="kick">K</span><span
+                                    class="dust">D</span><span class="kick">K</span>)</td>
+                            <td>Over time, most things fade away<br>
+                                Isn’t that right?<br>
+                                All of the memories dissolve it all<br>
+                                The sunshine, the breeze’s song go by</td>
+                        </tr>
+                        <tr>
+                            <td>An off-season Swallow, so that’s me<br>
+                                Non-stop love song<br>
+                                I will follow you wherever you go</td>
+                        </tr>
+                        <tr>
+                            <td>All you need to know is one or two things, or a few<br>
+                                I’m alone, but I’m not alone<br>
+                                You know that, right?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix BL4Z1NG</span>
+            </div>
+            <div class="page-content">
+                <h3>Appendix BL4Z1NG (Continued)</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan=3>AXL (Orange, <span class="dust">D</span><span class="punch">P</span><span
+                                    class="dust">D</span><span class="punch">P</span><span class="slash">S</span><span
+                                    class="punch">P</span>)</td>
+                            <td>A girl passed by a dog's bark, bow wow<br>
+                                The smell from that café makes me hungry<br>
+                                I knew all about it</td>
+                        </tr>
+                        <tr>
+                            <td>Not much, no prob even if the world doesn't change<br>
+                                I'm a cloud that don't have shapes<br>
+                                My password is out of the box</td>
+                        </tr>
+                        <tr>
+                            <td>Happiness issued plenty<br>
+                                It will soon come out all right<br>
+                                There is the conviction by lie, is it so?</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>CHP (Orange, <span class="dust">D</span><span class="kick">K</span><span
+                                    class="dust">D</span><span class="kick">K</span><span class="dust">D</span><span
+                                    class="kick">K</span><span class="dust">D</span>)</td>
+                            <td>I stopped counting so long ago; enemies keep coming after me<br>
+                                Skill and knowledge, yeah, you've got it all<br>
+                                If you ask me, it's all a game of chance</td>
+                        </tr>
+                        <tr>
+                            <td>Fight like a tiger, walk in the park<br>
+                                Play the hero, till I die<br>
+                                Fly like an eagle, soar through the sky!<br>
+                                Be free till you die</td>
+                        </tr>
+                        <tr>
+                            <td>Life never goes the way that you want, that's how it is<br>
+                                No matter what happens<br>
+                                Face it all head on</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>POT (White, <span class="heavyslash">H</span><span
+                                    class="heavyslash">H</span><span class="slash">S</span><span
+                                    class="heavyslash">H</span><span class="heavyslash">H</span>)</td>
+                            <td>Noise fills the burning sky<br>
+                                They struggle to testify<br>
+                                Justice brings more corpses<br>
+                                A disappointing verdict torches</td>
+                        </tr>
+                        <tr>
+                            <td>Discord presides in society<br>
+                                Your society<br>
+                                Vantage creeps into society<br>
+                                Your society</td>
+                        </tr>
+                        <tr>
+                            <td>Cruel inequality<br>
+                                Paves way for our future<br>
+                                A black and gray system<br>
+                                Always dressed to impress</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix BL4Z1NG</span>
+            </div>
+            <div class="page-content">
+                <h3>Appendix BL4Z1NG (Continued)</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan=3>FST (Blue, <span class="dust">D</span><span class="heavyslash">H</span><span
+                                    class="heavyslash">H</span><span class="dust">D</span><span
+                                    class="heavyslash">H</span><span class="kick">K</span>)</td>
+                            <td>Alone! Infection! Void!<br>
+                                Shit attacking from the other side-yuck-alone!
+                                Infection! Chaos! ABCDEF-Go!</td>
+                        </tr>
+                        <tr>
+                            <td>We've got only one sky<br>
+                                Blue, red, and black paranoia<br>
+                                What is it like to you?<br>
+                                No one can see the colors but you</td>
+                        </tr>
+                        <tr>
+                            <td>Light and (darkness) invisible<br>
+                                Your soul dissipates<br>
+                                Destruction (destruction) reduction<br>
+                                Tower of Babel</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>MLA (Blue, <span class="heavyslash">H</span><span class="slash">S</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span class="dust">D</span>)
+                            </td>
+                            <td>Break yourself inside out, she told me<br>
+                                We know deep down, there's no way<br>
+                                Even if I smash the mirror<br>
+                                How do we look? Not cute</td>
+                        </tr>
+                        <tr>
+                            <td>So carry on, love the subhuman self<br>
+                                Time goes on, lasting road<br>
+                                I feel a touch of moonlight</td>
+                        </tr>
+                        <tr>
+                            <td>Oh lullaby, don't stop<br>
+                                Even in the deepest dreams<br>
+                                Don't leave... don't leave me<br>
+                                Till time stands still</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>ZAT (Blue, <span class="heavyslash">H</span><span class="dust">D</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span class="dust">D</span>)
+                            </td>
+                            <td>I once had some sweet memories<br>
+                                It's worth remains the same<br>
+                                How can I remember those moments, sweetheart?<br>
+                                They should have been right there</td>
+                        </tr>
+                        <tr>
+                            <td>Vanish into dark<br>
+                                Future, now, and past<br>
+                                Vanish into dark<br>
+                                When it all mixes up</td>
+                        </tr>
+                        <tr>
+                            <td>Drowned in gain, I lost my mind<br>
+                                There's no good or bad in there<br>
+                                Vanish into dark<br>
+                                It is hopelessness filled by the light</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">4</div>
+        </div>
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix BL4Z1NG</span>
+            </div>
+            <div class="page-content">
+                <h3>Appendix BL4Z1NG (Continued)</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan=3>RAM (Orange, <span class="heavyslash">H</span><span class="dust">D</span><span
+                                    class="kick">K</span><span class="dust">D</span>)</td>
+                            <td>There is a will, there is a void, there is no growth<br>
+                                Just burns up time, just burns up time<br>
+                                Running, calling, dying, just burns up time</td>
+                        </tr>
+                        <tr>
+                            <td>(The World of wight)<br>
+                                Shine and dark, symbiosis<br>
+                                Necessary Discrepancy<br>
+                                The Loving Foolish World is down there</td>
+                        </tr>
+                        <tr>
+                            <td>Right and wrong are not for sure<br>
+                                The Castle Made of Sand will fall<br>
+                                One thing is certain<br>
+                                Heart and heart</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>LEO (Orange, <span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="kick">K</span><span
+                                    class="heavyslash">H</span><span class="heavyslash">H</span>)</td>
+                            <td>I wake up one morning, strangers say hello to me<br>
+                                Tomorrow their names will be carved onto stones<br>
+                                We're going home alive, I'm a terrible liar<br>
+                                Forgive me, that's not the Arc de Triomphe</td>
+                        </tr>
+                        <tr>
+                            <td>(Those who dream of heaven)<br>
+                                Those who dream of heaven never last very long<br>
+                                The rotting flesh and the dirty sky infect my wounds</td>
+                        </tr>
+                        <tr>
+                            <td>My voice withered away, limbs can't hear my commands<br>
+                                But still, I can see the way home<br>
+                                I am the reaper, I took my friends to the netherworld<br>
+                                That's why I have to go home</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>NAG (White, <span class="heavyslash">H</span><span
+                                    class="heavyslash">H</span><span class="heavyslash">H</span><span
+                                    class="slash">S</span>)</td>
+                            <td>Everything in this world leads to soul enlightenment<br>
+                                There is nothing wasted about our lives<br>
+                                The snow falling in spring, moon hangs during the day<br>
+                                One with self and time</td>
+                        </tr>
+                        <tr>
+                            <td>Welcome to GNN nightly news<br>
+                                D.I.O. distributing A.I. automatas for use<br>
+                                In the commercial market nation wide<br>
+                                Excitement is sky high</td>
+                        </tr>
+                        <tr>
+                            <td>Break it out! Keep grinding<br>
+                                Dive in deep like cold steel<br>
+                                I won't face my doom, sayonara!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">5</div>
+        </div>
+        <div class="page page-bg-06">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix BL4Z1NG</span>
+            </div>
+            <div class="page-content">
+                <h3>Appendix BL4Z1NG (Continued)</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td rowspan=3>GIO (Orange, <span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span>)</td>
+                            <td>Goodbye!<br>
+                                Never will I see 'em again, nor would they even want me to<br>
+                                Stop beating around the bush</td>
+                        </tr>
+                        <tr>
+                            <td>Don't get me wrong<br>
+                                I'm not goin' to hate myself<br>
+                                There's no point in holdin' a grudge about something</td>
+                        </tr>
+                        <tr>
+                            <td>I wanna just be a trigger<br>
+                                With a brutish impulse<br>
+                                Trigger<br>
+                                The Silent Preacher</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>ANJ (Orange, <span class="heavyslash">H</span><span class="dust">D</span><span
+                                    class="slash">S</span><span class="kick">K</span><span class="slash">S</span><span
+                                    class="kick">K</span><span class="dust">D</span>)</td>
+                            <td>Countless footsteps<br>
+                                And two small ones that I haven't forgotten<br>
+                                Sweets and loud music<br>
+                                A night of light where no child sleeps</td>
+                        </tr>
+                        <tr>
+                            <td>Battle cry! (Battle cry!)<br>
+                                All the sounds and lights seemed to be blessing us<br>
+                                ROCK PARADE</td>
+                        </tr>
+                        <tr>
+                            <td>My voice withered away, limbs can't hear my commands<br>
+                                But still, I can see the way home<br>
+                                I am the reaper, I took my friends to the netherworld<br>
+                                That's why I have to go home</td>
+                        </tr>
+                        <tr>
+                            <td rowspan=3>INO (Orange, <span class="slash">S</span><span
+                                    class="heavyslash">H</span><span class="punch">P</span><span
+                                    class="slash">S</span><span class="heavyslash">H</span>)
+                            </td>
+                            <td>Can you feel the night?<br>
+                                Would it be warm?<br>
+                                It must be bright<br>
+                                Like a raging fire</td>
+                        </tr>
+                        <tr>
+                            <td>Cut it out!<br>
+                                I flew high so that I could see everything<br>
+                                Cut it out!<br>
+                                I was on a roll, I had to stop</td>
+                        </tr>
+                        <tr>
+                            <td>Let's take some strawberries and go to the hill<br>
+                                If you want to see fireworks, bring a cute scarf<br>
+                                The pictures in my head tell me a lot of stories<br>
+                                None of this is real</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">6</div>
+        </div>
     </div>
-
-    <div class="page page-bg-02">
-      <div class="page-header">
-        <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-        <span class="page-header-section-title">Appendix BL4Z1NG</span>
-      </div>
-      <div class="page-content">
-        <h2>Appendix BL4Z1NG</h2>
-        <p>These are the lyrics for each character, alongside their type of Wild Assault and 5[<span
-            class="dust">D</span>]
-          combo.</p>
-        <table>
-          <tbody>
-            <tr>
-              <td rowspan=3>SOL (Orange, <span class="dust">D</span><span class="dust">D</span><span
-                  class="slash">S</span><span class="dust">D</span><span class="slash">S</span><span
-                  class="kick">K</span><span class="dust">D</span>)</td>
-              <td>Need it back, yes, nobody is gone<br>
-                I’m just saying to step it, buddy<br>
-                Do it out of turn<br></td>
-            </tr>
-            <tr>
-              <td>Strike back (go excited)<br>
-                Get them out of your way<br>
-                (You don’t care) if along the way’s a little sacrifice</td>
-            </tr>
-            <tr>
-              <td>You are not me, you’re not the law<br>
-                You are not my downfall either<br>
-                If your voices will fill the sky</td>
-            </tr>
-            <tr>
-              <td rowspan=3>KSK (Orange, <span class="heavyslash">H</span><span class="slash">S</span><span
-                  class="heavyslash">H</span><span class="slash">S</span><span class="heavyslash">H</span><span
-                  class="kick">K</span><span class="slash">S</span>)</td>
-              <td>Through the darkest sky, groping for the light<br>
-                Like crying for the moon<br>
-                Never-ending black, forgot what I want<br>
-                Never felt that hard to me</td>
-            </tr>
-            <tr>
-              <td>Under the sacred briars<br>
-                Never stop, just go<br>
-                I don’t care how many more scars I get</td>
-            </tr>
-            <tr>
-              <td>Dive the deep blue sea, it is hard to breathe<br>
-                The light goes out again<br>
-                Never-ending road, a place without color<br>
-                That’s the world we can dye</td>
-            </tr>
-            <tr>
-              <td rowspan=3>MAY (Orange, <span class="dust">D</span><span class="heavyslash">H</span><span
-                  class="heavyslash">H</span><span class="kick">K</span><span class="dust">D</span><span
-                  class="kick">K</span>)</td>
-              <td>Over time, most things fade away<br>
-                Isn’t that right?<br>
-                All of the memories dissolve it all<br>
-                The sunshine, the breeze’s song go by</td>
-            </tr>
-            <tr>
-              <td>An off-season Swallow, so that’s me<br>
-                Non-stop love song<br>
-                I will follow you wherever you go</td>
-            </tr>
-            <tr>
-              <td>All you need to know is one or two things, or a few<br>
-                I’m alone, but I’m not alone<br>
-                You know that, right?</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="page-footer relative-footer">2</div>
-    </div>
-
-    <div class="page page-bg-03">
-      <div class="page-header">
-        <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-        <span class="page-header-section-title">Appendix BL4Z1NG</span>
-      </div>
-      <div class="page-content">
-        <h3>Appendix BL4Z1NG (Continued)</h3>
-        <table>
-          <tbody>
-            <tr>
-              <td rowspan=3>AXL (Orange, <span class="dust">D</span><span class="punch">P</span><span
-                  class="dust">D</span><span class="punch">P</span><span class="slash">S</span><span
-                  class="punch">P</span>)</td>
-              <td>A girl passed by a dog's bark, bow wow<br>
-                The smell from that café makes me hungry<br>
-                I knew all about it</td>
-            </tr>
-            <tr>
-              <td>Not much, no prob even if the world doesn't change<br>
-                I'm a cloud that don't have shapes<br>
-                My password is out of the box</td>
-            </tr>
-            <tr>
-              <td>Happiness issued plenty<br>
-                It will soon come out all right<br>
-                There is the conviction by lie, is it so?</td>
-            </tr>
-            <tr>
-              <td rowspan=3>CHP (Orange, <span class="dust">D</span><span class="kick">K</span><span
-                  class="dust">D</span><span class="kick">K</span><span class="dust">D</span><span
-                  class="kick">K</span><span class="dust">D</span>)</td>
-              <td>I stopped counting so long ago; enemies keep coming after me<br>
-                Skill and knowledge, yeah, you've got it all<br>
-                If you ask me, it's all a game of chance</td>
-            </tr>
-            <tr>
-              <td>Fight like a tiger, walk in the park<br>
-                Play the hero, till I die<br>
-                Fly like an eagle, soar through the sky!<br>
-                Be free till you die</td>
-            </tr>
-            <tr>
-              <td>Life never goes the way (that) you want, that's how it is<br>
-                No matter what happens<br>
-                Face it all head on</td>
-            </tr>
-            <tr>
-              <td rowspan=3>POT (White, <span class="heavyslash">H</span><span class="heavyslash">H</span><span
-                  class="slash">S</span><span class="heavyslash">H</span><span class="heavyslash">H</span>)</td>
-              <td>Noise fills the burning sky<br>
-                They struggle to testify<br>
-                Justice brings more corpses<br>
-                A disappointing verdict torches</td>
-            </tr>
-            <tr>
-              <td>Discord presides in society<br>
-                Your society<br>
-                Vantage creeps into society<br>
-                Your society</td>
-            </tr>
-            <tr>
-              <td>Cruel inequality<br>
-                Paves way for our future<br>
-                A black and gray system<br>
-                Always dressed to impress</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="page-footer relative-footer">3</div>
-    </div>
-  </div>
 </body>
 
 </html>
