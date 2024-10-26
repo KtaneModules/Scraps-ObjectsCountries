@@ -1118,7 +1118,9 @@ TextMesh:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1343246197146234}
-  m_Text: bro pressed ___
+  m_Text: 'bro pressed the
+
+    ___ button'
   m_OffsetZ: 0
   m_CharacterSize: 1
   m_LineSpacing: 1
@@ -1139,9 +1141,9 @@ TextMesh:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1237629530724942}
-  m_Text: 'yeah so the expert told
+  m_Text: 'yeah so the expert told me
 
-    me to press ___ and-'
+    to press ___-'
   m_OffsetZ: 0
   m_CharacterSize: 1
   m_LineSpacing: 1
@@ -1249,7 +1251,13 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 90bf7854b3add4436ae1534f70dba262, type: 2}
   - {fileID: 2100000, guid: 308dd2cbb34054c558934ed6ddb4f11a, type: 2}
   - {fileID: 2100000, guid: 6a2fa1d99e4de499eb972113c800f6b6, type: 2}
-  buttons: []
+  buttons:
+  - {fileID: 114015095442945176}
+  - {fileID: 114522328532706166}
+  - {fileID: 114205416204890732}
+  - {fileID: 114642295294044464}
+  leftText: {fileID: 102419317417667202}
+  rightText: {fileID: 102351222146370562}
 --- !u!114 &114270870598847274
 MonoBehaviour:
   m_ObjectHideFlags: 1
