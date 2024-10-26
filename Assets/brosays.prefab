@@ -427,7 +427,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1343246197146234}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0036, y: 0.0096, z: 0.0533}
+  m_LocalPosition: {x: 0.0036, y: 0.0104, z: 0.0533}
   m_LocalScale: {x: 0.005, y: 0.0100000035, z: 1.0000005}
   m_Children: []
   m_Father: {fileID: 4585312803376250}
@@ -544,7 +544,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1237629530724942}
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0728, y: 0.0096, z: 0.0612}
+  m_LocalPosition: {x: -0.0728, y: 0.0104, z: 0.0612}
   m_LocalScale: {x: 0.005, y: 0.01, z: 1}
   m_Children: []
   m_Father: {fileID: 4585312803376250}
@@ -626,7 +626,7 @@ MeshRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 10100, guid: 0000000000000000e000000000000000, type: 0}
+  - {fileID: 2100000, guid: 1620b178fb7204030b0f4d6e489cf4e9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -932,7 +932,7 @@ MeshRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 10100, guid: 0000000000000000e000000000000000, type: 0}
+  - {fileID: 2100000, guid: 1620b178fb7204030b0f4d6e489cf4e9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1130,7 +1130,7 @@ TextMesh:
   m_FontSize: 12
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 55c889a09d45449ee8140de9088dee7b, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4278190080
@@ -1153,7 +1153,7 @@ TextMesh:
   m_FontSize: 12
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 55c889a09d45449ee8140de9088dee7b, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4278190080
@@ -1242,18 +1242,18 @@ MonoBehaviour:
   backgroundSolved: {fileID: 2100000, guid: 304a7b5af92d845e5b328d963debec26, type: 2}
   background: {fileID: 23401747677946050}
   colorsDark:
-  - {fileID: 2100000, guid: 503d1caad00874b80a8f8d6b8e1a8736, type: 2}
   - {fileID: 2100000, guid: 0e26d851db2224a16bb26d59d801b7b6, type: 2}
+  - {fileID: 2100000, guid: 503d1caad00874b80a8f8d6b8e1a8736, type: 2}
   - {fileID: 2100000, guid: ad409cebe70ab4819b509c31a051e3b3, type: 2}
   - {fileID: 2100000, guid: da2d1f9c1e032408285428521199379a, type: 2}
   colorsLight:
-  - {fileID: 2100000, guid: 85595871ff835463cbd0aafa738d73e5, type: 2}
   - {fileID: 2100000, guid: 90bf7854b3add4436ae1534f70dba262, type: 2}
+  - {fileID: 2100000, guid: 85595871ff835463cbd0aafa738d73e5, type: 2}
   - {fileID: 2100000, guid: 308dd2cbb34054c558934ed6ddb4f11a, type: 2}
   - {fileID: 2100000, guid: 6a2fa1d99e4de499eb972113c800f6b6, type: 2}
   buttons:
-  - {fileID: 114015095442945176}
   - {fileID: 114522328532706166}
+  - {fileID: 114015095442945176}
   - {fileID: 114205416204890732}
   - {fileID: 114642295294044464}
   leftText: {fileID: 102419317417667202}
