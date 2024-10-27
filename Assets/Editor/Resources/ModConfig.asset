@@ -14,10 +14,9 @@ MonoBehaviour:
   id: obj-scraps
   title: Scraps
   author: ObjectsCountries
-  description: 'Old modules I''m only now resurrecting, all bundled into one workshop
-    item.
-
-    Note to self: fill in later'
+  description: "Old modules I'm only now resurrecting, all bundled into one workshop
+    item.\n\nContains:\n\n[list]\n    [*]3rd Strike ([url=ktane.timwi.de/HTML/3rd%20Strike.html]Manual[/url])\n
+    \   [*]Bro Says ([url=ktane.timwi.de/HTML/Bro Says.html]Manual[/url])\n[/list]"
   version: 1
   outputFolder: /home/kasra/.local/share/Steam/steamapps/common/Keep Talking and Nobody
     Explodes/mods

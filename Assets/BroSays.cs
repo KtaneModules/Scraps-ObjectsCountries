@@ -38,6 +38,8 @@ public class BroSays : ModdedModule
         "press it ___ style"
     };
 
+    private bool playAudio = false;
+
     private string leftSay, rightSay;
 
     private string leftWord, rightWord;
@@ -55,12 +57,20 @@ public class BroSays : ModdedModule
         leftWord = leftAndRight[0];
         rightWord = leftAndRight[1];
         submitSequence.Add(Result(leftWord, rightWord, flashing));
+        StartCoroutine(Flash(flashingSequence));
         Log("The correct button for this stage is the " + ColorToString(submitSequence.Last()) + " button.");
         foreach (KMSelectable button in buttons)
         {
             button.Set(onInteract: () =>
             {
+                button.AddInteractionPunch(.5f);
                 StopAllCoroutines();
+                if (Status.IsSolved)
+                {
+                    return;
+                }
+                playAudio = true;
+                StartCoroutine(FlashOnce((BroSaysColor)Array.IndexOf(buttons, button)));
                 Log("Pressed the " + ColorToString((BroSaysColor)Array.IndexOf(buttons, button)) + " button.");
                 submitted.Add((BroSaysColor)Array.IndexOf(buttons, button));
                 if (submitSequence.Take(submitted.Count).SequenceEqual(submitted))
@@ -70,6 +80,10 @@ public class BroSays : ModdedModule
                         if (submitted.Count == 4)
                         {
                             Solve("All buttons pressed successfully!");
+                            for (int i = 0; i < 4; i++)
+                            {
+                                buttons[i].GetComponent<MeshRenderer>().material = colorsDark[i];
+                            }
                             background.material = backgroundSolved;
                             leftText.text = "";
                             rightText.text = "bro solved the\nmodule";
@@ -82,6 +96,7 @@ public class BroSays : ModdedModule
                             leftWord = leftAndRight[0];
                             rightWord = leftAndRight[1];
                             submitSequence.Add(Result(leftWord, rightWord, flashing));
+                            StartCoroutine(Flash(flashingSequence));
                             Log("The correct button for this stage is the " + ColorToString(submitSequence.Last()) + " button.");
                         }
                     }
@@ -98,7 +113,6 @@ public class BroSays : ModdedModule
 
     private string NewStage(BroSaysColor color)
     {
-        StopAllCoroutines();
         flashingSequence.Add(color);
         string left, right;
         int combination = UnityEngine.Random.Range(0, 4);
@@ -128,7 +142,6 @@ public class BroSays : ModdedModule
         leftText.text = leftSay;
         rightText.text = rightSay;
         Log("The first person is referring to the " + left + " button, and the second to the " + right + " button. The " + ColorToString(color) + " button is flashing.");
-        StartCoroutine(Flash(flashingSequence));
         return left + " " + right;
     }
 
@@ -285,6 +298,37 @@ public class BroSays : ModdedModule
         }
     }
 
+    private IEnumerator FlashOnce(BroSaysColor button)
+    {
+        switch (button)
+        {
+            case BroSaysColor.RED:
+                Play("red");
+                buttons[0].GetComponent<MeshRenderer>().material = colorsLight[0];
+                yield return new WaitForSeconds(.5f);
+                buttons[0].GetComponent<MeshRenderer>().material = colorsDark[0];
+                break;
+            case BroSaysColor.BLUE:
+                Play("blue");
+                buttons[1].GetComponent<MeshRenderer>().material = colorsLight[1];
+                yield return new WaitForSeconds(.5f);
+                buttons[1].GetComponent<MeshRenderer>().material = colorsDark[1];
+                break;
+            case BroSaysColor.YELLOW:
+                Play("yellow");
+                buttons[2].GetComponent<MeshRenderer>().material = colorsLight[2];
+                yield return new WaitForSeconds(.5f);
+                buttons[2].GetComponent<MeshRenderer>().material = colorsDark[2];
+                break;
+            case BroSaysColor.GREEN:
+                Play("green");
+                buttons[3].GetComponent<MeshRenderer>().material = colorsLight[3];
+                yield return new WaitForSeconds(.5f);
+                buttons[3].GetComponent<MeshRenderer>().material = colorsDark[3];
+                break;
+        }
+    }
+
     private IEnumerator Flash(List<BroSaysColor> sequence)
     {
         while (true)
@@ -294,21 +338,37 @@ public class BroSays : ModdedModule
                 switch (button)
                 {
                     case BroSaysColor.RED:
+                        if (playAudio)
+                        {
+                            Play("red");
+                        }
                         buttons[0].GetComponent<MeshRenderer>().material = colorsLight[0];
                         yield return new WaitForSeconds(.5f);
                         buttons[0].GetComponent<MeshRenderer>().material = colorsDark[0];
                         break;
                     case BroSaysColor.BLUE:
+                        if (playAudio)
+                        {
+                            Play("blue");
+                        }
                         buttons[1].GetComponent<MeshRenderer>().material = colorsLight[1];
                         yield return new WaitForSeconds(.5f);
                         buttons[1].GetComponent<MeshRenderer>().material = colorsDark[1];
                         break;
                     case BroSaysColor.YELLOW:
+                        if (playAudio)
+                        {
+                            Play("yellow");
+                        }
                         buttons[2].GetComponent<MeshRenderer>().material = colorsLight[2];
                         yield return new WaitForSeconds(.5f);
                         buttons[2].GetComponent<MeshRenderer>().material = colorsDark[2];
                         break;
                     case BroSaysColor.GREEN:
+                        if (playAudio)
+                        {
+                            Play("green");
+                        }
                         buttons[3].GetComponent<MeshRenderer>().material = colorsLight[3];
                         yield return new WaitForSeconds(.5f);
                         buttons[3].GetComponent<MeshRenderer>().material = colorsDark[3];
