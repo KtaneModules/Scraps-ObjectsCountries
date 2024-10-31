@@ -315,6 +315,7 @@ GameObject:
   - component: {fileID: 114172895543896654}
   - component: {fileID: 114270870598847274}
   - component: {fileID: 114241779938692902}
+  - component: {fileID: 114512665189504472}
   m_Layer: 0
   m_Name: brosays
   m_TagString: Untagged
@@ -1425,6 +1426,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShaderNames:
   - KT/Mobile/DiffuseTint
+--- !u!114 &114512665189504472
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1895934484183336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be3b0248f2f6e42519f48aed95f6dfa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TwitchHelpMessage: '!{0} rgyb to submit red, green, yellow, then blue in that order.'
+  TwitchManualCode: https://ktane.timwi.de/HTML/Bro%20Says.html
+  TwitchAbandonModule: []
 --- !u!114 &114522328532706166
 MonoBehaviour:
   m_ObjectHideFlags: 1

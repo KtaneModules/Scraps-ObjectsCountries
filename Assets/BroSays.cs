@@ -14,7 +14,7 @@ public class BroSays : ModdedModule
     public Material[] colorsLight;
     public KMSelectable[] buttons;
     public TextMesh leftText, rightText;
-    private enum BroSaysColor
+    internal enum BroSaysColor
     {
         RED,
         BLUE,
@@ -22,7 +22,7 @@ public class BroSays : ModdedModule
         GREEN
     }
     private List<BroSaysColor> flashingSequence = new List<BroSaysColor>();
-    private List<BroSaysColor> submitSequence = new List<BroSaysColor>();
+    internal List<BroSaysColor> submitSequence = new List<BroSaysColor>();
     private string[] colors = new string[] { "red", "blue", "yellow", "green" };
     private string[] positions = new string[] { "left", "top", "right", "bottom" };
 
@@ -46,7 +46,7 @@ public class BroSays : ModdedModule
 
     private BroSaysColor flashing;
 
-    private List<BroSaysColor> submitted = new List<BroSaysColor>();
+    internal List<BroSaysColor> submitted = new List<BroSaysColor>();
 
     private string[] leftAndRight;
 

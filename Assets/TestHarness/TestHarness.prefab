@@ -20262,6 +20262,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a2bff3f52ea454e07ae02c6874b3feba, type: 3}
   - {fileID: 8300000, guid: 486eb464dc2c140edb6a772f9151da8e, type: 3}
   - {fileID: 8300000, guid: d5f9c1f0c7c934da8b000f3537424bb5, type: 3}
+  - {fileID: 8300000, guid: ff89b59b69ec141eabfd3e99aab9995a, type: 3}
   StrikeCount: 3
   TimeLimit: 600
   BombSize: 1

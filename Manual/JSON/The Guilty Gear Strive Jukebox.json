@@ -1,0 +1,20 @@
+{
+  "Author": "ObjectsCountries",
+  "Compatibility": "Compatible",
+  "DefuserDifficulty": "Medium",
+  "Description": "Submit Morse Code, Tap Code, or Supermassive Black Hole codes in response to lyrics from Guilty Gear -STRIVE-'s soundtrack. Tags: words, burst",
+  "ExpertDifficulty": "Hard",
+  "ModuleID": "GGSTjukebox",
+  "Name": "The Guilty Gear Strive Jukebox",
+  "Origin": "Mods",
+  "Published": "2024-12-31",
+  "SortKey": "GUILTYGEARSTRIVEJUKEBOX",
+  "SourceUrl": "https://github.com/ObjectsCountries/Scraps",
+  "Souvenir": {
+    "Explanation": "Souvenir could ask about the letter or method submitted for each button.",
+    "Status": "Considered"
+  },
+  "SteamID": "0",
+  "Symbol": "Ggsj",
+  "Type": "Regular"
+}

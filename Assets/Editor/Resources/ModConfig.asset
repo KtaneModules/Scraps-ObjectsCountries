@@ -16,7 +16,8 @@ MonoBehaviour:
   author: ObjectsCountries
   description: "Old modules I'm only now resurrecting, all bundled into one workshop
     item.\n\nContains:\n\n[list]\n    [*]3rd Strike ([url=ktane.timwi.de/HTML/3rd%20Strike.html]Manual[/url])\n
-    \   [*]Bro Says ([url=ktane.timwi.de/HTML/Bro Says.html]Manual[/url])\n[/list]"
+    \   [*]Bro Says ([url=ktane.timwi.de/HTML/Bro%20Says.html]Manual[/url])\n    [*]The
+    Guilty Gear Strive Jukebox([url=ktane.timwi.de/HTML/The%20Guilty%20Gear%20Strive%20Jukebox.html]Manual[/url])\n[/list]"
   version: 1
   outputFolder: /home/kasra/.local/share/Steam/steamapps/common/Keep Talking and Nobody
     Explodes/mods
