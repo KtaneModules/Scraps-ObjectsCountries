@@ -21,7 +21,7 @@
             let mobBehaviors = ["hostile", "neutral", "passive"];
             let mobTypes = ["Animal", "Undead", "Water-based", "Nether", "Arthropod", "Illager"];
             let requirementPrefixes = ["At least", "Exactly", "At most", "Not"];
-            let mobList = ["Allay", "Armadillo", "Axolotl", "Bat", "Cat", "Chicken", "Cow", "Donkey", "Frog", "Glow Squid", "Horse", "Mooshroom", "Mule", "Ocelot", "Parrot", "Pig", "Pufferfish", "Rabbit", "Sheep", "Skeleton Horse", "Sniffer", "Snow Golem", "Squid", "Strider", "Tadpole", "Turtle", "Villager", "Wandering Trader", "Bee", "Cave Spider", "Dolphin", "Drowned", "Enderman", "Fox", "Goat", "Iron Golem", "Llama", "Panda", "Piglin", "Polar Bear", "Spider", "Trader Llama", "Wolf", "Zombified Piglin", "Blaze", "Bogged", "Breeze", "Creeper", "Elder Guardian", "Endermite", "Evoker", "Ghast", "Guardian", "Hoglin", "Husk", "Magma Cube", "Phantom", "Piglin Brute", "Pillager", "Ravager", "Shulker", "Silverfish", "Skeleton", "Slime", "Stray", "Vex", "Vindicator", "Warden", "Witch", "Wither Skeleton", "Zoglin", "Zombie", "Zombie Villager"];
+            let mobList = ["Allay", "Armadillo", "Axolotl", "Bat", "Bee", "Blaze", "Bogged", "Breeze", "Cat", "Chicken", "Cow", "Creeper", "Dolphin", "Donkey", "Drowned", "Enderman", "Fox", "Frog", "Ghast", "Goat", "Guardian", "Hoglin", "Horse", "Iron Golem", "Llama", "Panda", "Parrot", "Phantom", "Pig", "Piglin", "Pillager", "Polar Bear", "Pufferfish", "Rabbit", "Ravager", "Sheep", "Shulker", "Skeleton", "Slime", "Sniffer", "Snow Golem", "Spider", "Squid", "Strider", "Vex", "Villager", "Warden", "Witch", "Wither Skeleton", "Wolf", "Zoglin", "Zombie", "Zombie Villager", "Zombified Piglin"];
             let operators = ["and", "or", "xor", "nand", "nor", "xnor"];
             let buttonRuleTemplates = [
                 "### AAA mob(s)",
@@ -171,7 +171,7 @@
         }
 
         .page-footer::after {
-            content: ' of 6';
+            content: ' of 14';
         }
 
         td img {
@@ -235,12 +235,7 @@
                     Pressing the third audio button from the top down will clear the sequence.<br>Mobs can appear in 3
                     different ways: Isometric, Face, or Spawn Egg. Mobs are
                     classified by behavior, as hostile, neutral, or passive, and by type (Animal, Undead, Water-based,
-                    Nether, Arthropod, and Illager). Appendix M0BS has a reference for every mob.
-                <h3>Special Mob Classification</h3>
-                The Iron Golem, a “utility mob”, is neutral if naturally spawned in villages. Snow Golems are passive.
-                The Ender Dragon, Wither boss, jockeys (Chicken Jockeys/Spider Jockeys/Skeleton Horsemen AKA Skeleton
-                Traps), Trader Llamas, unused and removed mobs, and mobs exclusive to Minecraft spinoffs do not make an
-                appearance in this module.</p>
+                    Nether, Arthropod, and Illager). Appendix M0BS has a reference for every mob.</p>
             </div>
             <div class="page-footer relative-footer">1</div>
         </div>
@@ -298,7 +293,7 @@
             </div>
             <div class="page-content">
                 <h3>The Chart</h3>
-                <svg style="display: block;margin: auto; margin-top:10px" , width="500" height="500"
+                <svg style="display: block;margin: auto; margin-top:10px" viewBox="0 0 500 500" width="650" height="650"
                     xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <marker id='head' orient="auto" markerWidth='3' markerHeight='4' refX='0.1' refY='1'>
@@ -1147,15 +1142,313 @@
             </div>
             <div class="page-footer relative-footer">6</div>
         </div>
+        <div class="page page-bg-07">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Appendix M0BS</span>
+            </div>
+            <div class="page-content">
+                <h2>Appendix M0BS: All Possible Mobs</h2>
+                <table id="m0bs0" style="text-align:center">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Isometric</th>
+                            <th>Face</th>
+                            <th>Spawn Egg</th>
+                            <th>Sound</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">7</div>
+        </div>
     </div>
-    <div class="page page-bg-07">
+    <script>
+        const sounds = [
+            {
+                "name": "Allay",
+                "behavior": "Passive",
+                "type": "Illager"
+            },
+            {
+                "name": "Armadillo",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Axolotl",
+                "behavior": "Passive",
+                "type": "Water-based"
+            },
+            {
+                "name": "Bat",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Bee",
+                "behavior": "Neutral",
+                "type": "Animal"
+            },
+            {
+                "name": "Blaze",
+                "behavior": "Hostile",
+                "type": "Nether"
+            },
+            {
+                "name": "Bogged",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Breeze",
+                "behavior": "Hostile",
+                "type": "Animal"
+            },
+            {
+                "name": "Cat",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Chicken",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Cow",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Creeper",
+                "behavior": "Hostile",
+                "type": "Arthropod"
+            },
+            {
+                "name": "Dolphin",
+                "behavior": "Neutral",
+                "type": "Water-based"
+            },
+            {
+                "name": "Donkey",
+                "behavior": "Passive",
+                "type": "Animal"
+            },
+            {
+                "name": "Drowned",
+                "behavior": "Hostile",
+                "type": "Water-based"
+            },
+            {
+                "name": "Enderman",
+                "behavior": "Neutral",
+                "type": "Animal"
+            },
+            {
+                "name": "Fox",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Frog",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Ghast",
+                "behavior": "Hostile",
+                "type": "Nether",
+            },
+            {
+                "name": "Goat",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Guardian",
+                "behavior": "Hostile",
+                "type": "Water-based"
+            },
+            {
+                "name": "Hoglin",
+                "behavior": "Hostile",
+                "type": "Nether",
+            },
+            {
+                "name": "Horse",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Iron Golem",
+                "behavior": "Neutral",
+                "type": "Illager",
+            },
+            {
+                "name": "Llama",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Panda",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Parrot",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Phantom",
+                "behavior": "Hostile",
+                "type": "Animal",
+            },
+            {
+                "name": "Pig",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Piglin",
+                "behavior": "Neutral",
+                "type": "Nether",
+            },
+            {
+                "name": "Pillager",
+                "behavior": "Hostile",
+                "type": "Illager",
+            },
+            {
+                "name": "Polar Bear",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Pufferfish",
+                "behavior": "Neutral",
+                "type": "Water-based",
+            },
+            {
+                "name": "Rabbit",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Ravager",
+                "behavior": "Hostile",
+                "type": "Illager",
+            },
+            {
+                "name": "Sheep",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Shulker",
+                "behavior": "Hostile",
+                "type": "Animal",
+            },
+            {
+                "name": "Skeleton",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Slime",
+                "behavior": "Hostile",
+                "type": "Animal",
+            },
+            {
+                "name": "Sniffer",
+                "behavior": "Passive",
+                "type": "Animal",
+            },
+            {
+                "name": "Snow Golem",
+                "behavior": "Passive",
+                "type": "Undead",
+            },
+            {
+                "name": "Spider",
+                "behavior": "Neutral",
+                "type": "Arthropod",
+            },
+            {
+                "name": "Squid",
+                "behavior": "Passive",
+                "type": "Water-based",
+            },
+            {
+                "name": "Strider",
+                "behavior": "Passive",
+                "type": "Nether",
+            },
+            {
+                "name": "Vex",
+                "behavior": "Hostile",
+                "type": "Illager",
+            },
+            {
+                "name": "Villager",
+                "behavior": "Passive",
+                "type": "Illager",
+            },
+            {
+                "name": "Warden",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Witch",
+                "behavior": "Hostile",
+                "type": "Illager",
+            },
+            {
+                "name": "Wither Skeleton",
+                "behavior": "Hostile",
+                "type": "Nether",
+            },
+            {
+                "name": "Wolf",
+                "behavior": "Neutral",
+                "type": "Animal",
+            },
+            {
+                "name": "Zoglin",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Zombie",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Zombie Villager",
+                "behavior": "Hostile",
+                "type": "Undead",
+            },
+            {
+                "name": "Zombified Piglin",
+                "behavior": "Neutral",
+                "type": "Undead",
+            },
+        ];
+        for (var i = 0; i < Math.floor(Object.keys(sounds).length / 7); i++) {
+            document.getElementsByClassName("section")[0].innerHTML += `
+        <div class="page page-bg-0${(i % 7) + 1}">
         <div class="page-header">
             <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
             <span class="page-header-section-title">Appendix M0BS</span>
         </div>
         <div class="page-content">
-            <h2>Appendix M0BS: All Possible Mobs</h2>
-            <table id="m0bs0" style="text-align:center">
+            <h3>Appendix M0BS (continued)</h3>
+        <table id="m0bs${i + 1}" style="text-align:center">
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -1169,80 +1462,45 @@
                 </tbody>
             </table>
         </div>
-        <div class="page-footer relative-footer">7</div>
-    </div>
-    <div class="page page-bg-01">
-        <div class="page-header">
-            <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-            <span class="page-header-section-title">Appendix M0BS</span>
-        </div>
-        <div class="page-content">
-            <h3>Appendix M0BS (continued)</h3>
-        </div>
-        <div class="page-footer relative-footer">8</div>
-    </div>
-    <script>
-        const sounds = {
-            "Allay": {
-                "behavior": "Passive",
-                "type": "Illager"
-            },
-            "Armadillo": {
-                "behavior": "Passive",
-                "type": "Animal"
-            },
-            "Axolotl": {
-                "behavior": "Passive",
-                "type": "Water-based"
-            },
-            "Bat": {
-                "behavior": "Passive",
-                "type": "Animal"
-            },
-            "Bee": {
-                "behavior": "Neutral",
-                "type": "Animal"
-            },
-            "Cat": {
-                "behavior": "Passive",
-                "type": "Animal"
-            },
-        };
-
-        for (var i = 0; i < Object.keys(sounds).length; i++) {
-            var row = document.getElementById(`m0bs0`).getElementsByTagName("tbody")[0].insertRow();
-            row.insertCell().innerText = Object.keys(sounds)[i] + " (" + sounds[Object.keys(sounds)[i]].behavior + ", " + sounds[Object.keys(sounds)[i]].type + ")";
-            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/I_${Object.keys(sounds)[i].replace(" ", "")}.png" />`;
-            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/F_${Object.keys(sounds)[i].replace(" ", "")}.png" />`;
-            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/S_${Object.keys(sounds)[i].replace(" ", "")}.png" />`;
+        <div class="page-footer relative-footer">${i + 8}</div>
+    </div>`
+        }
+        for (var i = 0; i < sounds.length; i++) {
+            var row = document.getElementById(`m0bs${Math.floor(i / 7)}`).getElementsByTagName("tbody")[0].insertRow();
+            row.insertCell().innerText = sounds[i].name + " (" + sounds[i].behavior + ", " + sounds[i].type + ")";
+            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/I_${sounds[i].name.replace(" ", "")}.png" />`;
+            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/F_${sounds[i].name.replace(" ", "")}.png" />`;
+            row.insertCell().innerHTML = `<img src="img/Minecraft Mobs/S_${sounds[i].name.replace(" ", "")}.png" />`;
             row.insertCell();
         }
-        let index = 0;
-        $("table#m0bs0 tbody tr").each(function (index, e) {
-            let audio = $("<audio>")
-                .on("error", function () {
-                    button.addClass("failed");
-                })
-                .attr("src", `audio/Minecraft Mobs/${Object.keys(sounds)[index]}.mp3`)
-                .on("ended", function () {
-                    button.removeClass("playing");
-                })
-                .appendTo(e.children[4]);
-
-            let button = $("<a href='#' class='play-button'>▶</a>")
-                .click(function () {
-                    if (button.hasClass("playing")) {
+        for (var i = 0; i <= Math.floor(Object.keys(sounds).length / 7); i++) {
+            let index = 0;
+            $(`table#m0bs${i} tbody tr`).each(function (index, e) {
+                let audio = $("<audio>")
+                    .on("error", function () {
+                        button.addClass("failed");
+                    })
+                    .attr("src", `audio/Minecraft Mobs/${sounds[index + 7 * i].name.replace(" ", "")}.mp3`)
+                    .on("ended", function () {
                         button.removeClass("playing");
-                        audio[0].pause();
-                        audio[0].currentTime = 0;
-                    } else {
-                        button.addClass("playing");
-                        audio[0].play();
-                    }
-                    return false;
-                })
-                .appendTo(e.children[4]);
-        });
+                    })
+                    .appendTo(e.children[4]);
+
+                let button = $("<a href='#' class='play-button'>▶</a>")
+                    .click(function () {
+                        if (button.hasClass("playing")) {
+                            button.removeClass("playing");
+                            audio[0].pause();
+                            audio[0].currentTime = 0;
+                        } else {
+                            button.addClass("playing");
+                            audio[0].play();
+                        }
+                        return false;
+                    })
+                    .appendTo(e.children[4]);
+            });
+        }
     </script>
 </body>
 
