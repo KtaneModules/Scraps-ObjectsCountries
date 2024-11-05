@@ -2,11 +2,11 @@
 
 Scrapped modules.
 
-* [ ] 3rd Strike
-* [ ] Bro Says
-* [ ] The Guilty Gear Strive Jukebox
+* [x] 3rd Strike (ruleseed-supported)
+* [x] Bro Says
+* [x] The Guilty Gear Strive Jukebox
 * [ ] Logic Gays
-* [ ] Minecraft Mobs
+* [ ] Minecraft Mobs (ruleseed-supported) (WIP)
 * [ ] Obama Module
 * [ ] Simon Scavenges
 * [ ] Small Code
