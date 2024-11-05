@@ -20,17 +20,15 @@
             let mobAppearances = ["Isometric", "Face", "Spawn Egg"];
             let mobBehaviors = ["hostile", "neutral", "passive"];
             let mobTypes = ["Animal", "Undead", "Water-based", "Nether", "Arthropod", "Illager"];
-            let requirementPrefixes = ["At least", "Exactly", "At most", "Not"];
             let mobList = ["Allay", "Armadillo", "Axolotl", "Bat", "Bee", "Blaze", "Bogged", "Breeze", "Cat", "Chicken", "Cow", "Creeper", "Dolphin", "Donkey", "Drowned", "Enderman", "Fox", "Frog", "Ghast", "Goat", "Guardian", "Hoglin", "Horse", "Iron Golem", "Llama", "Panda", "Parrot", "Phantom", "Pig", "Piglin", "Pillager", "Polar Bear", "Pufferfish", "Rabbit", "Ravager", "Sheep", "Shulker", "Skeleton", "Slime", "Sniffer", "Snow Golem", "Spider", "Squid", "Strider", "Vex", "Villager", "Warden", "Witch", "Wither Skeleton", "Wolf", "Zoglin", "Zombie", "Zombie Villager", "Zombified Piglin"];
             let operators = ["and", "or", "xor", "nand", "nor", "xnor"];
             let buttonRuleTemplates = [
-                "### AAA mob(s)",
-                "### BBB mob(s)",
-                "### TTT mob(s)",
-                "There is a(n) MMM as AAA",
-                "There is a(n) MMM",
-                "There is not a(n) MMM",
-                "Audio button !!! has a(n) AAA mob",
+                "Face buttons feature at least ### AAA mob(s)",
+                "Face buttons feature at least ### BBB mob(s)",
+                "Face buttons feature at least ### TTT mob(s)",
+                "Face buttons feature a(n) MMM as AAA",
+                "Face buttons feature a(n) MMM",
+                "Face buttons do not feature a(n) MMM",
                 "Audio button !!! has a(n) BBB mob",
                 "Audio button !!! has a(n) TTT mob",
                 "Audio button !!! has a Bruh sound"
@@ -64,7 +62,7 @@
             let colors = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta", "black", "white", "gray", "brown", "gold"];
             let colorsWhiteText = ["red", "blue", "purple", "black", "brown"];
             let colorsWithNumber = ["yellow", "green", "cyan", "magenta", "gray", "brown", "gold"];
-            let portLetters = ["D", "P", "S", "2", "R", "J", "M"];
+            let portLetters = ["D", "P", "S", "2", "R", "J"];
             let transformations = ["Mirror across y-axis", "Mirror across x-axis", "Shift clockwise", "Shift counterclockwise", "Rotate 180 degrees", "Reverse sequence", "Swap even buttons", "Swap odd buttons"];
             for (let condition of document.getElementsByClassName("condition")) {
                 let firstNumber = rnd.next(0, buttonRuleTemplates.length);
@@ -126,6 +124,7 @@
             document.getElementById("arrow0").setAttribute("stroke", "red");
             document.getElementById("arrow4").setAttribute("fill", "orange");
             document.getElementById("arrow4").setAttribute("stroke", "orange");
+            rnd.shuffleFisherYates(transformations);
             let firstNumber = 0;
             let secondNumber = 0;
             for (var i = 0; i < 32; i++) {
@@ -140,7 +139,6 @@
                     document.getElementsByClassName("result")[i].innerText = firstNumber;
                 }
             }
-            rnd.shuffleFisherYates(transformations);
             for (var i = 0; i < 8; i++) {
                 document.getElementsByClassName("resultTransform")[i].innerText = transformations[i];
             }
@@ -256,7 +254,7 @@
                     Orange: There is not<br>
                     Yellow: There is not exactly (number on arrow) of<br>
                     Green: There is exactly (number on arrow) of<br>
-                    Cyan: There is not (number on arrow) of<br>
+                    Cyan: There are a number divisible by 4 of<br>
                     Blue: There is an odd number of<br>
                     Purple:There is a composite number of<br>
                     Magenta: There are at least (number on arrow) of<br>
@@ -266,20 +264,19 @@
                     Brown: There are more than (number on arrow) of<br>
                     Gold: There are less than (number on arrow) of</p>
                 <h4>Fills</h4>
-                <p>Red: (<u>D</u>VI, <u>P</u>arallel, <u>S</u>erial, PS<u>2</u>, <u>R</u>CA, R<u>J</u>-45,
-                    <u>M</u>odded) port<br>
-                    Orange: Hostile mob<br>
-                    Yellow: Neutral mob<br>
-                    Green: Passive mob<br>
+                <p>Red: (<u>D</u>VI, <u>P</u>arallel, <u>S</u>erial, PS<u>2</u>, <u>R</u>CA, R<u>J</u>-45) port<br>
+                    Orange: Hostile mob (both audio and face buttons)<br>
+                    Yellow: Neutral mob (both audio and face buttons)<br>
+                    Green: Passive mob (both audio and face buttons)<br>
                     Cyan: Audio buttons that play Bruh Sound Effect #2<br>
                     Blue: Lit indicator<br>
                     Purple: Battery Holder<br>
-                    Magenta:Battery<br>
+                    Magenta: Battery<br>
                     Black: Unlit indicator<br>
                     Gray: Needy Modules<br>
-                    White: Last digit in serial (blue/black/purple/white outlines are parity/divisibility of digit,
-                    green is digit itself, magenta/gray/brown/gold is digit compared to arrow number, yellow is if digit
-                    is greater than one)<br>
+                    White: Last digit in serial (blue/black/cyan/purple/white outlines are parity/divisibility of digit,
+                    yellow/green are digit itself, magenta/gray/brown/gold is digit compared to arrow number, red is
+                    always true, orange is if digit is 0)<br>
                     Brown: Solvable Modules<br>
                     Gold: Total Modules
                 </p>
@@ -377,15 +374,15 @@
                         <rect width="45" height="45" x="0" y="45" stroke="#000000" stroke-width="2px"
                             fill="transparent">
                         </rect>
-                        <text x="15" y="80" font-size="32"></text>
+                <text x="15" y="80" font-size="32"></text>
                         <rect width="45" height="45" x="45" y="45" stroke="#000000" stroke-width="2px"
                             fill="transparent">
                         </rect>
                         <text x="60" y="80" font-size="32"></text>
                         <g id="arrow1" stroke-width="3px" transform="translate(80,35)">
-                            <polygon points="18,-10 18,30 40,10"></polygon>
+                <polygon points="18,-10 18,30 40,10"></polygon>
                             <rect width="20" height="20" style="stroke-dasharray: 20,20,40"></rect>
-                            <text x="10" y="15" style="stroke:none;fill:black"></text>
+                <text x="10" y="15" style="stroke:none;fill:black"></text>
                         </g>
                     </g>
                     <g id="arrow0" stroke-width="3px" transform="translate(80,35)">
@@ -426,10 +423,10 @@
                             fill="transparent">
                         </rect>
                         <text x="60" y="80" font-size="32"></text>
-                        <g id="arrow39" stroke-width="3px" transform="translate(95,35)">
-                            <polygon points="2,-10 2,30 -20,10"></polygon>
-                            <rect width="20" height="20" style="stroke-dasharray: 60,20"></rect>
-                            <text x="0" y="15" style="stroke:none;fill:black"></text>
+                        <g id="arrow39" stroke-width="3px" transform="translate(80,35)">
+                            <polygon points="18,-10 18,30 40,10"></polygon>
+                            <rect width="20" height="20" style="stroke-dasharray: 20,20,40"></rect>
+                            <text x="10" y="15" style="stroke:none;fill:black"></text>
                         </g>
                     </g>
                     <g id="box21" transform="translate(203,406)">
@@ -932,7 +929,8 @@
             </div>
             <div class="page-content">
                 <h3>Buttons to Press</h3>
-                <p>Each button has at least one place in the final sequence. The sequence is always 7 presses long. If
+                <p>Each face button has at least one place in the final sequence. The sequence is always 7 presses long.
+                    If
                     more than one button claims a spot in the sequence, use a set of button priorities determined by the
                     button numbers in reading order, and altered by the final condition of a certain table (the table of
                     the top left button's number, in bold). <b>Note: the bold conditions only affect the priority

@@ -1,0 +1,18 @@
+{
+  "Author": "ObjectsCountries",
+  "Compatibility": "Compatible",
+  "DefuserDifficulty": "Medium",
+  "Description": "Press a sequence of buttons with the right timing depending on the pictures and audio given. Tags: bruh",
+  "ExpertDifficulty": "Hard",
+  "ModuleID": "minecraftmobs",
+  "Name": "Minecraft Mobs",
+  "Origin": "Mods",
+  "Published": "2024-12-31",
+  "RuleSeedSupport": "Supported",
+  "SortKey": "MINECRAFTMOBS",
+  "SourceUrl": "https://github.com/ObjectsCountries/Scraps",
+  "Souvenir": { "Status": "NotACandidate" },
+  "SteamID": "0",
+  "Symbol": "Mcmo",
+  "Type": "Regular"
+}
