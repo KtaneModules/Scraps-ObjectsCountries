@@ -22,7 +22,7 @@ public class MinecraftMobs : ModdedModule
         SIXTH,
         SEVENTH
     }
-    private int numberOfMobSoundButtons;
+    internal int numberOfMobSoundButtons;
     private int[] mobSoundNumberPossibilities = new int[] { 2, 3, 5, 7 };
     private string[] mobSoundsChosen = new string[7];
 
@@ -46,6 +46,7 @@ public class MinecraftMobs : ModdedModule
     };
     private string[] transformations = new string[] { "MIRROR_Y", "MIRROR_X", "CW", "CCW", "180", "REVERSE", "SWAP_EVEN", "SWAP_ODD" };
     private int[][] numberCombinations = new int[][]{
+        new int[]{},
         new int[]{0, 1, 2, 3},
         new int[]{0, 1, 3, 2},
         new int[]{0, 2, 1, 3},
@@ -109,52 +110,81 @@ public class MinecraftMobs : ModdedModule
 
     private int[] towards = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 6, 7, 7, 8, 10, 11, 12, 13, 14, 10, 11, 13, 14, 15, 16, 17, 18, 19, 16, 17, 18, 19, 20, 17, 22, 19, 24, 21, 22, 23, 24 };
 
-    private McMArrow.ArrowDirection[] directions = new McMArrow.ArrowDirection[]{
-        McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.LEFT,
-            McMArrow.ArrowDirection.LEFT,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.LEFT,
-            McMArrow.ArrowDirection.LEFT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.UP,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.UP,
-            McMArrow.ArrowDirection.DOWN,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT,
-            McMArrow.ArrowDirection.RIGHT
+    private int pressedSoFar = 0;
+
+    private int[][] pressBruh = new int[][]{
+        new int[]{1,2},
+        new int[]{1,3},
+        new int[]{1,4},
+        new int[]{1,5},
+        new int[]{1,6},
+        new int[]{2,3},
+        new int[]{2,4},
+        new int[]{2,5},
+        new int[]{2,6},
+        new int[]{3,4},
+        new int[]{3,5},
+        new int[]{3,6},
+        new int[]{4,5},
+        new int[]{4,6},
+        new int[]{5,6}
     };
 
-    private int[] buttonOrder;
+    private bool bruhPressedOnce = false;
+    private bool bruhPressedTwice = false;
+
+    private int navigationNumber = 0;
+
+    private int[] finalSequenceNoBruh;
+
+    private McMArrow.ArrowDirection[] directions = new McMArrow.ArrowDirection[]{
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.LEFT,
+        McMArrow.ArrowDirection.LEFT,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.LEFT,
+        McMArrow.ArrowDirection.LEFT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.UP,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.UP,
+        McMArrow.ArrowDirection.DOWN,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT,
+        McMArrow.ArrowDirection.RIGHT
+    };
+
+    internal int[] buttonOrder;
 
     private int[] prioritySequence;
+
+    internal int[] finalSequence;
 
     private List<int>[] placements = new List<int>[]{
         new List<int>(),
@@ -269,12 +299,12 @@ public class MinecraftMobs : ModdedModule
         transformationsAndResults = transformationsAndResults.Reverse().ToDictionary(x => x.Key, x => x.Value);
         for (int i = 0; i < 32; i++)
         {
-            firstNumber1 = rnd.Next(0, 7);
+            firstNumber1 = rnd.Next(1, 8) - 1;
             if (rnd.Next(0, 2) == 1)
             {
                 do
                 {
-                    secondNumber1 = rnd.Next(0, 7);
+                    secondNumber1 = rnd.Next(1, 8) - 1;
                 } while (secondNumber1 == firstNumber1);
                 result = new int[] { firstNumber1, secondNumber1 };
             }
@@ -282,13 +312,94 @@ public class MinecraftMobs : ModdedModule
             {
                 result = new int[] { firstNumber1 };
             }
-            resultBoth[i % 2] = result;
-            if (i % 2 == 1)
-            {
-                conditionsAndResults[i / 8].Add(conditions[i / 2], resultBoth);
-            }
+            resultBoth[i % 2] = result.Clone() as int[];
+            conditionsAndResults[i / 8][conditions[i / 2]] = resultBoth.Clone() as int[][];
         }
 
+        Generate();
+
+        foreach (KMSelectable button in audioButtons)
+        {
+            button.Set(
+                onInteract: () =>
+                {
+                    button.AddInteractionPunch(.25f);
+                    if (!Status.IsSolved)
+                    {
+                        Play(mobSoundsChosen[Array.IndexOf(audioButtons, button)]);
+                    }
+                }
+            );
+        }
+
+        foreach (KMSelectable button in faceButtons)
+        {
+            button.Set(
+                onInteract: () =>
+                {
+                    button.AddInteractionPunch(.5f);
+                    Play(Sound.ButtonPress);
+                    if (!Status.IsSolved)
+                    {
+                        if (finalSequenceNoBruh[pressedSoFar] == buttonOrder[Array.IndexOf(faceButtons, button)] && ((pressBruh[navigationNumber][0] <= pressedSoFar) == bruhPressedOnce) && ((pressBruh[navigationNumber][1] <= pressedSoFar) == bruhPressedTwice))
+                        {
+                            Log("Correctly pressed button " + (buttonOrder[Array.IndexOf(faceButtons, button)] + 1) + ".");
+                            pressedSoFar++;
+                            if (pressedSoFar == 7)
+                            {
+                                Solve("Correctly pressed all buttons!");
+                            }
+                        }
+                        else
+                        {
+                            Strike("Incorrectly pressed button " + (buttonOrder[Array.IndexOf(faceButtons, button)] + 1) + ", regenerating.");
+                            Generate();
+                        }
+                    }
+                }
+            );
+        }
+
+        bruhButton.Set(
+            onInteract: () =>
+            {
+                bruhButton.AddInteractionPunch(.5f);
+                Play(Sound.ButtonPress);
+                if (!Status.IsSolved)
+                {
+                    if (finalSequenceNoBruh[pressedSoFar] == 5)
+                    {
+                        Log("Correctly pressed the Bruh button as part of the sequence.");
+                    }
+                    else if ((Math.Floor(bomb.GetTime()) % 60) % numberOfMobSoundButtons == 0 && ((pressBruh[navigationNumber][0] == pressedSoFar && !bruhPressedOnce) || (pressBruh[navigationNumber][1] == pressedSoFar && !bruhPressedTwice)))
+                    {
+                        Log("Correctly pressed the Bruh button at the right timing.");
+                        if (pressBruh[navigationNumber][0] == pressedSoFar)
+                        {
+                            bruhPressedOnce = true;
+                        }
+                        if (pressBruh[navigationNumber][1] == pressedSoFar)
+                        {
+                            bruhPressedTwice = true;
+                        }
+                    }
+                    else
+                    {
+                        Strike("Incorrectly pressed the Bruh button, regenerating.");
+                        Generate();
+                    }
+                }
+            }
+        );
+    }
+
+    void Generate()
+    {
+        pressedSoFar = 0;
+        bruhPressedOnce = false;
+        bruhPressedTwice = false;
+        navigationNumber = 0;
+        mobs.Clear();
         numberOfMobSoundButtons = mobSoundNumberPossibilities.PickRandom();
         for (int i = 0; i < mobList.Length; i++)
         {
@@ -299,14 +410,14 @@ public class MinecraftMobs : ModdedModule
         {
             chosenMobs[i] = mobs.PickRandom();
             quads[i].material = chosenMobs[i].views[(int)chosenMobs[i].view];
-            Log("The " + ((Ordinal)i).ToString().ToLower() + " face button shows a(n) " + chosenMobs[i].name + " as " + chosenMobs[i].view.ToString().ToLower() + ".");
+            Log("The " + ((Ordinal)i).ToString().ToLower() + " face button shows a(n) " + chosenMobs[i].name + " as " + chosenMobs[i].view.ToString().ToLower().Replace('_', ' ') + ".");
         }
 
         for (int i = 0; i < 7; i++)
         {
-            if (i < numberOfMobSoundButtons)
+            if (i >= numberOfMobSoundButtons)
             {
-                mobSoundsChosen[i] = mobList.PickRandom().Replace(" ", "");
+                mobSoundsChosen[i] = mobList.PickRandom();
             }
             else
             {
@@ -315,15 +426,19 @@ public class MinecraftMobs : ModdedModule
         }
         mobSoundsChosen = mobSoundsChosen.Shuffle();
         Log("The mob sounds are as follows: " + string.Join(", ", mobSoundsChosen));
+        mobSoundsChosen = mobSoundsChosen.Select(x => x.Replace(" ", "")).ToArray();
         buttonOrder = Navigate(0);
         Log("The buttons are in the order of " + string.Join(", ", buttonOrder.Select(x => (x + 1).ToString()).ToArray()) + ".");
+        for (int i = 0; i < placements.Length; i++)
+        {
+            placements[i].Clear();
+        }
 
         for (int i = 0; i < 4; i++)
         {
             foreach (KeyValuePair<string, int[][]> kvp in conditionsAndResults[i])
             {
-                int[] pl = evaluateCondition(kvp.Key, kvp.Value);
-                Log(pl);
+                int[] pl = EvaluateCondition(kvp.Key, kvp.Value);
                 foreach (int placement in pl)
                 {
                     placements[placement].Add(i);
@@ -331,20 +446,18 @@ public class MinecraftMobs : ModdedModule
             }
         }
 
-        Log(string.Join("\n", placements.Select(x => string.Join(" ", x.Select(y => (y + 1).ToString()).ToArray())).ToArray()));
+        placements = placements.Select(x => x.Distinct().ToList()).ToArray();
 
-        foreach (KMSelectable button in audioButtons)
-        {
-            button.Set(
-                onInteract: () =>
-                {
-                    if (!Status.IsSolved)
-                    {
-                        Play(mobSoundsChosen[Array.IndexOf(audioButtons, button)]);
-                    }
-                }
-            );
-        }
+        Log("The final sequence before priority is " + string.Join("; ", placements.Select(x => string.Join(" ", x.Select(y => (y + 1).ToString()).ToArray())).ToArray()) + ".");
+        prioritySequence = Transformations();
+        Log("The priority sequence is " + string.Join(", ", prioritySequence.Select(x => (x + 1).ToString()).ToArray()) + ".");
+        finalSequence = Priority();
+        finalSequenceNoBruh = finalSequence.Clone() as int[];
+        List<int> finalSequenceList = finalSequence.ToList();
+        finalSequenceList.Insert(pressBruh[navigationNumber][1], 5);
+        finalSequenceList.Insert(pressBruh[navigationNumber][0], 5);
+        finalSequence = finalSequenceList.ToArray();
+        Log("The true final sequence is " + string.Join(", ", finalSequence.Select(x => (x + 1).ToString()).ToArray()) + " (6 represents the Bruh button).");
     }
 
 
@@ -353,6 +466,7 @@ public class MinecraftMobs : ModdedModule
         McMArrow[] arrowsAway = arrows.Where(x => x.awayFrom == position && CheckCondition(x)).ToArray();
         if (arrowsAway.Length == 1)
         {
+            navigationNumber++;
             return Navigate(arrowsAway[0].pointingTowards);
         }
         else
@@ -361,9 +475,83 @@ public class MinecraftMobs : ModdedModule
         }
     }
 
+    private int[] Priority()
+    {
+        List<int> final = new List<int>();
+        foreach (List<int> placement in placements)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (placement.Contains(prioritySequence[i]))
+                {
+                    final.Add(prioritySequence[i]);
+                    break;
+                }
+                if (i == 3)
+                {
+                    final.Add(5);
+                }
+            }
+        }
+        int[] occurrences = new int[4];
+        for (int j = 0; j < 4; j++)
+        {
+            occurrences[j] = final.Count(x => x == j);
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            if (!final.Contains(i))
+            {
+                final[final.IndexOf(occurrences.IndexOf(x => x == occurrences.Max()))] = i;
+            }
+        }
+        return final.ToArray();
+    }
+
 
     private readonly int[] primes = new int[] { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 };
-    public bool CheckCondition(McMArrow arrow)
+
+    private int[] Transformations()
+    {
+        int[] sequence = buttonOrder;
+        int[] result;
+        string transformation;
+        foreach (KeyValuePair<string, string> kvp in transformationsAndResults)
+        {
+            result = EvaluateCondition(kvp.Key, new int[][] { new int[] { 0 }, new int[] { 1 } });
+            transformation = kvp.Value.Split('\n')[result[0]];
+            switch (transformation)
+            {
+                case "MIRROR_Y":
+                    sequence = new int[] { sequence[1], sequence[0], sequence[3], sequence[2] };
+                    break;
+                case "MIRROR_X":
+                    sequence = new int[] { sequence[2], sequence[3], sequence[0], sequence[1] };
+                    break;
+                case "CW":
+                    sequence = new int[] { sequence[2], sequence[0], sequence[3], sequence[1] };
+                    break;
+                case "CCW":
+                    sequence = new int[] { sequence[1], sequence[3], sequence[0], sequence[2] };
+                    break;
+                case "180":
+                    sequence = new int[] { sequence[3], sequence[2], sequence[1], sequence[0] };
+                    break;
+                case "REVERSE":
+                    sequence = new int[] { sequence[3], sequence[2], sequence[1], sequence[0] };
+                    break;
+                case "SWAP_EVEN":
+                    sequence = new int[] { sequence[0], sequence[3], sequence[2], sequence[1] };
+                    break;
+                case "SWAP_ODD":
+                    sequence = new int[] { sequence[2], sequence[1], sequence[0], sequence[3] };
+                    break;
+            }
+        }
+        return sequence;
+    }
+
+    private bool CheckCondition(McMArrow arrow)
     {
         int fillNumber = -1;
         switch (arrow.fill)
@@ -440,7 +628,7 @@ public class MinecraftMobs : ModdedModule
         return false;
     }
 
-    private int[] evaluateCondition(string condition, int[][] outcomes)
+    private int[] EvaluateCondition(string condition, int[][] outcomes)
     {
         bool result0;
         string[] parts = condition.Split(' ');
@@ -514,6 +702,11 @@ public class MinecraftMobs : ModdedModule
                 break;
             default:
                 int number1 = int.Parse(parts[1]) - 1;
+                if (parts[2] == "BRUH")
+                {
+                    result0 = mobSoundsChosen[number1] == "Bruh";
+                    break;
+                }
                 if (mobs.IndexOf(y => y.name == mobSoundsChosen[number1]) < 0)
                 {
                     result0 = false;
@@ -631,6 +824,11 @@ public class MinecraftMobs : ModdedModule
                     break;
                 default:
                     int number1 = int.Parse(parts[5]) - 1;
+                    if (parts[6] == "BRUH")
+                    {
+                        result1 = mobSoundsChosen[number1] == "Bruh";
+                        break;
+                    }
                     if (mobs.IndexOf(y => y.name == mobSoundsChosen[number1]) < 0)
                     {
                         result1 = false;

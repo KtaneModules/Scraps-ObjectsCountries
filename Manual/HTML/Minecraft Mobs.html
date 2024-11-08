@@ -63,7 +63,7 @@
             let colorsWhiteText = ["red", "blue", "purple", "black", "brown"];
             let colorsWithNumber = ["yellow", "green", "cyan", "magenta", "gray", "brown", "gold"];
             let portLetters = ["D", "P", "S", "2", "R", "J"];
-            let transformations = ["Mirror across y-axis", "Mirror across x-axis", "Shift clockwise", "Shift counterclockwise", "Rotate 180 degrees", "Reverse sequence", "Swap even buttons", "Swap odd buttons"];
+            let transformations = ["Mirror across y-axis", "Mirror across x-axis", "Shift clockwise", "Shift counterclockwise", "Rotate 180 degrees", "Reverse sequence", "Swap right cells", "Swap left cells"];
             for (let condition of document.getElementsByClassName("condition")) {
                 let firstNumber = rnd.next(0, buttonRuleTemplates.length);
                 let secondNumber = 0;
@@ -374,15 +374,15 @@
                         <rect width="45" height="45" x="0" y="45" stroke="#000000" stroke-width="2px"
                             fill="transparent">
                         </rect>
-                <text x="15" y="80" font-size="32"></text>
+                        <text x="15" y="80" font-size="32"></text>
                         <rect width="45" height="45" x="45" y="45" stroke="#000000" stroke-width="2px"
                             fill="transparent">
                         </rect>
                         <text x="60" y="80" font-size="32"></text>
                         <g id="arrow1" stroke-width="3px" transform="translate(80,35)">
-                <polygon points="18,-10 18,30 40,10"></polygon>
+                            <polygon points="18,-10 18,30 40,10"></polygon>
                             <rect width="20" height="20" style="stroke-dasharray: 20,20,40"></rect>
-                <text x="10" y="15" style="stroke:none;fill:black"></text>
+                            <text x="10" y="15" style="stroke:none;fill:black"></text>
                         </g>
                     </g>
                     <g id="arrow0" stroke-width="3px" transform="translate(80,35)">
@@ -938,7 +938,7 @@
                     reading order, priority is 1243, condition: shift CCW, sequence 2314, button 1 and 3 claim spot 6,
                     spot given to button 3.</p>
                 <p>If a button does not have a place in the sequence, replace the first occurrence of the most common
-                    button with it.</p>
+                    button with it. If there is a blank spot in the sequence, use the Bruh button.</p>
                 <h4>Button 1</h4>
                 <table style="text-align:center;font-size:14px">
                     <thead>
