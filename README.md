@@ -6,8 +6,8 @@ Scrapped modules.
 * [x] Bro Says
 * [x] The Guilty Gear Strive Jukebox
 * [ ] Logic Gays
-* [ ] Minecraft Mobs (ruleseed-supported) (WIP)
-* [ ] Obama Module
+* [x] Minecraft Mobs (ruleseed-supported)
+* [ ] Obama Module (make real manual)
 * [ ] Simon Scavenges
 * [ ] Small Code
-* [ ] Swag Module
+* [ ] Swag Module (make real manual)
