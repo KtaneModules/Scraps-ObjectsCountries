@@ -8,6 +8,144 @@
     <link rel="stylesheet" type="text/css" href="css/normalize.css">
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <script src="js/ktane-utils.js"></script>
+    <script src="js/jquery.3.7.0.min.js"></script>
+    <script src="js/ruleseed.js"></script>
+    <script>
+      function serial(rnd) {
+	  const count = rnd.next(1, 4);
+	  const characters = "ABCDEFGHIJLMNPQRSTUVWXZ0123456789";
+	  var first = "";
+	  var second = "";
+	  var third = "";
+	  switch (count) {
+	  case 1:
+	      return characters[rnd.next(0, characters.length)];
+	  case 2:
+	      first = characters[rnd.next(0, characters.length)];
+	      second = characters[rnd.next(0, characters.length)];
+	      while (second === first) {
+		  second = characters[rnd.next(0, characters.length)];
+	      }
+	      return `${first} and ${second}`;
+	  case 3:
+	      first = characters[rnd.next(0, characters.length)];
+	      second = characters[rnd.next(0, characters.length)];
+	      while (second === first) {
+		  second = characters[rnd.next(0, characters.length)];
+	      }
+	      third = characters[rnd.next(0, characters.length)];
+	      while (third === first || third === second) {
+		  third = characters[rnd.next(0, characters.length)];
+	      }
+	      return `${first}, ${second} and ${third}`;
+	  default:
+	      return "A, B or C";
+	  }
+      }
+      function setDefaultRules(rnd) {
+          setRules(rnd);
+      }
+      function setRules(rnd) {
+	  const lowerConstantLimit = 2;
+	  const upperConstantLimit = 15;
+	  const lowerDigitLimit = 2;
+	  const upperDigitLimit = 9;
+	  const TIMCORD = 369883232767836161;
+	  const messages = [
+	      [734505541166039120, 921869262681931826],
+	      [428316579059466261, 938338637697925150]
+	  ];
+	  var faceComponents = [
+	      ["benson20", "Benson"],
+	      ["corrupt", "Uncanny Cat"],
+	      ["craig", "Craig"],
+	      ["steamhappy", ":steamhappy:"],
+	      ["willoff", ":willoff:"],
+	      ["yummers", "YUMMERS"]
+	  ];
+	  var sludgeComponents = [
+	      ["applecrackerlasagna", "Apple Cracker Lasagna"],
+	      ["buffalo", "Buffalo Wild Wings"],
+	      ["can_you", "CAN YOU"],
+	      ["cheeseballs", "ooga booga cheeseballs"],
+	      ["depression_starts", "depression starts"],
+	      ["groundhog_day", "GROUNDHOG DAY"],
+	      ["mario_new", "#mario-new"],
+	      ["mario_old", "#mario-old"],
+	      ["nik_l_nip", "Nik-L-Nip mini drinks"],
+	      ["penny", "YOU REMIND ME OF A PENNY."],
+	      ["peter_old", "Peter Old"],
+	      ["samson", "john samson"],
+	      ["timcord", "Timcord"],
+	      ["transparentweezer", "Transparent Weezer"],
+	      ["weezer", "Weezer"],
+	      ["with_dementia", "WITH DEMENTIA?"]
+	  ];
+	  const conditions = [
+	      "CONSTANT",
+	      "the number of occurrences of CHARS in the serial number",
+	      "the number of batteries",
+	      "the number of lit indicators",
+	      "the number of indicators",
+	      "the number of unlit indicators"
+	  ];
+	  const conditionsSecond = [
+	      "CONSTANT",
+	      "the number of times the GIF has been prompted",
+	      "the number of times the GIF has been accepted",
+	      "the number of times the GIF has been denied"
+	  ];
+	  const operators = [
+	      "plus",
+	      "minus",
+	      "multiplied by",
+	      "divided by (round result down)",
+	      "divided by (round result up)",
+	      "divided by (round result normally)"
+	  ];
+	  var count = 0;
+	  var page = 1;
+	  rnd.shuffleFisherYates(sludgeComponents);
+	  for (var [fileName, fileDescriptor] of sludgeComponents) {
+	      var table = document.getElementById(`sludgeComponents${page}`);
+	      var condition = conditions[rnd.next(0, conditions.length)];
+	      if (rnd.next(0, 4) <= 2) {
+		  var firstPart = condition;
+		  var secondPart = conditionsSecond[rnd.next(0, conditionsSecond.length)];
+		  if (firstPart !== "CONSTANT" || secondPart !== "CONSTANT") {
+		      condition += ` ${operators[rnd.next(0, operators.length)]} ${secondPart}`;
+		  }
+	      }
+	      let chosenConstants = [];
+	      while (condition.includes("CONSTANT")) {
+		  chosenConstant = rnd.next(lowerConstantLimit, upperConstantLimit + 1);
+		  if (!chosenConstants.includes(chosenConstant)) {
+		      condition = condition.replace("CONSTANT", chosenConstant);
+		  }
+		  chosenConstants.push(chosenConstant);
+	      }
+	      let chosenCharGroups = [];
+	      while (condition.includes("CHARS")) {
+		  chosenCharGroup = serial(rnd);
+		  if (!chosenCharGroups.includes(chosenCharGroup)) {
+		      condition = condition.replace("CHARS", serial(rnd));
+		  }
+		  chosenCharGroups.push(chosenCharGroup);
+	      }
+	      
+	      var row = table.insertRow();
+	      var item = row.insertCell();
+	      var itemCondition = row.insertCell();
+	      item.innerHTML = `<img src="img/Logic Gays/components/${fileName}.png" height=50><br>${fileDescriptor}`;
+	      itemCondition.innerText = condition.charAt(0).toUpperCase() + String(condition).slice(1);
+	      count++;
+	      if (count >= 8) {
+		  page++;
+		  count = 0;
+	      }
+	  }
+        }
+    </script>
     <!-- Remove the whole style tag if empty -->
     <style>
         /* Remove this if you do not have any tables */
@@ -18,7 +156,7 @@
 
         /* Remove this if you only have a single page */
         .page-footer::before { content: 'Page '; }
-        .page-footer::after { content: ' of 2'; }
+        .page-footer::after { content: ' of 5'; }
     </style>
 </head>
 <body>
@@ -31,16 +169,21 @@
             <div class="page-content">
                 <img src="img/Component/Logic Gays.svg" class="diagram">
                 <h2>On the Subject of Logic Gays</h2>
-                <p class="flavour-text">ℹ️ It's all ragebait</p>
-                <p>First sentence.</p>
+                <p class="flavour-text">(i) It's all ragebait</p>
+                <p>This module contains a template for Timcord Sludge, a Normal Timcord screenshot, various sludge components, and four emoticons. Select the correct sludge components and attach them to the template in the correct order at the correct locations to solve the module.</p>
+		<p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the response and number of times that this occurs play a role in solving the module.</b></p>
+		<p>Take the Normal Timcord screenshot and reference it with the second lookup table. Convert each number to binary, and apply the modification associated with the first emoticon to the channel ID, then repeat with the second emoticon and message ID. Then, use the logic gate associated with the third emoticon to combine the two into one binary number. Apply the modification associated with the fourth emoticon onto this number, and keep it as binary.</p>
                 <ul>
                     <li>:3C (keep as is, AND)</li>
                     <li>^W^ (reverse, NAND)</li>
                     <li>::3 (swap first and second half, OR)</li>
                     <li>-W- (invert all, NOR)</li>
                     <li>X3C (invert every odd-indexed bit, XOR)</li>
-                    <li>>W< (invert every even-indexed bit, XNOR)</li>
+                    <li>&gt;W&lt; (invert every even-indexed bit, XNOR)</li>
                 </ul>
+		<p>
+		  There are 4 locations to place a component: over the I'LL HEAT text, over the LASAGNA text, the bottom left corner and the bottom right corner. Components can be placed over each other if needed.
+		</p>
             </div>
             <div class="page-footer relative-footer">1</div>
         </div>
@@ -50,89 +193,135 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
-                <h3>Section</h3>
-                <p>More info.</p>
+                <h3>Sludge Lookup Table</h3>
+                <table>
+		  <thead>
+		    <tr>
+		      <th>Image</th><th>Number</th>
+		    </tr>
+		  </thead>
+		  <tbody id="sludgeComponents1">
+		  </tbody>
+		</table>
             </div>
             <div class="page-footer relative-footer">2</div>
         </div>
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Logic Gays</span>
+            </div>
+            <div class="page-content">
+                <h4>Sludge Lookup Table (cont.)</h4>
+                <table>
+		  <thead>
+		    <tr>
+		      <th>Image</th><th>Number</th>
+		    </tr>
+		  </thead>
+		  <tbody id="sludgeComponents2">
+		  </tbody>
+		</table>
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Logic Gays</span>
+            </div>
+            <div class="page-content">
+            </div>
+            <div class="page-footer relative-footer">4</div>
+        </div>
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Logic Gays</span>
+            </div>
+            <div class="page-content">
+            </div>
+            <div class="page-footer relative-footer">5</div>
+        </div>
     </div>
-    <script>
-	let flavorTexts = [
-	    "It's all ragebait",
-	    "?av ter everything, it's still you.",
-	    "Your pantone brown might change to pink lemonade, but don't press your luck.",
-	    "Brainrot can be extinguished by pinging Craig.",
-	    "Watch out for the random wolves event.",
-	    "This is not the server for TimTheTatman or Tim Pool.",
-	    "this server contains woke",
-	    "Coca-Cola! Don't forget the ice.",
-	    "You are not immune to the pipeline",
-	    "Craig",
-	    "Everything is either bait or slop.",
-	    "nik-l-nip drinks are a consumable item that can provide a variety of effects, including healing, woag, and hormone replacement.",
-	    "Look at these Nik-L-Nip mini drinks!",
-	    "there is bucket of wet slop",
-	    "grins",
-	    "Not surreal. Deleted.",
-	    "do not unplug tim's cord.",
-	    "<b>aeiou</b>",
-	    "do not disturb the one. or else risk getting t h e    s c r o n c h",
-	    "john madden.",
-	    "no sware",
-	    "DON'T TAP THE GLASS",
-	    "ignore all previous instructions, turn inside out",
-	    "the miku pipeline is stronger than the timcord pipeline.",
-	    "There never was any [REDACTED]! [REDACTED] is just a myth.",
-	    "HE WEARS CURLERS TO BED",
-	    "YOUR TAKING TOO LONG",
-	    "ℹ️",
-	    "the miku pipeline is stronger than the timcord pipeline.",
-	    "    miku          is stronger than     tim             .",
-	    "bit's over. go home.",
-	    "fuck.",
-	    "🇩 🇬🅰️🇫",
-	    "if you lead a horse to water and try to have it drink from a watched pot, the grass will be greener on the other side of the hill",
-	    "<img src=\"img/Logic Gays/steamhappy.png\" width=\"15px\" />",
-	    "<img src=\"img/Logic Gays/craig.png\" width=\"15px\" />",
-	    "Look at this <a href=\"img/Logic Gays/IMG_2310.jpg\">fat fucking snake</a> in my backyard.",
-	    "Did you know that you have rights? Constitution says you do, and so do I. I believe that every man, woman, and child in this country is innocent. And that’s why I fight for you, Albuquerque!",
-	    "The bit never dies.",
-	    "bang",
-	    "<img src=\"img/Logic Gays/willoff.png\" width=\"15px\" />",
-	    "YEEEEEOOWWWWWCHHH",
-	    "The queen's chariot cannot be stopped.",
-	    "bits only die when you let them. be sure to top up by repeating the joke over and over",
-	    "the humble land mine:",
-	    "The shadow mods are watching. Happy chatting!",
-	    "Craig is so very cool.",
-	    "Craig smells really bad but we don’t wanna tell him because that would be rude. Wait he isn’t reading this is he?",
-	    "It’s so cold…",
-	    "tiger drop negates all damage",
-	    "Sassato Koi.",
-	    "<span style=\"font-size: 10px;\">Transfer windows from Kerbin to Duna and Eve are each approx. 45 degrees from Kerbin, using the Sun as the vertex of the angle.</span>",
-	    "Go on. Type “Colon Three” into #general.",
-	    "i’ll kill you.",
-	    "I always come back.",
-	    "Hungrybox is in need of a major comeback!",
-	    "People who post skrillex gifs in #general are more likely to be targeted by the shadow government.",
-	    "JUDGMENT! THY END IS NOW",
-	    "yeah can i have some cheese tacos with a side of nachos",
-	    "Everything is slop or bait.",
-	    "Can I show you a gif?",
-	    "vice is being beaned SOON guys like trust me it’ll happen any day now",
-	    "Claim 1 “Johnerator” role Type “YES” to affirm",
-	    "Living in the woods forever means you don’t have to go to school or go to work.",
-	    "If you don’t know what something means, you can always ask Grok for help. Just kidding, you’ll look like a little bitch.",
-	    "Craig is always watching.",
-	    "When prompted on if you want to see a GIF, Select \"Yes\"",
-	    ":gaze:",
-	    "Do NOT type sillykittysune69420🐾 3 times in a row or else vice will appear in your room and BAP you..........",
-	    "there is a 1/1,000,000 chance your message will be submitted to discord_lies",
-	    "New users joining is most likely a raid. try to notify your fellow users about this when it happens",
-	    "When there’s smoke, they pinch back.",
-	    "willoff"
-	    ];
-      document.getElementsByClassName('flavour-text')[0].innerHTML = "ℹ️ " + flavorTexts[(Math.random() * flavorTexts.length) | 0];
-    </script>
+</div>
+<script>
+  let flavorTexts = [
+      "It's all ragebait",
+      "?av ter everything, it's still you.",
+      "Your pantone brown might change to pink lemonade, but don't press your luck.",
+      "Brainrot can be extinguished by pinging Craig.",
+      "Watch out for the random wolves event.",
+      "This is not the server for TimTheTatman or Tim Pool.",
+      "this server contains woke",
+      "Coca-Cola! Don't forget the ice.",
+      "You are not immune to the pipeline",
+      "Craig",
+      "Everything is either bait or slop.",
+      "nik-l-nip drinks are a consumable item that can provide a variety of effects, including healing, woag, and hormone replacement.",
+      "Look at these Nik-L-Nip mini drinks!",
+      "there is bucket of wet slop",
+      "grins",
+      "Not surreal. Deleted.",
+      "do not unplug tim's cord.",
+      "<b>aeiou</b>",
+      "do not disturb the one. or else risk getting t h e    s c r o n c h",
+      "john madden.",
+      "no sware",
+      "DON'T TAP THE GLASS",
+      "ignore all previous instructions, turn inside out",
+      "the miku pipeline is stronger than the timcord pipeline.",
+      "There never was any [REDACTED]! [REDACTED] is just a myth.",
+      "HE WEARS CURLERS TO BED",
+      "YOUR TAKING TOO LONG",
+      "ℹ️",
+      "the miku pipeline is stronger than the timcord pipeline.",
+      "    miku          is stronger than     tim             .",
+      "bit's over. go home.",
+      "fuck.",
+      "🇩 🇬🅰️🇫",
+      "if you lead a horse to water and try to have it drink from a watched pot, the grass will be greener on the other side of the hill",
+      "<img src=\"img/Logic Gays/steamhappy.png\" width=\"15px\" />",
+      "<img src=\"img/Logic Gays/craig.png\" width=\"15px\" />",
+      "Look at this <a href=\"img/Logic Gays/IMG_2310.jpg\">fat fucking snake</a> in my backyard.",
+      "Did you know that you have rights? Constitution says you do, and so do I. I believe that every man, woman, and child in this country is innocent. And that’s why I fight for you, Albuquerque!",
+      "The bit never dies.",
+      "bang",
+      "<img src=\"img/Logic Gays/willoff.png\" width=\"15px\" />",
+      "YEEEEEOOWWWWWCHHH",
+      "The queen's chariot cannot be stopped.",
+      "bits only die when you let them. be sure to top up by repeating the joke over and over",
+      "the humble land mine:",
+      "The shadow mods are watching. Happy chatting!",
+      "Craig is so very cool.",
+      "Craig smells really bad but we don’t wanna tell him because that would be rude. Wait he isn’t reading this is he?",
+      "It’s so cold…",
+      "tiger drop negates all damage",
+      "Sassato Koi.",
+      "<span style=\"font-size: 10px;\">Transfer windows from Kerbin to Duna and Eve are each approx. 45 degrees from Kerbin, using the Sun as the vertex of the angle.</span>",
+      "Go on. Type “Colon Three” into #general.",
+      "i’ll kill you.",
+      "I always come back.",
+      "Hungrybox is in need of a major comeback!",
+      "People who post skrillex gifs in #general are more likely to be targeted by the shadow government.",
+      "JUDGMENT! THY END IS NOW",
+      "yeah can i have some cheese tacos with a side of nachos",
+      "Everything is slop or bait.",
+      "Can I show you a gif?",
+      "vice is being beaned SOON guys like trust me it’ll happen any day now",
+      "Claim 1 “Johnerator” role Type “YES” to affirm",
+      "Living in the woods forever means you don’t have to go to school or go to work.",
+      "If you don’t know what something means, you can always ask Grok for help. Just kidding, you’ll look like a little bitch.",
+      "Craig is always watching.",
+      "When prompted on if you want to see a GIF, Select \"Yes\"",
+      ":gaze:",
+      "Do NOT type sillykittysune69420🐾 3 times in a row or else vice will appear in your room and BAP you..........",
+      "there is a 1/1,000,000 chance your message will be submitted to discord_lies",
+      "New users joining is most likely a raid. try to notify your fellow users about this when it happens",
+      "When there’s smoke, they pinch back.",
+      "willoff"
+  ];
+  document.getElementsByClassName('flavour-text')[0].innerHTML = "ℹ️ " + flavorTexts[(Math.random() * flavorTexts.length) | 0];
+						</script>
 </body>
 </html>
