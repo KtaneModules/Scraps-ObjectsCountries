@@ -64,6 +64,12 @@
 	      ["yummers", "YUMMERS"]
 	  ];
 	  var sludgeComponents = [
+	      ["benson20", "Benson"],
+	      ["corrupt", "Uncanny Cat"],
+	      ["craig", "Craig"],
+	      ["steamhappy", ":steamhappy:"],
+	      ["willoff", ":willoff:"],
+	      ["yummers", "YUMMERS"],
 	      ["applecrackerlasagna", "Apple Cracker Lasagna"],
 	      ["buffalo", "Buffalo Wild Wings"],
 	      ["can_you", "CAN YOU"],
@@ -80,7 +86,8 @@
 	      ["transparentweezer", "Transparent Weezer"],
 	      ["weezer", "Weezer"],
 	      ["with_dementia", "WITH DEMENTIA?"]
-	  ];
+      ];
+      
 	  const conditions = [
 	      "CONSTANT",
 	      "the number of occurrences of CHARS in the serial number",
@@ -170,7 +177,7 @@
                 <img src="img/Component/Logic Gays.svg" class="diagram">
                 <h2>On the Subject of Logic Gays</h2>
                 <p class="flavour-text">(i) It's all ragebait</p>
-                <p>This module contains a template for Timcord Sludge, a Normal Timcord screenshot, various sludge components, and four emoticons. Select the correct sludge components and attach them to the template in the correct order at the correct locations to solve the module.</p>
+                <p>This module contains a template for Timcord Sludge, a Normal Timcord screenshot, various sludge components, and four emoticons. </p>
 		<p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the response and number of times that this occurs play a role in solving the module.</b></p>
 		<p>Take the Normal Timcord screenshot and reference it with the second lookup table. Convert each number to binary, and apply the modification associated with the first emoticon to the channel ID, then repeat with the second emoticon and message ID. Then, use the logic gate associated with the third emoticon to combine the two into one binary number. Apply the modification associated with the fourth emoticon onto this number, and keep it as binary.</p>
                 <ul>
@@ -231,6 +238,16 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
+                <h4>Sludge Lookup Table (cont.)</h4>
+                <table>
+		  <thead>
+		    <tr>
+		      <th>Image</th><th>Number</th>
+		    </tr>
+		  </thead>
+		  <tbody id="sludgeComponents3">
+		  </tbody>
+		</table>
             </div>
             <div class="page-footer relative-footer">4</div>
         </div>
@@ -240,6 +257,8 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
+	      <canvas id="sludgeResult" width="600" height="600">
+	      </canvas>
             </div>
             <div class="page-footer relative-footer">5</div>
         </div>
@@ -322,6 +341,15 @@
       "willoff"
   ];
   document.getElementsByClassName('flavour-text')[0].innerHTML = "ℹ️ " + flavorTexts[(Math.random() * flavorTexts.length) | 0];
-						</script>
+  const canvas = document.getElementById("sludgeResult");
+  const ctx = canvas.getContext("2d");
+
+  const img = new Image();
+  img.src = "img/Logic Gays/components/sludge_base.png";
+
+  img.addEventListener("load", () => {
+      ctx.drawImage(img, 0, 0);
+  });
+</script>
 </body>
 </html>
