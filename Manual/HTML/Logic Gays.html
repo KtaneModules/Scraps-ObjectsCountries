@@ -46,6 +46,7 @@
           setRules(rnd);
       }
       function setRules(rnd) {
+          /*
 	  const lowerConstantLimit = 2;
 	  const upperConstantLimit = 15;
 	  const lowerDigitLimit = 2;
@@ -150,7 +151,7 @@
 		  page++;
 		  count = 0;
 	      }
-	  }
+	  }*/
         }
     </script>
     <!-- Remove the whole style tag if empty -->
@@ -177,9 +178,10 @@
                 <img src="img/Component/Logic Gays.svg" class="diagram">
                 <h2>On the Subject of Logic Gays</h2>
                 <p class="flavour-text">(i) It's all ragebait</p>
-                <p>This module contains a template for Timcord Sludge, a Normal Timcord screenshot, various sludge components, and four emoticons. </p>
-		<p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the response and number of times that this occurs play a role in solving the module.</b></p>
-		<p>Take the Normal Timcord screenshot and reference it with the second lookup table. Convert each number to binary, and apply the modification associated with the first emoticon to the channel ID, then repeat with the second emoticon and message ID. Then, use the logic gate associated with the third emoticon to combine the two into one binary number. Apply the modification associated with the fourth emoticon onto this number, and keep it as binary.</p>
+                <p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the number of times that this occurs will play a role in solving the module.</b></p>
+                <p>This module will start by displaying a Normal Timcord screenshot. The screenshot will change every time a <a href="https://ktane.timwi.de/More/Ignore%20Table.html#mod=logicgays">non-ignored module</a> is solved.</p>
+                <p>Take the message ID of the first message in the screenshot (see lookup table). Apply the transformation specified by the emoticon in the bottom left of the module. If this is the first stage, leave the number as-is; if not, apply the logic gate associated with the emoticon in the bottom-right to the message ID and the result of the previous stage, and use that as the new result.</p>
+                <p>Once all non-ignored modules have been solved, the module will show the template for Timcord sludge, alongside a selection of components to use and a 10x10 grid on which to place them.</p>
                 <ul>
                     <li>:3C (keep as is, AND)</li>
                     <li>^W^ (reverse, NAND)</li>
@@ -200,16 +202,15 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
-                <h3>Sludge Lookup Table</h3>
-                <table>
-		  <thead>
-		    <tr>
-		      <th>Image</th><th>Number</th>
-		    </tr>
-		  </thead>
-		  <tbody id="sludgeComponents1">
-		  </tbody>
-		</table>
+                <canvas id="sludgeResult" width="600" height="600">
+                </canvas>
+                <form id="sludgeForm" style="margin-top: 10px;">
+                    <label for="seed">Seed (decimal base):</label>
+                    <input type="number" id="seed" name="seed" min="0" max="9223372036854775807" />
+                    <input type="submit" value="Generate Sludge">
+                </form>
+                <ol id="sludgeInstructions">
+                </ol>
             </div>
             <div class="page-footer relative-footer">2</div>
         </div>
@@ -219,16 +220,6 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
-                <h4>Sludge Lookup Table (cont.)</h4>
-                <table>
-		  <thead>
-		    <tr>
-		      <th>Image</th><th>Number</th>
-		    </tr>
-		  </thead>
-		  <tbody id="sludgeComponents2">
-		  </tbody>
-		</table>
             </div>
             <div class="page-footer relative-footer">3</div>
         </div>
@@ -238,16 +229,6 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
-                <h4>Sludge Lookup Table (cont.)</h4>
-                <table>
-		  <thead>
-		    <tr>
-		      <th>Image</th><th>Number</th>
-		    </tr>
-		  </thead>
-		  <tbody id="sludgeComponents3">
-		  </tbody>
-		</table>
             </div>
             <div class="page-footer relative-footer">4</div>
         </div>
@@ -257,8 +238,6 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
-	      <canvas id="sludgeResult" width="600" height="600">
-	      </canvas>
             </div>
             <div class="page-footer relative-footer">5</div>
         </div>
@@ -349,7 +328,81 @@
 
   img.addEventListener("load", () => {
       ctx.drawImage(img, 0, 0);
+      for (let i = 0; i < 10; i++) {
+          for (let j = 0; j < 10; j++) {
+              ctx.strokeRect(i * 60, j * 60, 60, 60);
+          }
+      }
   });
+
+  document.getElementById("sludgeForm").onsubmit = generateSludge;
+
+  function generateSludge(event) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("sludgeInstructions").innerHTML = "";
+
+      ctx.drawImage(img, 0, 0);
+      for (let i = 0; i < 10; i++) {
+          for (let j = 0; j < 10; j++) {
+              ctx.strokeRect(i * 60, j * 60, 60, 60);
+          }
+      }
+      event.preventDefault();
+      const seed = event.target.seed.value;
+      const sludgeComponents = [
+          ["applecrackerlasagna", "Apple Cracker Lasagna", 4, 1],
+          ["benson20", "Benson", 3, 3],
+          ["buffalo", "Buffalo Wild Wings", 6, 1],
+          ["can_you", "CAN YOU", 6, 2],
+          ["cheeseballs", "ooga booga cheeseballs", 7, 1],
+          ["corrupt", "Uncanny Cat", 1, 1],
+          ["craig", "Craig", 1, 1],
+          ["depression_starts", "depression starts", 6, 1],
+          ["groundhog_day", "GROUNDHOG DAY", 5, 2],
+          ["mario_new", "#mario-new", 4, 1],
+          ["mario_old", "#mario-old", 4, 1],
+          ["nik_l_nip", "Nik-L-Nip mini drinks", 4, 3],
+          ["penny", "YOU REMIND ME OF A PENNY.", 6, 1],
+          ["peter_old", "Peter Old", 4, 3],
+          ["samson", "john samson", 4, 1],
+          ["socialcredit_bad", "Social Credit (Bad)", 2, 2],
+          ["socialcredit_good", "Social Credit (Good)", 2, 2],
+          ["steamhappy", ":steamhappy:", 1, 1],
+          ["timcord", "Timcord", 4, 2],
+          ["transparentweezer", "Transparent Weezer", 1, 1],
+          ["weezer", "Weezer", 1, 1],
+          ["willoff", ":willoff:", 2, 2],
+          ["with_dementia", "WITH DEMENTIA?", 5, 1],
+          ["yummers", "YUMMERS", 2, 2]
+      ];
+
+      const componentCount = ((seed * 7) % 3) + 4;
+
+      var chosenComponents = [];
+
+      for (let i = 0; i < componentCount; i++) {
+          chosenComponents.push(sludgeComponents[((seed * 5) + (i * 29)) % sludgeComponents.length]);
+          chosenComponents[i].push(((seed * 11) + (i * 13)) % 10);
+          chosenComponents[i].push(((seed * 17) + (i * 19)) % 10);
+          if (chosenComponents[i][4] >= (10 - chosenComponents[i][2])) {
+              chosenComponents[i][4] = 10 - chosenComponents[i][2] - 1;
+          }
+          if (chosenComponents[i][5] >= (10 - chosenComponents[i][3])) {
+              chosenComponents[i][5] = 10 - chosenComponents[i][3] - 1;
+          }
+      }
+
+      const columns = "ABCDEFGHIJ"
+
+      var images = [];
+
+      for (let i in chosenComponents) {
+          images.push(new Image());
+          images[i].src = `img/Logic Gays/components/${chosenComponents[i][0]}.png`;
+          document.getElementById("sludgeInstructions").innerHTML += `<li>${chosenComponents[i][1]} at ${columns[chosenComponents[i][4]]}${chosenComponents[i][5] + 1}</li>`;
+          ctx.drawImage(images[i], chosenComponents[i][4] * 60, chosenComponents[i][5] * 60);
+      }
+  }
 </script>
 </body>
 </html>
