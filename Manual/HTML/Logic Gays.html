@@ -9,151 +9,6 @@
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <script src="js/ktane-utils.js"></script>
     <script src="js/jquery.3.7.0.min.js"></script>
-    <script src="js/ruleseed.js"></script>
-    <script>
-      function serial(rnd) {
-	  const count = rnd.next(1, 4);
-	  const characters = "ABCDEFGHIJLMNPQRSTUVWXZ0123456789";
-	  var first = "";
-	  var second = "";
-	  var third = "";
-	  switch (count) {
-	  case 1:
-	      return characters[rnd.next(0, characters.length)];
-	  case 2:
-	      first = characters[rnd.next(0, characters.length)];
-	      second = characters[rnd.next(0, characters.length)];
-	      while (second === first) {
-		  second = characters[rnd.next(0, characters.length)];
-	      }
-	      return `${first} and ${second}`;
-	  case 3:
-	      first = characters[rnd.next(0, characters.length)];
-	      second = characters[rnd.next(0, characters.length)];
-	      while (second === first) {
-		  second = characters[rnd.next(0, characters.length)];
-	      }
-	      third = characters[rnd.next(0, characters.length)];
-	      while (third === first || third === second) {
-		  third = characters[rnd.next(0, characters.length)];
-	      }
-	      return `${first}, ${second} and ${third}`;
-	  default:
-	      return "A, B or C";
-	  }
-      }
-      function setDefaultRules(rnd) {
-          setRules(rnd);
-      }
-      function setRules(rnd) {
-          /*
-	  const lowerConstantLimit = 2;
-	  const upperConstantLimit = 15;
-	  const lowerDigitLimit = 2;
-	  const upperDigitLimit = 9;
-	  const TIMCORD = 369883232767836161;
-	  const messages = [
-	      [734505541166039120, 921869262681931826],
-	      [428316579059466261, 938338637697925150]
-	  ];
-	  var faceComponents = [
-	      ["benson20", "Benson"],
-	      ["corrupt", "Uncanny Cat"],
-	      ["craig", "Craig"],
-	      ["steamhappy", ":steamhappy:"],
-	      ["willoff", ":willoff:"],
-	      ["yummers", "YUMMERS"]
-	  ];
-	  var sludgeComponents = [
-	      ["benson20", "Benson"],
-	      ["corrupt", "Uncanny Cat"],
-	      ["craig", "Craig"],
-	      ["steamhappy", ":steamhappy:"],
-	      ["willoff", ":willoff:"],
-	      ["yummers", "YUMMERS"],
-	      ["applecrackerlasagna", "Apple Cracker Lasagna"],
-	      ["buffalo", "Buffalo Wild Wings"],
-	      ["can_you", "CAN YOU"],
-	      ["cheeseballs", "ooga booga cheeseballs"],
-	      ["depression_starts", "depression starts"],
-	      ["groundhog_day", "GROUNDHOG DAY"],
-	      ["mario_new", "#mario-new"],
-	      ["mario_old", "#mario-old"],
-	      ["nik_l_nip", "Nik-L-Nip mini drinks"],
-	      ["penny", "YOU REMIND ME OF A PENNY."],
-	      ["peter_old", "Peter Old"],
-	      ["samson", "john samson"],
-	      ["timcord", "Timcord"],
-	      ["transparentweezer", "Transparent Weezer"],
-	      ["weezer", "Weezer"],
-	      ["with_dementia", "WITH DEMENTIA?"]
-      ];
-      
-	  const conditions = [
-	      "CONSTANT",
-	      "the number of occurrences of CHARS in the serial number",
-	      "the number of batteries",
-	      "the number of lit indicators",
-	      "the number of indicators",
-	      "the number of unlit indicators"
-	  ];
-	  const conditionsSecond = [
-	      "CONSTANT",
-	      "the number of times the GIF has been prompted",
-	      "the number of times the GIF has been accepted",
-	      "the number of times the GIF has been denied"
-	  ];
-	  const operators = [
-	      "plus",
-	      "minus",
-	      "multiplied by",
-	      "divided by (round result down)",
-	      "divided by (round result up)",
-	      "divided by (round result normally)"
-	  ];
-	  var count = 0;
-	  var page = 1;
-	  rnd.shuffleFisherYates(sludgeComponents);
-	  for (var [fileName, fileDescriptor] of sludgeComponents) {
-	      var table = document.getElementById(`sludgeComponents${page}`);
-	      var condition = conditions[rnd.next(0, conditions.length)];
-	      if (rnd.next(0, 4) <= 2) {
-		  var firstPart = condition;
-		  var secondPart = conditionsSecond[rnd.next(0, conditionsSecond.length)];
-		  if (firstPart !== "CONSTANT" || secondPart !== "CONSTANT") {
-		      condition += ` ${operators[rnd.next(0, operators.length)]} ${secondPart}`;
-		  }
-	      }
-	      let chosenConstants = [];
-	      while (condition.includes("CONSTANT")) {
-		  chosenConstant = rnd.next(lowerConstantLimit, upperConstantLimit + 1);
-		  if (!chosenConstants.includes(chosenConstant)) {
-		      condition = condition.replace("CONSTANT", chosenConstant);
-		  }
-		  chosenConstants.push(chosenConstant);
-	      }
-	      let chosenCharGroups = [];
-	      while (condition.includes("CHARS")) {
-		  chosenCharGroup = serial(rnd);
-		  if (!chosenCharGroups.includes(chosenCharGroup)) {
-		      condition = condition.replace("CHARS", serial(rnd));
-		  }
-		  chosenCharGroups.push(chosenCharGroup);
-	      }
-	      
-	      var row = table.insertRow();
-	      var item = row.insertCell();
-	      var itemCondition = row.insertCell();
-	      item.innerHTML = `<img src="img/Logic Gays/components/${fileName}.png" height=50><br>${fileDescriptor}`;
-	      itemCondition.innerText = condition.charAt(0).toUpperCase() + String(condition).slice(1);
-	      count++;
-	      if (count >= 8) {
-		  page++;
-		  count = 0;
-	      }
-	  }*/
-        }
-    </script>
     <!-- Remove the whole style tag if empty -->
     <style>
         /* Remove this if you do not have any tables */
@@ -180,19 +35,16 @@
                 <p class="flavour-text">(i) It's all ragebait</p>
                 <p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the number of times that this occurs will play a role in solving the module.</b></p>
                 <p>This module will start by displaying a Normal Timcord screenshot. The screenshot will change every time a <a href="https://ktane.timwi.de/More/Ignore%20Table.html#mod=logicgays">non-ignored module</a> is solved.</p>
-                <p>Take the message ID of the first message in the screenshot (see lookup table). Apply the transformation specified by the emoticon in the bottom left of the module. If this is the first stage, leave the number as-is; if not, apply the logic gate associated with the emoticon in the bottom-right to the message ID and the result of the previous stage, and use that as the new result.</p>
-                <p>Once all non-ignored modules have been solved, the module will show the template for Timcord sludge, alongside a selection of components to use and a 10x10 grid on which to place them.</p>
+                <p>Take the message ID of the first message in the screenshot (see lookup table). Apply the logic gate between the first and second halves of the binary representation of the message ID specified by the emoticon in the bottom left. If this is the first stage, leave the number as-is; if not, apply the logic gate associated with the emoticon in the bottom right to the result of the previous stage, and use that as the new result.</p>
                 <ul>
-                    <li>:3C (keep as is, AND)</li>
-                    <li>^W^ (reverse, NAND)</li>
-                    <li>::3 (swap first and second half, OR)</li>
-                    <li>-W- (invert all, NOR)</li>
-                    <li>X3C (invert every odd-indexed bit, XOR)</li>
-                    <li>&gt;W&lt; (invert every even-indexed bit, XNOR)</li>
+                    <li><b>:3C</b>: AND</li>
+                    <li><b>^W^</b>: NAND</li>
+                    <li><b>::3</b>: OR</li>
+                    <li><b>-W-</b>: NOR</li>
+                    <li><b>X3C</b>: XOR</li>
+                    <li><b>&gt;W&lt;</b>: XNOR</li>
                 </ul>
-		<p>
-		  There are 4 locations to place a component: over the I'LL HEAT text, over the LASAGNA text, the bottom left corner and the bottom right corner. Components can be placed over each other if needed.
-		</p>
+                <p>Once all non-ignored modules have been solved, the module will show the template for Timcord sludge, alongside a selection of components to use. Use the final number obtained as a seed in the interactive below to generate the proper sludge.</p>
             </div>
             <div class="page-footer relative-footer">1</div>
         </div>
@@ -206,7 +58,7 @@
                 </canvas>
                 <form id="sludgeForm" style="margin-top: 10px;">
                     <label for="seed">Seed (decimal base):</label>
-                    <input type="number" id="seed" name="seed" min="0" max="9223372036854775807" />
+                    <input type="number" id="seed" name="seed" min="0" max="4294967295" />
                     <input type="submit" value="Generate Sludge">
                 </form>
                 <ol id="sludgeInstructions">
@@ -328,11 +180,6 @@
 
   img.addEventListener("load", () => {
       ctx.drawImage(img, 0, 0);
-      for (let i = 0; i < 10; i++) {
-          for (let j = 0; j < 10; j++) {
-              ctx.strokeRect(i * 60, j * 60, 60, 60);
-          }
-      }
   });
 
   document.getElementById("sludgeForm").onsubmit = generateSludge;
@@ -342,65 +189,409 @@
       document.getElementById("sludgeInstructions").innerHTML = "";
 
       ctx.drawImage(img, 0, 0);
-      for (let i = 0; i < 10; i++) {
-          for (let j = 0; j < 10; j++) {
-              ctx.strokeRect(i * 60, j * 60, 60, 60);
-          }
-      }
       event.preventDefault();
       const seed = event.target.seed.value;
-      const sludgeComponents = [
-          ["applecrackerlasagna", "Apple Cracker Lasagna", 4, 1],
-          ["benson20", "Benson", 3, 3],
-          ["buffalo", "Buffalo Wild Wings", 6, 1],
-          ["can_you", "CAN YOU", 6, 2],
-          ["cheeseballs", "ooga booga cheeseballs", 7, 1],
-          ["corrupt", "Uncanny Cat", 1, 1],
-          ["craig", "Craig", 1, 1],
-          ["depression_starts", "depression starts", 6, 1],
-          ["groundhog_day", "GROUNDHOG DAY", 5, 2],
-          ["mario_new", "#mario-new", 4, 1],
-          ["mario_old", "#mario-old", 4, 1],
-          ["nik_l_nip", "Nik-L-Nip mini drinks", 4, 3],
-          ["penny", "YOU REMIND ME OF A PENNY.", 6, 1],
-          ["peter_old", "Peter Old", 4, 3],
-          ["samson", "john samson", 4, 1],
-          ["socialcredit_bad", "Social Credit (Bad)", 2, 2],
-          ["socialcredit_good", "Social Credit (Good)", 2, 2],
-          ["steamhappy", ":steamhappy:", 1, 1],
-          ["timcord", "Timcord", 4, 2],
-          ["transparentweezer", "Transparent Weezer", 1, 1],
-          ["weezer", "Weezer", 1, 1],
-          ["willoff", ":willoff:", 2, 2],
-          ["with_dementia", "WITH DEMENTIA?", 5, 1],
-          ["yummers", "YUMMERS", 2, 2]
-      ];
+      const sludge_base = {
+            "name": "Base",
+            "placeable_areas": {
+            "freespace_above": {
+                "name": "free space above text",
+                "x": 0.067,
+                "y": 0.067
+            },
+            "benson_face": {
+                "name": "Benson's face",
+                "x": 0.65,
+                "y": 0.13
+            },
+            "text_ill": {
+                "name": "I'LL",
+                "x": 0.10,
+                "y": 0.29
+            },
+            "text_heat": {
+                "name": "HEAT",
+                "x": 0.28,
+                "y": 0.28
+            },
+            "text_lasagna": {
+                "name": "LASAGNA",
+                "x": 0.10,
+                "y": 0.50
+            },
+            "freespace_below": {
+                "name": "free space below text",
+                "x": 0.10,
+                "y": 0.63
+            },
+            "corner_bl": {
+                "name": "bottom left corner",
+                "x": 0.017,
+                "y": 0.90
+            },
+            "corner_br": {
+                "name": "bottom right corner",
+                "x": 0.63,
+                "y": 0.90
+            }
+            }
+        };
+      const sludgeComponents = {
+        "applecrackerlasagna": {
+            "name": "Apple Cracker Lasagna",
+            "positions": {
+            "sludge_base": {
+                "text_lasagna": 0.50
+            }
+            },
+            "placeable_areas": {
+            "text_lasagna": {
+                "name": "Lasagna",
+                "x": 0.67,
+                "y": 0.0
+            }
+            }
+        },
+        "benson20": {
+            "name": "Benson",
+            "positions": {
+            "sludge_base": {
+                "benson_face": 0.67
+            }
+            }
+        },
+        "buffalo": {
+            "name": "BUFFALO WILD WINGS",
+            "positions": {
+            "sludge_base": {
+                "text_heat": 2.0,
+                "text_lasagna": 2.0,
+                "corner_bl": 1.3,
+                "corner_br": 1.2
+            },
+            "applecrackerlasagna": {
+                "text_lasagna": 2.0
+            },
+            "peter_old": {
+                "text_peterold": 2.0
+            },
+            "penny": {
+                "text_penny": 2.0
+            }
+            },
+            "placeable_areas": {
+            "text_wings": {
+                "name": "WINGS",
+                "x": 0.66,
+                "y": 0.0
+            }
+            }
+        },
+        "can_you": {
+            "name": "CAN YOU",
+            "positions": {
+            "sludge_base": {
+                "freespace_above": 1.0,
+                "text_ill": 1.0
+            }
+            },
+            "placeable_areas": {
+            "text_you": {
+                "name": "YOU",
+                "x": 0.50,
+                "y": 0.50
+            }
+            }
+        },
+        "cheeseballs": {
+            "name": "ooga booga cheeseballs",
+            "positions": {
+            "sludge_base": {
+                "text_heat": 3.0,
+                "text_lasagna": 3.0,
+                "corner_bl": 2.0,
+                "corner_br": 2.0
+            },
+            "applecrackerlasagna": {
+                "text_lasagna": 3.0
+            },
+            "penny": {
+                "text_penny": 3.0
+            }
+            },
+            "placeable_areas": {
+            "text_balls": {
+                "name": "balls",
+                "x": 0.71,
+                "y": 0.0
+            }
+            }
+        },
+        "corrupt": {
+            "name": "Uncanny Cat",
+            "positions": {
+            "sludge_base": {
+                "benson_face": 3.0
+            }
+            }
+        },
+        "craig": {
+            "name": "Craig",
+            "positions": {
+            "sludge_base": {
+                "benson_face": 1.75
+            }
+            }
+        },
+        "depression_starts": {
+            "name": "depression starts",
+            "positions": {
+            "sludge_base": {
+                "text_lasagna": 2.0
+            },
+            "buffalo": {
+                "text_wings": 0.5
+            },
+            "can_you": {
+                "text_you": 2.0
+            },
+            "with_dementia": {
+                "text_dementia": 2.0
+            }
+            }
+        },
+        "groundhog_day": {
+            "name": "GROUNDHOG DAY",
+            "positions": {
+            "sludge_base": {
+                "corner_br": 0.25
+            }
+            }
+        },
+        "mario_new": {
+            "name": "#mario-new",
+            "positions": {
+            "sludge_base": {
+                "text_lasagna": 1.0
+            },
+            "cheeseballs": {
+                "text_balls": 0.15
+            }
+            }
+        },
+        "mario_old": {
+            "name": "#mario-old",
+            "positions": {
+            "sludge_base": {
+                "text_lasagna": 1.0
+            },
+            "cheeseballs": {
+                "text_balls": 0.15
+            }
+            }
+        },
+        "nik_l_nip": {
+            "name": "Nik-L-Nip mini drinks",
+            "positions": {
+            "sludge_base": {
+                "freespace_above": 0.50,
+                "freespace_below": 0.50
+            }
+            }
+        },
+        "penny": {
+            "name": "YOU REMIND ME OF A PENNY.",
+            "positions": {
+            "sludge_base": {
+                "text_ill": 1.0,
+                "text_lasagna": 1.0
+            }
+            },
+            "placeable_areas": {
+            "text_penny": {
+                "name": "PENNY.",
+                "x": 0.71,
+                "y": 0.0
+            }
+            }
+        },
+        "peter_old": {
+            "name": "Peter Old",
+            "positions": {
+            "sludge_base": {
+                "freespace_above": 0.20,
+                "freespace_below": 0.20
+            }
+            },
+            "placeable_areas": {
+            "text_peterold": {
+                "name": "Peter Old",
+                "x": 0.14,
+                "y": 0.61
+            }
+            }
+        },
+        "samson": {
+            "name": "can i show you a gif",
+            "positions": {
+            "sludge_base": {
+                "text_lasagna": 1.0,
+                "corner_bl": 0.80
+            },
+            "can_you": {
+                "text_you": 1.0
+            }
+            },
+            "placeable_areas": {
+            "text_gif": {
+                "name": "gif",
+                "x": 0.69,
+                "y": 0.5
+            }
+            }
+        },
+        "steamhappy": {
+            "name": ":steamhappy:",
+            "positions": {
+            "sludge_base": {
+                "benson_face": 1.50
+            }
+            }
+        },
+        "timcord": {
+            "name": "Timcord",
+            "positions": {
+            "sludge_base": {
+                "corner_br": 1.0
+            }
+            }
+        },
+        "willoff": {
+            "name": ":willoff:",
+            "positions": {
+            "sludge_base": {
+                "benson_face": 1.50
+            }
+            }
+        },
+        "with_dementia": {
+            "name": "WITH DEMENTIA?",
+            "positions": {
+            "sludge_base": {
+                "freespace_below": 0.75
+            }
+            },
+            "placeable_areas": {
+            "text_dementia": {
+                "x": 0.33,
+                "name": "DEMENTIA?",
+                "y": 0.0
+            }
+            }
+        }
+    };
 
-      const componentCount = ((seed * 7) % 3) + 4;
+      const componentCount = ((seed * 7) % 3) + 10;
 
       var chosenComponents = [];
 
       for (let i = 0; i < componentCount; i++) {
-          chosenComponents.push(sludgeComponents[((seed * 5) + (i * 29)) % sludgeComponents.length]);
-          chosenComponents[i].push(((seed * 11) + (i * 13)) % 10);
-          chosenComponents[i].push(((seed * 17) + (i * 19)) % 10);
-          if (chosenComponents[i][4] >= (10 - chosenComponents[i][2])) {
-              chosenComponents[i][4] = 10 - chosenComponents[i][2] - 1;
-          }
-          if (chosenComponents[i][5] >= (10 - chosenComponents[i][3])) {
-              chosenComponents[i][5] = 10 - chosenComponents[i][3] - 1;
-          }
+          let chosenComponent = Object.keys(sludgeComponents)[((seed * 5) + (i * 29)) % Object.keys(sludgeComponents).length];
+          chosenComponents.push(sludgeComponents[chosenComponent]);
+          chosenComponents[i].file_name = chosenComponent;
       }
 
-      const columns = "ABCDEFGHIJ"
-
+      for (let i in chosenComponents) {
+        chosenComponents[i].chosen_position = {
+            "component": "sludge_base",
+            "over": Object.keys(chosenComponents[i].positions.sludge_base)[((seed * 7) + (i * 3)) % Object.keys(chosenComponents[i].positions.sludge_base).length]
+        };
+        if (Object.keys(chosenComponents[i].positions).length > 1) {
+            for (let key of Object.keys(chosenComponents[i].positions)) {
+                if (chosenComponents.map((x) => x.file_name).includes(key)) {
+                    chosenComponents[i].chosen_position = {
+                        "component": key,
+                        "over": Object.keys(chosenComponents[i].positions[key])[((seed * 11) + (i * 13)) % Object.keys(chosenComponents[i].positions[key]).length]
+                    };
+                    break;
+                }
+            }
+        }
+      }
+      
+      freeBaseSpaces = Object.keys(sludge_base.placeable_areas).filter((x) => !chosenComponents.some((y) => y.chosen_position.component === "sludge_base" && y.chosen_position.over === x));
+      
+      immovables = [];
+      
+      for (var component of chosenComponents) {
+        componentMatch = (x) => x.chosen_position.component === component.chosen_position.component && x.chosen_position.over === component.chosen_position.over && x.file_name !== component.file_name;
+        if (chosenComponents.filter(componentMatch).length > 0) {
+          for (var component2 of chosenComponents) {
+            if (componentMatch(component2) && component2.chosen_position.component === "sludge_base") {
+              if (freeBaseSpaces.some((x) => Object.keys(component2.positions.sludge_base).includes(x))) {
+                component2.chosen_position.over = freeBaseSpaces.find((x) => Object.keys(component2.positions.sludge_base).includes(x));
+              } else {
+                  immovables.push(component2);
+              }
+            }
+          }
+        }
+      }
+      
+      for (let i = chosenComponents.length - 1; i >= 0; i--) {
+        if (immovables.includes(chosenComponents[i]) && !chosenComponents.some((x) => x.chosen_position.component === chosenComponents[i].file_name)) {
+          chosenComponents.splice(i, 1);
+        }
+      }
+      
+      const componentMap = new Map();
+      chosenComponents.forEach(comp => componentMap.set(comp.file_name, comp));
+      const sorted = [];
+      const visited = new Set();
+      
+      function visit(component) {
+        if (visited.has(component.file_name)) {
+            return;
+        }
+        const parentName = component.chosen_position.component;
+        if (parentName !== "sludge_base") {
+            const parent = componentMap.get(parentName);
+          if (parent) {
+            visit(parent);
+          }
+        }
+        visited.add(component.file_name);
+        sorted.push(component);
+      }
+      
+      
+      chosenComponents.forEach(comp => visit(comp));
+      chosenComponents = [...sorted];
+      
+      
       var images = [];
 
       for (let i in chosenComponents) {
           images.push(new Image());
-          images[i].src = `img/Logic Gays/components/${chosenComponents[i][0]}.png`;
-          document.getElementById("sludgeInstructions").innerHTML += `<li>${chosenComponents[i][1]} at ${columns[chosenComponents[i][4]]}${chosenComponents[i][5] + 1}</li>`;
-          ctx.drawImage(images[i], chosenComponents[i][4] * 60, chosenComponents[i][5] * 60);
+          images[i].src = `img/Logic Gays/components/${chosenComponents[i].file_name}.png`;
+          document.getElementById("sludgeInstructions").innerHTML += `<li><b>${chosenComponents[i].name}</b> over <b>${chosenComponents[i].chosen_position.component === "sludge_base" ? sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].name : sludgeComponents[chosenComponents[i].chosen_position.component].placeable_areas[chosenComponents[i].chosen_position.over].name}</b> of <b>${chosenComponents[i].chosen_position.component === "sludge_base" ? "Base" : sludgeComponents[chosenComponents[i].chosen_position.component].name}</b></li>`;
+          if (chosenComponents[i].chosen_position.component === "sludge_base") {
+            chosenComponents[i].coordinates = {
+                "x": img.width * sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].x,
+                "y": img.height * sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].y,
+                "w": images[i].width * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over],
+                "h": images[i].height * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over]
+            };
+          } else {
+            placeOn = chosenComponents.find((x) => x.file_name === chosenComponents[i].chosen_position.component);
+            chosenComponents[i].coordinates = {
+                "x": placeOn.coordinates.x + (placeOn.coordinates.w * placeOn.placeable_areas[chosenComponents[i].chosen_position.over].x),
+                "y": placeOn.coordinates.y + (placeOn.coordinates.h * placeOn.placeable_areas[chosenComponents[i].chosen_position.over].y),
+                "w": images[i].width * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over],
+                "h": images[i].height * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over]
+            };
+          }
+          ctx.drawImage(images[i], chosenComponents[i].coordinates.x, chosenComponents[i].coordinates.y, chosenComponents[i].coordinates.w, chosenComponents[i].coordinates.h);
       }
   }
 </script>
