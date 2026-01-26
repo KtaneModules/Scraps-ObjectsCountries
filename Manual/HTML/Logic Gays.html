@@ -720,10 +720,10 @@
 
   var page = 3;
 
-  console.log(normalTimcordScreenshots.filter((x) => x !== null).length, "screenshots");
+  // console.log(normalTimcordScreenshots.filter((x) => x !== null).length, "screenshots");
 
   const permission = ["aeiou", "Toasterblast", "KJ", "Violet", "Milly", "Craig", "download", "Xen", "Brea", "SolitaryHooman", "Avery", "HeroCraftMan643", "FancyXC", "Thad", "wab ib", "Phil", "Worm", "PepsiMan2", "smosh.com", "Powerguard", "Monky", "Zincwad", "ayyimyou", "Sheska", "M-0", "egg", "RiotRebirth", "Tacitgamingfan", "ispice", "Quadrax", "Lexi", "Syntheta", "Quarniper", "Phoenix", "Lucy", "Fursona Johnson Jackson", "Vice", "glubo", "Harper", "Womster", "TheLobsterFoam", "Jax"];
-  console.log(permission.length - 2, "users have given permission"); // - 2 for aeiou, which is a bot, and Vice, which is meeee ::3c
+  // console.log(permission.length - 2, "users have given permission"); // - 2 for aeiou, which is a bot, and Vice, which is meeee ::3c
 
   var timcorders = new Set();
 
@@ -748,7 +748,7 @@
       }
   }
 
-  console.log(timcorders);
+  // console.log(timcorders);
   
   const canvas = document.getElementById("sludgeResult");
   const ctx = canvas.getContext("2d");
@@ -1084,12 +1084,15 @@
             area.possible_components = [null];
             for (var [component2, data2] of Object.entries(sludgeComponents)) {
               if (Object.keys(data2.positions).includes(component) && Object.keys(data2.positions[component]).includes(area_name)) {
-                area.possible_components.push(component2);
+                area.possible_components.push({"component": component2, "scale": data2.positions[component][area_name]});
               }
             }
           }
         }
       }
+
+    console.log(sludge_base);
+      console.log(sludgeComponents);
 
       const componentCount = ((seed * 7n) % 3n) + 4n;
 
