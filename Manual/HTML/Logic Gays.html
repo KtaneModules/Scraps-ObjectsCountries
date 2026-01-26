@@ -19,7 +19,7 @@
 
         /* Remove this if you only have a single page */
         .page-footer::before { content: 'Page '; }
-        .page-footer::after { content: ' of 5'; }
+        .page-footer::after { content: ' of 12'; }
     </style>
 </head>
 <body>
@@ -33,9 +33,9 @@
                 <img src="img/Component/Logic Gays.svg" class="diagram">
                 <h2>On the Subject of Logic Gays</h2>
                 <p class="flavour-text">(i) It's all ragebait</p>
-                <p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking, but the number of times that this occurs will play a role in solving the module.</b></p>
+                <p><b>This module will occasionally prompt the defuser to see a GIF. The defuser is free to accept or reject this offer without risk of striking.</b></p>
                 <p>This module will start by displaying a Normal Timcord screenshot. The screenshot will change every time a <a href="https://ktane.timwi.de/More/Ignore%20Table.html#mod=logicgays">non-ignored module</a> is solved.</p>
-                <p>Take the message ID of the first message in the screenshot (see lookup table). Apply the logic gate between the first and second halves of the binary representation of the message ID specified by the emoticon in the bottom left. If this is the first stage, leave the number as-is; if not, apply the logic gate associated with the emoticon in the bottom right to the result of the previous stage, and use that as the new result.</p>
+                <p>Take the message ID of the first message in the screenshot (see lookup table). If this is the first stage, leave the number as-is; if not, apply the logic gate associated with the emoticon in the bottom right to the result of the previous stage, and use that as the new result.</p>
                 <ul>
                     <li><b>:3C</b>: AND</li>
                     <li><b>^W^</b>: NAND</li>
@@ -58,7 +58,7 @@
                 </canvas>
                 <form id="sludgeForm" style="margin-top: 10px;">
                     <label for="seed">Seed (decimal base):</label>
-                    <input type="number" id="seed" name="seed" min="0" max="4294967295" />
+                    <input type="number" id="seed" name="seed" min="0" max="18446744073709551615" />
                     <input type="submit" value="Generate Sludge">
                 </form>
                 <ol id="sludgeInstructions">
@@ -72,26 +72,21 @@
                 <span class="page-header-section-title">Logic Gays</span>
             </div>
             <div class="page-content">
+            <h3>Normal Timcord Lookup Table</h3>
+            <p>All users involved in the screenshots displayed have given explicit permission for their likenesses and these moments to be used in this module.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>ID of First Message</th>
+                  <th>Transcription</th>
+                </tr>
+              </thead>
+              <tbody id="ntLookup0">
+              </tbody>
+            </table>
             </div>
             <div class="page-footer relative-footer">3</div>
-        </div>
-        <div class="page page-bg-04">
-            <div class="page-header">
-                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Logic Gays</span>
-            </div>
-            <div class="page-content">
-            </div>
-            <div class="page-footer relative-footer">4</div>
-        </div>
-        <div class="page page-bg-05">
-            <div class="page-header">
-                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Logic Gays</span>
-            </div>
-            <div class="page-content">
-            </div>
-            <div class="page-footer relative-footer">5</div>
         </div>
     </div>
 </div>
@@ -172,6 +167,589 @@
       "willoff"
   ];
   document.getElementsByClassName('flavour-text')[0].innerHTML = "ℹ️ " + flavorTexts[(Math.random() * flavorTexts.length) | 0];
+
+  const normalTimcordScreenshots = [
+      {
+          "id": 1168718537200783360n,
+          "transcription": [
+              {
+                  "sender": "Violet",
+                  "message": "10% luck<br>20% skill<br>15% concentrated power of will<br>5% pleasure<br>50% pain<br>100% reason to remember the name"
+              },
+              {
+                  "sender": "Jax",
+                  "message": "What name"
+              },
+              {
+                  "sender": "Craig",
+                  "message": "Jumbo Wumbo"
+              }
+          ]
+      },
+      {
+          "id": 1320852374352429147n,
+          "transcription": [
+              {
+                  "sender": "Milly",
+                  "message": "yall ever drink julmust"
+              },
+              {
+                  "sender": "Milly",
+                  "message": "goes crazy<br><img src=\"img/Logic Gays/normalTimcord/assets/julmust.jpg\" height=\"100\">"
+              },
+              {
+                  "sender": "Phil",
+                  "message": "fucking what"
+              },
+              {
+                  "sender": "download",
+                  "message": "y'all ever drink squamgult"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 970685288571604993n,
+          "transcription": [
+              {
+                  "sender": "Brea",
+                  "message": "currently i have one dollar"
+              },
+              {
+                  "sender": "Xen",
+                  "message": "YOUR COUNTRY DOESNT USE DOLLARS<br><img src=\"img/Logic Gays/normalTimcord/assets/YELL.png\" height=\"100\">"
+              }
+          ]
+      },
+      {
+          "id": 925628516035342368n,
+          "transcription": [
+              {
+                  "sender": "download",
+                  "message": "this is the squishy man I squish<br><img src=\"img/Logic Gays/normalTimcord/assets/squishyman.jpg\" height=\"100\">"
+              },
+              {
+                  "sender": "download",
+                  "message": "I pray that he does not retaliate"
+              }
+          ]
+      },
+      {
+          "id": 949900288024789052n,
+          "transcription": [
+              {
+                  "sender": "download",
+                  "message": "hey guys I'm back for three or more minutes how has the humor changed since I've been gone"
+              },
+              {
+                  "sender": "Avery",
+                  "message": "<img src=\"img/Logic Gays/normalTimcord/assets/emoji_strange.png\" height=\"20\" /> strange"
+              },
+              {
+                  "sender": "download",
+                  "message": "ok so not at all 👍"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 881286771843928124n,
+          "transcription": [
+              {
+                  "sender": "wab ib",
+                  "message": "Friday Night Funking isn’t just an “okay” soundtrack, it’s ahead of it’s time. Nobody understands it’s minimalist electronic sound, because it’s not in the norm yet. Everyone who is like this is a complete punk, and doesn’t understand real music. It truly is the musical Mona Lisa of our time."
+              },
+              {
+                  "sender": "HeroCraftMan643",
+                  "message": "I like the Rainbow Road theme from Super Mario Kart on the Super Nintendo Entertainment System."
+              },
+              {
+                  "sender": "wab ib",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/strangle.jpg\" width=\"100\" />"
+              }
+          ]
+      },
+      {
+          "id": 1311078677630418945n,
+          "transcription": [
+              {
+                  "sender": "Womster",
+                  "message": "this DEER. was eating a APPLE. in my YARD?)(.😂😂😂😂😂😍🥰😍🥰😍"
+              },
+              {
+                  "sender": "egg",
+                  "message": "this Door is holding an April 🍎 in its Melt"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 912419885013958706n,
+          "transcription": [
+              {
+                  "sender": "FancyXC",
+                  "message": "my chair broke my ass"
+              },
+              {
+                  "sender": "FancyXC",
+                  "message": "my ass is broken"
+              },
+              {
+                  "sender": "glubo",
+                  "message": "lol"
+              },
+              {
+                  "sender": "Lucy",
+                  "message": "WAAAB"
+              },
+              {
+                  "sender": "glubo",
+                  "message": "chair beats rock"
+              },
+              {
+                  "sender": "FancyXC",
+                  "message": "it is the worst chari"
+              },
+              {
+                  "sender": "FancyXC",
+                  "message": "youre laughing. my ass is broken and youre laughing."
+              },
+              {
+                  "sender": "glubo",
+                  "message": "lol"
+              }
+          ]
+      },
+      {
+          "id": 941402933143142460n,
+          "transcription": [
+              {
+                  "sender": "Thad",
+                  "message": "I feel very heavy"
+              },
+              {
+                  "sender": "wab ib",
+                  "message": "I think you got food poisoning"
+              },
+              {
+                  "sender": "Thad",
+                  "message": "I’ll walk it off"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 1403174177695076393n,
+          "transcription": [
+              {
+                  "sender": "Craig",
+                  "message": "the fastest way to go from Point A to Point B is a straight line"
+              },
+              {
+                  "sender": "Phoenix",
+                  "message": "what if i don’t want to"
+              },
+              {
+                  "sender": "KJ",
+                  "message": "your loss"
+              },
+              {
+                  "sender": "Craig",
+                  "message": "then you're making this more complicated than they have to be"
+              },
+              {
+                  "sender": "Lexi",
+                  "message": "gort"
+              }
+          ]
+      },
+      {
+          "id": 855110639935422495n,
+          "transcription": [
+              {
+                  "sender": "KJ",
+                  "message": "that's it<br>(un-nerfs your darts)"
+              },
+              {
+                  "sender": "Toasterblast",
+                  "message": "(they're bullets now)"
+              },
+              {
+                  "sender": "KJ",
+                  "message": "(they won't fit in the barrel)"
+              },
+              {
+                  "sender": "Toasterblast",
+                  "message": "(make it bigger idiot)"
+              },
+              {
+                  "sender": "KJ",
+                  "message": "(the j)"
+              }
+          ]
+      },
+      {
+          "id": 1158779004724199495n,
+          "transcription": [
+              {
+                  "sender": "Worm",
+                  "message": "the national guard recruiter has CAKE"
+              },
+              {
+                  "sender": "Monky",
+                  "message": "What flavor"
+              },
+              {
+                  "sender": "Worm",
+                  "message": "ASS"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 1024132595560235068n,
+          "transcription": [
+              {
+                  "sender": "Jax",
+                  "message": "Monkey god bump on his head"
+              },
+              {
+                  "sender": "Jax",
+                  "message": "Jumped on the fucking bed"
+              },
+              {
+                  "sender": "Quarniper",
+                  "message": "mommy call the doctor and the doctor said :"
+              },
+              {
+                  "sender": "ispice",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/monkeymindblown.jpg\" height=\"100\">"
+              }
+          ]
+      },
+      {
+          "id": 1038772083016093736n,
+          "transcription": [
+              {
+                  "sender": "glubo",
+                  "message": "im just surprised theyre giving it out for free"
+              },
+              {
+                  "sender": "Avery",
+                  "message": "only the primitive ones are free"
+              },
+              {
+                  "sender": "Avery",
+                  "message": "stone aged"
+              },
+              {
+                  "sender": "glubo",
+                  "message": "computer produce image of stone tool"
+              }
+          ]
+      },
+      {
+          "id": 913006261874868254n,
+          "transcription": [
+              {
+                  "sender": "PepsiMan2",
+                  "message": "right left"
+              },
+              {
+                  "sender": "PepsiMan2",
+                  "message": "reft"
+              },
+              {
+                  "sender": "PepsiMan2",
+                  "message": "light"
+              },
+              {
+                  "sender": "PepsiMan2",
+                  "message": "i am so tired"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 1174493303249580082n,
+          "transcription": [
+              {
+                  "sender": "Tacitgamingfan",
+                  "message": "hi sol!"
+              },
+              {
+                  "sender": "aeiou",
+                  "message": "Hi sol!"
+              },
+              {
+                  "sender": "Tacitgamingfan",
+                  "message": "hi tim!"
+              },
+              {
+                  "sender": "aeiou",
+                  "message": "Hi tim!"
+              },
+              {
+                  "sender": "Tacitgamingfan",
+                  "message": "hi craig!"
+              },
+              {
+                  "sender": "aeiou",
+                  "message": "Hi craig!"
+              },
+              {
+                  "sender": "smosh.com",
+                  "message": "hi cele!"
+              },
+              {
+                  "sender": "aeiou",
+                  "message": "Will you shut up cele."
+              }
+          ]
+      },
+      {
+          "id": 1414825179405619211n,
+          "transcription": [
+              {
+                  "sender": "FancyXC",
+                  "message": "when someone instructs you to be free, and you do so, did you truly follow your heart and become free from others’ commands, or are you still just following their instructions, remaining a sheep and a slave to what other people make of you?"
+              },
+              {
+                  "sender": "Fursona Johnson Jackson",
+                  "message": "sensual poob has remarried their 5th gloopson"
+              },
+              {
+                  "sender": "Syntheta",
+                  "message": "the duality of timcord"
+              },
+              {
+                  "sender": "smosh.com",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/tom-brady-bird.gif\" height=\"100\">"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 1090436011059859527n,
+          "transcription": [
+              {
+                  "sender": "Sheska",
+                  "message": "fan fact, tim “timotainment” timothy named his discord account “mario” in honor of his late father, mario mario"
+              },
+              {
+                  "sender": "ispice",
+                  "message": "what about luigi mario"
+              },
+              {
+                  "sender": "Powerguard",
+                  "message": "guys you're insane I anit a dylsatron alt!!! stop accusing me!"
+              },
+              {
+                  "sender": "PepsiMan2",
+                  "message": "yeah you are"
+              },
+              {
+                  "sender": "Sheska",
+                  "message": "died of drug overdose"
+              },
+              {
+                  "sender": "Zincwad",
+                  "message": "WHY did joe say that"
+              },
+              {
+                  "sender": "Zincwad",
+                  "message": "WHY did joe say that??"
+              }
+          ]
+      },
+      {
+          "id": 911742649189400606n,
+          "transcription": [
+              {
+                  "sender": "ayyimyou",
+                  "message": "you can only guess if you post something that I think is funny <img src=\"img/Logic Gays/normalTimcord/assets/emoji_rollface.png\" height=\"20\" />"
+              },
+              {
+                  "sender": "Quadrax",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/WALL.png\" height=\"100\" />"
+              },
+              {
+                  "sender": "ayyimyou",
+                  "message": "qwegeheheee"
+              }
+          ]
+  },
+  null,
+      {
+          "id": 1383988469059293204n,
+          "transcription": [
+              {
+                  "sender": "Violet",
+                  "message": "Oh my god lesbian leopard print with it looks so good"
+              },
+              {
+                  "sender": "Violet",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/lesbianleopardprints.png\" height=\"100\" />"
+              },
+              {
+                  "sender": "Zincwad",
+                  "message": "respectfully these would not fit in any fit 😭"
+              },
+              "→ Yay you made it, <b>Toasterblast</b>!",
+              {
+                  "sender": "Toasterblast",
+                  "message": "no the fuck it dont"
+              },
+              "8 😭 reactions, 7 <img src=\"img/Logic Gays/normalTimcord/assets/emoji_ultratrolled.png\" height=\"20\" /> reactions, 16 ⭐ reactions, 1 ☹️ reaction"
+          ]
+      },
+      {
+          "id": 1069131424336195714n,
+          "transcription": [
+              {
+                  "sender": "Toasterblast",
+                  "message": "lopungus is incredibly homophobic"
+              },
+              {
+                  "sender": "M-0",
+                  "message": "check it<br><img src=\"img/Logic Gays/normalTimcord/assets/lopungus1.png\" width=\"150\" />"
+              },
+              {
+                  "sender": "Toasterblast",
+                  "message": "well i fucking haven't"
+              },
+              {
+                  "sender": "M-0",
+                  "message": "<br><img src=\"img/Logic Gays/normalTimcord/assets/lopungus2.png\" width=\"150\" />"
+              }
+          ]
+      },
+      null,
+      {
+          "id": 1193324233418346527n,
+          "transcription": [
+              {
+                  "sender": "M-0",
+                  "message": "im back"
+              },
+              {
+                  "sender": "Harper",
+                  "message": "just in time for scoomis' execution!"
+              },
+              {
+                  "sender": "M-0",
+                  "message": "hi harp"
+              },
+              {
+                  "sender": "M-0",
+                  "message": "OOH OOH CAN I DO IT"
+              },
+              {
+                  "sender": "Harper",
+                  "message": "sure man!"
+              },
+              {
+                  "sender": "Tacitgamingfan",
+                  "message": "hes already dead"
+              },
+              {
+                  "sender": "egg",
+                  "message": "sorry i already shot scoomis"
+              },
+              "2 🥀 reactions"
+          ]
+      },
+      {
+          "id": 1042631428535484416n,
+          "transcription": [
+              {
+                  "sender": "Violet",
+                  "message": "There’s an Ebola outbreak in Colorado"
+              },
+              {
+                  "sender": "RiotRebirth",
+                  "message": "arbys is the 7/11 of restaurants"
+              },
+              {
+                  "sender": "TheLobsterFoam",
+                  "message": "Y’all ever had ginger beer"
+              }
+          ]
+      },
+      {
+          "id": 1095153262358954155n,
+          "transcription": [
+              {
+                  "sender": "M-0",
+                  "message": "timcord terraria server"
+              },
+              {
+                  "sender": "ispice",
+                  "message": "no"
+              },
+              {
+                  "sender": "Vice",
+                  "message": "ooh maybe ::3"
+              },
+              {
+                  "sender": "Violet",
+                  "message": "Totally"
+              }
+          ]
+      }
+  ];
+
+  const pageTemplate = `<div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Logic Gays</span>
+            </div>
+            <div class="page-content">
+            <h4>Normal Timcord Lookup Table (cont.)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>ID of First Message</th>
+                  <th>Transcription</th>
+                </tr>
+              </thead>`;
+  const pageTemplateSuffix = `
+              </tbody>
+            </table>
+            </div>`;
+
+  var page = 3;
+
+  console.log(normalTimcordScreenshots.filter((x) => x !== null).length, "screenshots");
+
+  const permission = ["aeiou", "Toasterblast", "KJ", "Violet", "Milly", "Craig", "download", "Xen", "Brea", "SolitaryHooman", "Avery", "HeroCraftMan643", "FancyXC", "Thad", "wab ib", "Phil", "Worm", "PepsiMan2", "smosh.com", "Powerguard", "Monky", "Zincwad", "ayyimyou", "Sheska", "M-0", "egg", "RiotRebirth", "Tacitgamingfan", "ispice", "Quadrax", "Lexi", "Syntheta", "Quarniper", "Phoenix", "Lucy", "Fursona Johnson Jackson", "Vice", "glubo", "Harper", "Womster", "TheLobsterFoam", "Jax"];
+  console.log(permission.length - 2, "users have given permission"); // - 2 for aeiou, which is a bot, and Vice, which is meeee ::3c
+
+  var timcorders = new Set();
+
+  for (screenshot of normalTimcordScreenshots) {
+      if (screenshot === null) {
+          page++;
+          document.getElementsByClassName("section")[0].innerHTML += `<div class="page page-bg-0${((page - 1) % 7) + 1}">${pageTemplate}<tbody id="ntLookup${page - 3}">${pageTemplateSuffix}<div class="page-footer relative-footer">${page}</div></div>`;
+      } else {
+          screenshot.transcription.forEach((x) => {
+              if (typeof x !== "string" && !permission.includes(x.sender)) {
+                  timcorders.add(x.sender);
+              }
+          });
+    document.getElementById(`ntLookup${page - 3}`).innerHTML += `<tr><td><img src="img/Logic Gays/normalTimcord/${screenshot.id}.png" width="200" /></td><td>${screenshot.id}</td><td>${screenshot.transcription.map((x) => {
+        if (typeof x === "string") {
+            return `<i>(${x})</i>`
+        } else {
+            return `<b>${x.sender}</b>: ${x.message}`;
+        }
+        }).join("<br><br>")
+        }</td></tr>`;
+      }
+  }
+
+  console.log(timcorders);
+  
   const canvas = document.getElementById("sludgeResult");
   const ctx = canvas.getContext("2d");
 
@@ -190,19 +768,19 @@
 
       ctx.drawImage(img, 0, 0);
       event.preventDefault();
-      const seed = event.target.seed.value;
+      const seed = BigInt(event.target.seed.value);
       const sludge_base = {
             "name": "Base",
             "placeable_areas": {
             "freespace_above": {
                 "name": "free space above text",
-                "x": 0.067,
-                "y": 0.067
+                "x": 0.033,
+                "y": 0.033
             },
             "benson_face": {
                 "name": "Benson's face",
-                "x": 0.65,
-                "y": 0.13
+                "x": 0.60,
+                "y": 0.08
             },
             "text_ill": {
                 "name": "I'LL",
@@ -216,13 +794,13 @@
             },
             "text_lasagna": {
                 "name": "LASAGNA",
-                "x": 0.10,
-                "y": 0.50
+                "x": 0.07,
+                "y": 0.48
             },
             "freespace_below": {
                 "name": "free space below text",
                 "x": 0.10,
-                "y": 0.63
+                "y": 0.60
             },
             "corner_bl": {
                 "name": "bottom left corner",
@@ -248,7 +826,7 @@
             "text_lasagna": {
                 "name": "Lasagna",
                 "x": 0.67,
-                "y": 0.0
+                "y": 0.50
             }
             }
         },
@@ -427,7 +1005,7 @@
             "text_peterold": {
                 "name": "Peter Old",
                 "x": 0.14,
-                "y": 0.61
+                "y": 0.80
             }
             }
         },
@@ -490,91 +1068,91 @@
             }
         }
     };
-
-      const componentCount = ((seed * 7) % 3) + 10;
-
-      var chosenComponents = [];
-
-      for (let i = 0; i < componentCount; i++) {
-          let chosenComponent = Object.keys(sludgeComponents)[((seed * 5) + (i * 29)) % Object.keys(sludgeComponents).length];
-          chosenComponents.push(sludgeComponents[chosenComponent]);
-          chosenComponents[i].file_name = chosenComponent;
-      }
-
-      for (let i in chosenComponents) {
-        chosenComponents[i].chosen_position = {
-            "component": "sludge_base",
-            "over": Object.keys(chosenComponents[i].positions.sludge_base)[((seed * 7) + (i * 3)) % Object.keys(chosenComponents[i].positions.sludge_base).length]
-        };
-        if (Object.keys(chosenComponents[i].positions).length > 1) {
-            for (let key of Object.keys(chosenComponents[i].positions)) {
-                if (chosenComponents.map((x) => x.file_name).includes(key)) {
-                    chosenComponents[i].chosen_position = {
-                        "component": key,
-                        "over": Object.keys(chosenComponents[i].positions[key])[((seed * 11) + (i * 13)) % Object.keys(chosenComponents[i].positions[key]).length]
-                    };
-                    break;
-                }
-            }
+    
+      for (var [area_name, area] of Object.entries(sludge_base.placeable_areas)) {
+        area.possible_components = [null];
+        for (var [component, data] of Object.entries(sludgeComponents)) {
+          if (Object.keys(data.positions.sludge_base).includes(area_name)) {
+            area.possible_components.push(component);
+          }
         }
       }
       
-      freeBaseSpaces = Object.keys(sludge_base.placeable_areas).filter((x) => !chosenComponents.some((y) => y.chosen_position.component === "sludge_base" && y.chosen_position.over === x));
-      
-      immovables = [];
-      
-      for (var component of chosenComponents) {
-        componentMatch = (x) => x.chosen_position.component === component.chosen_position.component && x.chosen_position.over === component.chosen_position.over && x.file_name !== component.file_name;
-        if (chosenComponents.filter(componentMatch).length > 0) {
-          for (var component2 of chosenComponents) {
-            if (componentMatch(component2) && component2.chosen_position.component === "sludge_base") {
-              if (freeBaseSpaces.some((x) => Object.keys(component2.positions.sludge_base).includes(x))) {
-                component2.chosen_position.over = freeBaseSpaces.find((x) => Object.keys(component2.positions.sludge_base).includes(x));
-              } else {
-                  immovables.push(component2);
+      for (var [component, data] of Object.entries(sludgeComponents)) {
+        if (Object.keys(data).includes("placeable_areas")) {
+          for (var [area_name, area] of Object.entries(data.placeable_areas)) {
+            area.possible_components = [null];
+            for (var [component2, data2] of Object.entries(sludgeComponents)) {
+              if (Object.keys(data2.positions).includes(component) && Object.keys(data2.positions[component]).includes(area_name)) {
+                area.possible_components.push(component2);
               }
             }
           }
         }
       }
+
+      const componentCount = ((seed * 7n) % 3n) + 4n;
+
+      var chosenComponents = {"sludge_base": {}};
       
-      for (let i = chosenComponents.length - 1; i >= 0; i--) {
-        if (immovables.includes(chosenComponents[i]) && !chosenComponents.some((x) => x.chosen_position.component === chosenComponents[i].file_name)) {
-          chosenComponents.splice(i, 1);
+      var i = 1n;
+      
+      for (var [area_name, area] of Object.entries(sludge_base.placeable_areas)) {
+        var component = area.possible_components[(seed * 5n + i * 11n) % BigInt(area.possible_components.length)];
+        while (component !== null && Object.values(chosenComponents.sludge_base).includes(component)) {
+          component = area.possible_components[(seed * 9n + i * 13n) % BigInt(area.possible_components.length)];
+          i++;
         }
+        chosenComponents.sludge_base[area_name] = component;
+        i++; // i know this might mean that i gets incremented twice but who cares lol
       }
       
-      const componentMap = new Map();
-      chosenComponents.forEach(comp => componentMap.set(comp.file_name, comp));
-      const sorted = [];
-      const visited = new Set();
       
-      function visit(component) {
-        if (visited.has(component.file_name)) {
-            return;
-        }
-        const parentName = component.chosen_position.component;
-        if (parentName !== "sludge_base") {
-            const parent = componentMap.get(parentName);
-          if (parent) {
-            visit(parent);
+      
+      for (var component of Object.values(chosenComponents.sludge_base)) {
+        if (component !== null && Object.keys(sludgeComponents[component]).includes("placeable_areas")) {
+          chosenComponents[component] = {};
+          for (var [area_name, area] of Object.entries(sludgeComponents[component].placeable_areas)) {
+            if (Object.keys(area).includes("possible_components")) {
+              var component2 = area.possible_components[(seed * 17n + i * 19n) % BigInt(area.possible_components.length)];
+              while (component2 !== null && Object.keys(chosenComponents).some((x) => Object.values(chosenComponents[x]).includes(component2))) {
+                  component2 = area.possible_components[(seed * 23n + i * 29n) % BigInt(area.possible_components.length)];
+                  i++;
+              }
+              chosenComponents[component][area_name] = component2;
+              i++;
+            }
           }
         }
-        visited.add(component.file_name);
-        sorted.push(component);
       }
       
+      images = {};
       
-      chosenComponents.forEach(comp => visit(comp));
-      chosenComponents = [...sorted];
+      coordinates = {};
       
-      
-      var images = [];
-
-      for (let i in chosenComponents) {
-          images.push(new Image());
-          images[i].src = `img/Logic Gays/components/${chosenComponents[i].file_name}.png`;
-          document.getElementById("sludgeInstructions").innerHTML += `<li><b>${chosenComponents[i].name}</b> over <b>${chosenComponents[i].chosen_position.component === "sludge_base" ? sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].name : sludgeComponents[chosenComponents[i].chosen_position.component].placeable_areas[chosenComponents[i].chosen_position.over].name}</b> of <b>${chosenComponents[i].chosen_position.component === "sludge_base" ? "Base" : sludgeComponents[chosenComponents[i].chosen_position.component].name}</b></li>`;
+      for (let [component, positions] of Object.entries(chosenComponents)) {
+        for (let [position_name, placement] of Object.entries(positions).filter((x) => x[1] !== null)) {
+          images[placement] = new Image();
+          images[placement].src = `img/Logic Gays/components/${placement}.png`;
+          document.getElementById("sludgeInstructions").innerHTML += `<li><b>${sludgeComponents[placement].name}</b> over <b>${component === "sludge_base" ? sludge_base.placeable_areas[position_name].name : sludgeComponents[component].placeable_areas[position_name].name}</b> of <b>${component === "sludge_base" ? "Base" : sludgeComponents[component].name}</b></li>`;
+          if (component === "sludge_base") {
+            coordinates[placement] = {
+              "x": img.width * sludge_base.placeable_areas[position_name].x,
+              "y": img.height * sludge_base.placeable_areas[position_name].y,
+              "w": images[placement].width * sludgeComponents[placement].positions[component][position_name],
+              "h": images[placement].height * sludgeComponents[placement].positions[component][position_name],
+            };
+          } else {
+            coordinates[placement] = {
+              "x": coordinates[component].x + (coordinates[component].w * sludgeComponents[component].placeable_areas[position_name].x),
+              "y": coordinates[component].y + (coordinates[component].h * sludgeComponents[component].placeable_areas[position_name].y),
+              "w": images[placement].width * (coordinates[component].w / images[component].width) * sludgeComponents[placement].positions[component][position_name],
+              "h": images[placement].height * (coordinates[component].h / images[component].height) * sludgeComponents[placement].positions[component][position_name]
+            };
+          }
+          ctx.drawImage(images[placement], coordinates[placement].x, coordinates[placement].y, coordinates[placement].w, coordinates[placement].h);
+        }
+          /*
           if (chosenComponents[i].chosen_position.component === "sludge_base") {
             chosenComponents[i].coordinates = {
                 "x": img.width * sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].x,
@@ -592,6 +1170,7 @@
             };
           }
           ctx.drawImage(images[i], chosenComponents[i].coordinates.x, chosenComponents[i].coordinates.y, chosenComponents[i].coordinates.w, chosenComponents[i].coordinates.h);
+          */
       }
   }
 </script>

@@ -1,0 +1,22 @@
+{
+  "BossStatus": "FullBoss",
+  "Contributors": { "Manual graphics": [ "The Timotainment Discord" ] },
+  "DefuserDifficulty": "VeryEasy",
+  "Description": "Each time a module is solved, take note of the message ID of a Timotainment Discord screenshot, and apply binary operations to it. Once finished, construct a nonsensical image of memes. Tags: discord, emoticons, ill-heat-up-some-lasagna, benson",
+  "ExpertDifficulty": "Hard",
+  "ModuleID": "logicgays",
+  "MysteryModule": "MustNotBeHiddenOrKey",
+  "Name": "Logic Gays",
+  "Origin": "Mods",
+  "Published": "2026-12-31",
+  "Quirks": "SolvesAtEnd",
+  "SortKey": "LOGICGAYS",
+  "SourceUrl": "https://github.com/ObjectsCountries/Scraps/",
+  "Souvenir": {
+    "Explanation": "Souvenir could ask about the image or emoticon shown at a given stage.",
+    "Status": "Considered"
+  },
+  "SteamID": "0",
+  "Symbol": "Lgys",
+  "Type": "Regular"
+}
