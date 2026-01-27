@@ -1091,16 +1091,17 @@
         }
       }
 
-      const componentCount = ((seed * 7n) % 3n) + 4n;
-
       var chosenComponents = {"sludge_base": {}};
+      
+      const max = 18446744073709551616n;
       
       var i = 1n;
       
       for (var [area_name, area] of Object.entries(sludge_base.placeable_areas)) {
-        var component = area.possible_components[(seed * 5n + i * 11n) % BigInt(area.possible_components.length)];
+        var component = area.possible_components[((((seed * 5n) % max) + ((i * 11n) % max)) % max) % BigInt(area.possible_components.length)];
+        console.log(component);
         while (component !== null && Object.values(chosenComponents.sludge_base).includes(component)) {
-          component = area.possible_components[(seed * 9n + i * 13n) % BigInt(area.possible_components.length)];
+          component = area.possible_components[((((seed * 9n) % max) + ((i * 13n) % max)) % max) % BigInt(area.possible_components.length)];
           i++;
         }
         chosenComponents.sludge_base[area_name] = component;
@@ -1114,9 +1115,9 @@
           chosenComponents[component] = {};
           for (var [area_name, area] of Object.entries(sludgeComponents[component].placeable_areas)) {
             if (Object.keys(area).includes("possible_components")) {
-              var component2 = area.possible_components[(seed * 17n + i * 19n) % BigInt(area.possible_components.length)];
+              var component2 = area.possible_components[((((seed * 17n) % max) + ((i * 19n) % max)) % max) % BigInt(area.possible_components.length)];
               while (component2 !== null && Object.keys(chosenComponents).some((x) => Object.values(chosenComponents[x]).includes(component2))) {
-                  component2 = area.possible_components[(seed * 23n + i * 29n) % BigInt(area.possible_components.length)];
+                  component2 = area.possible_components[((((seed * 23n) % max) + ((i * 29n) % max)) % max) % BigInt(area.possible_components.length)];
                   i++;
               }
               chosenComponents[component][area_name] = component2;
@@ -1152,25 +1153,6 @@
           }
           ctx.drawImage(images[placement], coordinates[placement].x, coordinates[placement].y, coordinates[placement].w, coordinates[placement].h);
         }
-          /*
-          if (chosenComponents[i].chosen_position.component === "sludge_base") {
-            chosenComponents[i].coordinates = {
-                "x": img.width * sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].x,
-                "y": img.height * sludge_base.placeable_areas[chosenComponents[i].chosen_position.over].y,
-                "w": images[i].width * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over],
-                "h": images[i].height * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over]
-            };
-          } else {
-            placeOn = chosenComponents.find((x) => x.file_name === chosenComponents[i].chosen_position.component);
-            chosenComponents[i].coordinates = {
-                "x": placeOn.coordinates.x + (placeOn.coordinates.w * placeOn.placeable_areas[chosenComponents[i].chosen_position.over].x),
-                "y": placeOn.coordinates.y + (placeOn.coordinates.h * placeOn.placeable_areas[chosenComponents[i].chosen_position.over].y),
-                "w": images[i].width * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over],
-                "h": images[i].height * chosenComponents[i].positions[chosenComponents[i].chosen_position.component][chosenComponents[i].chosen_position.over]
-            };
-          }
-          ctx.drawImage(images[i], chosenComponents[i].coordinates.x, chosenComponents[i].coordinates.y, chosenComponents[i].coordinates.w, chosenComponents[i].coordinates.h);
-          */
       }
   }
 </script>

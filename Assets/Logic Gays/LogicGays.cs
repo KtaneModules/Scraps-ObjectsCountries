@@ -14,68 +14,69 @@ using Random = UnityEngine.Random;
 public sealed class LogicGays : ModdedModule
 {
 
-    private ulong seed = 1320852374352429147UL;
+    private ulong seed = ~(1320852374352429147UL & 1311078677630418945UL);
+
+    private float height = -0.001f;
 
     public Texture2D sludgeTexture;
     public Texture2D texture_applecrackerlasagna, texture_benson20, texture_buffalo, texture_can_you, texture_cheeseballs, texture_corrupt, texture_craig, texture_depression_starts, texture_groundhog_day, texture_mario_new, texture_mario_old, texture_nik_l_nip, texture_penny, texture_peter_old, texture_samson, texture_steamhappy, texture_timcord, texture_willoff, texture_with_dementia;
     public GameObject sludgeBaseObject;
 
     private LogicGaysComponent sludge_base = new LogicGaysComponent("Base", new LogicGaysPlaceableArea[] {
-            new LogicGaysPlaceableArea("Benson's face", 0.6f, 0.08f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "benson20", 0.67f },
-                { "corrupt", 3.0f },
-                { "craig", 1.75f },
-                { "steamhappy", 1.5f },
-                { "willoff", 1.5f }
-                }),
-            new LogicGaysPlaceableArea("bottom left corner", 0.017f, 0.9f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "buffalo", 1.3f },
-                { "cheeseballs", 2.0f },
-                { "samson", 0.8f }
-                }),
-            new LogicGaysPlaceableArea("bottom right corner", 0.63f, 0.9f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "buffalo", 1.2f },
-                { "cheeseballs", 2.0f },
-                { "groundhog_day", 0.25f },
-                { "timcord", 1.0f }
-                }),
-            new LogicGaysPlaceableArea("free space above text", 0.033f, 0.033f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "can_you", 1.0f },
-                { "nik_l_nip", 0.5f },
-                { "peter_old", 0.2f }
-                }),
-            new LogicGaysPlaceableArea("free space below text", 0.1f, 0.6f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "nik_l_nip", 0.5f },
-                { "peter_old", 0.2f },
-                { "with_dementia", 0.75f }
-                }),
-            new LogicGaysPlaceableArea("HEAT", 0.28f, 0.28f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "buffalo", 2.0f },
-                { "cheeseballs", 3.0f }
-                }),
-            new LogicGaysPlaceableArea("I'LL", 0.1f, 0.29f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "can_you", 1.0f },
-                { "penny", 1.0f }
-                }),
-            new LogicGaysPlaceableArea("LASAGNA", 0.07f, 0.48f, new Dictionary<string, float> {
-                { "", 0.0f },
-                { "applecrackerlasagna", 0.5f },
-                { "buffalo", 2.0f },
-                { "cheeseballs", 3.0f },
-                { "depression_starts", 2.0f },
-                { "mario_new", 1.0f },
-                { "mario_old", 1.0f },
-                { "penny", 1.0f },
-                { "samson", 1.0f }
-                }),
-            
+        new LogicGaysPlaceableArea("free space above text", 0.033f, 0.033f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "can_you", 1.0f },
+            { "nik_l_nip", 0.5f },
+            { "peter_old", 0.2f }
+        }),
+        new LogicGaysPlaceableArea("Benson's face", 0.6f, 0.08f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "benson20", 0.67f },
+            { "corrupt", 3.0f },
+            { "craig", 1.75f },
+            { "steamhappy", 1.5f },
+            { "willoff", 1.5f }
+        }),
+        new LogicGaysPlaceableArea("I'LL", 0.1f, 0.29f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "can_you", 1.0f },
+            { "penny", 1.0f }
+        }),
+        new LogicGaysPlaceableArea("HEAT", 0.28f, 0.28f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "buffalo", 2.0f },
+            { "cheeseballs", 3.0f }
+        }),
+        new LogicGaysPlaceableArea("LASAGNA", 0.07f, 0.48f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "applecrackerlasagna", 0.5f },
+            { "buffalo", 2.0f },
+            { "cheeseballs", 3.0f },
+            { "depression_starts", 2.0f },
+            { "mario_new", 1.0f },
+            { "mario_old", 1.0f },
+            { "penny", 1.0f },
+            { "samson", 1.0f }
+        }),
+        new LogicGaysPlaceableArea("free space below text", 0.1f, 0.6f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "nik_l_nip", 0.5f },
+            { "peter_old", 0.2f },
+            { "with_dementia", 0.75f }
+        }),
+        new LogicGaysPlaceableArea("bottom left corner", 0.017f, 0.9f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "buffalo", 1.3f },
+            { "cheeseballs", 2.0f },
+            { "samson", 0.8f }
+            }),
+        new LogicGaysPlaceableArea("bottom right corner", 0.63f, 0.9f, new Dictionary<string, float> {
+            { "", 0.0f },
+            { "buffalo", 1.2f },
+            { "cheeseballs", 2.0f },
+            { "groundhog_day", 0.25f },
+            { "timcord", 1.0f }
+            })
         });
 
     private Dictionary<string, LogicGaysComponent> sludgeComponents = new Dictionary<string, LogicGaysComponent> {
@@ -281,12 +282,72 @@ public sealed class LogicGays : ModdedModule
         sludgeComponents["timcord"].Texture = texture_timcord;
         sludgeComponents["willoff"].Texture = texture_willoff;
         sludgeComponents["with_dementia"].Texture = texture_with_dementia;
-        GenerateComponent(sludgeComponents["nik_l_nip"], "free space above text", sludge_base);
-        GenerateComponent(sludgeComponents["peter_old"], "free space below text", sludge_base);
+        GenerateAllComponents(seed);
     }
 
-	void GenerateAllComponents(ulong seed) {
-		int componentCount = (seed % 3) + 4;
+	void GenerateAllComponents(ulong seed)
+    {
+        ulong i = 1UL;
+        List<string> allChosenComponents = new List<string>();
+        foreach (LogicGaysPlaceableArea area in sludge_base.PlaceableAreas)
+        {
+            List<string> keys = new List<string>(area.PossibleComponents.Keys);
+            area.ChosenComponent = keys[(int)(((seed * 5UL) + (i * 11UL)) % (ulong)keys.Count)];
+            while (area.ChosenComponent != string.Empty && allChosenComponents.Contains(area.ChosenComponent))
+            {
+                area.ChosenComponent = keys[(int)(((seed * 9UL) + (i * 13UL)) % (ulong)keys.Count)];
+                i++;
+            }
+
+            if (area.ChosenComponent != string.Empty)
+            {
+                allChosenComponents.Add(area.ChosenComponent);
+            }
+
+            i++;
+        }
+
+        foreach (string area in sludge_base.PlaceableAreas.Select(x => x.ChosenComponent))
+        {
+            if (area != string.Empty && sludgeComponents[area].PlaceableAreas.Length > 0)
+            {
+                var comp = sludgeComponents[area];
+                foreach (LogicGaysPlaceableArea area2 in comp.PlaceableAreas)
+                {
+                    List<string> keys2 = new List<string>(area2.PossibleComponents.Keys);
+                    area2.ChosenComponent = keys2[(int)(((seed * 17UL) + (i * 19UL)) % (ulong)keys2.Count)];
+                    while (area2.ChosenComponent != string.Empty && allChosenComponents.Contains(area2.ChosenComponent))
+                    {
+                        area2.ChosenComponent = keys2[(int)(((seed * 23UL) + (i * 29UL)) % (ulong)keys2.Count)];
+                        i++;
+                    }
+
+                    if (area2.ChosenComponent != string.Empty)
+                    {
+                        allChosenComponents.Add(area2.ChosenComponent);
+                    }
+                    i++;
+                }
+            }
+        }
+        
+        foreach (LogicGaysPlaceableArea area in sludge_base.PlaceableAreas.Where(x => x.ChosenComponent != string.Empty))
+        {
+            GenerateComponent(sludgeComponents[area.ChosenComponent], area.AreaName, sludge_base);
+        }
+
+        foreach (string component in sludge_base.PlaceableAreas.Select(x => x.ChosenComponent)
+                     .Where(x => x != string.Empty))
+        {
+            foreach (LogicGaysPlaceableArea area in sludgeComponents[component].PlaceableAreas)
+            {
+                if (area.ChosenComponent != string.Empty)
+                {
+                    GenerateComponent(sludgeComponents[area.ChosenComponent], area.AreaName,
+                        sludgeComponents[component]);
+                }
+            }
+        }
 	}
 
     void GenerateComponent(LogicGaysComponent component, string chosenLocation, LogicGaysComponent parent) {
@@ -302,6 +363,8 @@ public sealed class LogicGays : ModdedModule
         
         float leftEdge = (scale * component.Texture.width - parent.Texture.width) / (2.0f * parent.Texture.width);
         float topEdge = (parent.Texture.height - scale * component.Texture.height) / (2.0f * parent.Texture.height);
-        component.Area.transform.localPosition = new Vector3(leftEdge + area.RelativeX, topEdge - area.RelativeY, -0.001f);
+        component.Area.transform.localPosition = new Vector3(leftEdge + area.RelativeX, topEdge - area.RelativeY, height);
+        height -= 0.001f;
+        Log("{0} over {1} of {2}", component.Name, chosenLocation, parent.Name);
     }
 }
