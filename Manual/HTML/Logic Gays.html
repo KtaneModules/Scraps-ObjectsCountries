@@ -1084,15 +1084,12 @@
             area.possible_components = [null];
             for (var [component2, data2] of Object.entries(sludgeComponents)) {
               if (Object.keys(data2.positions).includes(component) && Object.keys(data2.positions[component]).includes(area_name)) {
-                area.possible_components.push({"component": component2, "scale": data2.positions[component][area_name]});
+                area.possible_components.push(component2);
               }
             }
           }
         }
       }
-
-    console.log(sludge_base);
-      console.log(sludgeComponents);
 
       const componentCount = ((seed * 7n) % 3n) + 4n;
 

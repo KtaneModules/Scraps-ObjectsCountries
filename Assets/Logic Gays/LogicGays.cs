@@ -285,6 +285,10 @@ public sealed class LogicGays : ModdedModule
         GenerateComponent(sludgeComponents["peter_old"], "free space below text", sludge_base);
     }
 
+	void GenerateAllComponents(ulong seed) {
+		int componentCount = (seed % 3) + 4;
+	}
+
     void GenerateComponent(LogicGaysComponent component, string chosenLocation, LogicGaysComponent parent) {
         string name = component.Texture.name;
         LogicGaysPlaceableArea area = parent.PlaceableAreas.First(x => x.AreaName == chosenLocation);
