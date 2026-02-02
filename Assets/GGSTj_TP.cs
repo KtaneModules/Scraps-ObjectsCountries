@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Wawa.Extensions;
-using Wawa.TwitchPlays;
-using Wawa.TwitchPlays.Domains;
+using wawa.Extensions;
+using wawa.TwitchPlays;
+using wawa.TwitchPlays.Domains;
 
 public class GGSTj_TP : Twitch<GGSTjukebox>
 {

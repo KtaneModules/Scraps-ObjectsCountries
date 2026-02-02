@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
-using Wawa.Extensions;
-using Wawa.Modules;
+using wawa.Extensions;
+using wawa.Modules;
 
 public class GGSTjukebox : ModdedModule
 {

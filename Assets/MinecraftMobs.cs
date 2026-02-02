@@ -4,8 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Wawa.Modules;
-using Wawa.Extensions;
+using wawa.Modules;
+using wawa.Extensions;
 
 public class MinecraftMobs : ModdedModule
 {

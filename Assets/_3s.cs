@@ -1,5 +1,5 @@
-using Wawa.Extensions;
-using Wawa.Modules;
+using wawa.Extensions;
+using wawa.Modules;
 using System;
 using System.Collections;
 using System.Collections.Generic;

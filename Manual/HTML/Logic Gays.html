@@ -57,9 +57,18 @@
                 <canvas id="sludgeResult" width="600" height="600">
                 </canvas>
                 <form id="sludgeForm" style="margin-top: 10px;">
-                    <label for="seed">Seed (decimal base):</label>
-                    <input type="number" id="seed" name="seed" min="0" max="18446744073709551615" />
-                    <input type="submit" value="Generate Sludge">
+                  <label for="seed">Seed:</label>
+                  <input type="text" id="seed" name="seed" spellcheck="false" minlength="1" maxlength="20" />
+                  <label>Base:</label>
+                  <input type="radio" id="binary" name="base" value="2" />
+                  <label for="binary">Binary</label>
+                  <input type="radio" id="octal" name="base" value="8" />
+                  <label for="octal">Octal</label>
+                  <input type="radio" id="decimal" name="base" value="10" checked />
+                  <label for="decimal">Decimal</label>
+                  <input type="radio" id="hexadecimal" name="base" value="16" />
+                  <label for="hexadecimal">Hexadecimal</label>
+                  <input type="submit" value="Generate Sludge">
                 </form>
                 <ol id="sludgeInstructions">
                 </ol>
@@ -69,10 +78,10 @@
         <div class="page page-bg-03">
             <div class="page-header">
                 <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Logic Gays</span>
+                <span class="page-header-section-title">Appendix SRR34L</span>
             </div>
             <div class="page-content">
-            <h3>Normal Timcord Lookup Table</h3>
+            <h2>Appendix SRR34L: Normal Timcord Lookup Table</h2>
             <p>All users involved in the screenshots displayed have given explicit permission for their likenesses and these moments to be used in this module.</p>
             <table>
               <thead>
@@ -168,6 +177,42 @@
   ];
   document.getElementsByClassName('flavour-text')[0].innerHTML = "ℹ️ " + flavorTexts[(Math.random() * flavorTexts.length) | 0];
 
+  
+  const bases = {
+    "2":  { allowed: "01", limit: 64, prefix: "0b", label: "Binary", size: "" },
+    "8":  { allowed: "01234567", limit: 22, prefix: "0o", label: "Octal" },
+    "10": { allowed: "0123456789", limit: 20, prefix: "", label: "Decimal" },
+    "16": { allowed: "0123456789abcdefABCDEF", limit: 16, prefix: "0x", label: "Hexadecimal" }
+  };
+  
+  var chosenBase = "";
+  
+  var chosenBaseNumber = 10;
+  
+  $(document).ready(function() {
+
+    var $input = $("#seed");
+
+    $("input[name=\"base\"]").on("change", function() {
+      const val = $(this).val();
+      const config = bases[val];
+      const regex = new RegExp(`[^${config.allowed}]`, "g");
+      var cleanValue = $input.val().replace(regex, "");
+      cleanValue = cleanValue.substring(0, config.limit);
+      $input.val(cleanValue);
+      $input.attr("maxlength", config.limit);
+      chosenBase = config.prefix;
+      chosenBaseNumber = parseInt(val);
+    });
+    
+    $input.on("input", function() {
+      const selectedBase = $("input[name=\"base\"]:checked").val();
+      const config = bases[selectedBase];
+      const regex = new RegExp(`[^${config.allowed}]`, "g");
+      const cleanValue = $(this).val().replace(regex, "");
+      $(this).val(cleanValue);
+    });
+  });
   const normalTimcordScreenshots = [
       {
           "id": 1168718537200783360n,
@@ -701,10 +746,10 @@
 
   const pageTemplate = `<div class="page-header">
                 <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
-                <span class="page-header-section-title">Logic Gays</span>
+                <span class="page-header-section-title">Appendix SRR34L</span>
             </div>
             <div class="page-content">
-            <h4>Normal Timcord Lookup Table (cont.)</h4>
+            <h3>Appendix SRR34L: Normal Timcord Lookup Table (continued)</h3>
             <table>
               <thead>
                 <tr>
@@ -768,7 +813,18 @@
 
       ctx.drawImage(img, 0, 0);
       event.preventDefault();
-      const seed = BigInt(event.target.seed.value);
+      
+      const max = 18446744073709551616n;
+
+      var seed = BigInt(chosenBase + event.target.seed.value);
+      
+      if (seed > (max - 1n)) {
+        document.getElementById("seed").setCustomValidity(`Please select a value that is no more than ${chosenBase}${(max - 1n).toString(chosenBaseNumber).toUpperCase()}.`);
+        document.getElementById("seed").reportValidity();
+        document.getElementById("seed").setCustomValidity("");
+        return;
+      }
+      
       const sludge_base = {
             "name": "Base",
             "placeable_areas": {
@@ -1093,13 +1149,10 @@
 
       var chosenComponents = {"sludge_base": {}};
       
-      const max = 18446744073709551616n;
-      
       var i = 1n;
       
       for (var [area_name, area] of Object.entries(sludge_base.placeable_areas)) {
         var component = area.possible_components[((((seed * 5n) % max) + ((i * 11n) % max)) % max) % BigInt(area.possible_components.length)];
-        console.log(component);
         while (component !== null && Object.values(chosenComponents.sludge_base).includes(component)) {
           component = area.possible_components[((((seed * 9n) % max) + ((i * 13n) % max)) % max) % BigInt(area.possible_components.length)];
           i++;

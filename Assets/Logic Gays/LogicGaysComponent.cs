@@ -14,4 +14,13 @@ public class LogicGaysComponent
         this.Area = area;
         this.Texture = texture;
     }
+
+    public static bool operator==(LogicGaysComponent first, LogicGaysComponent second) {
+        return first.Name == second.Name;
+    }
+
+    public static bool operator!=(LogicGaysComponent first, LogicGaysComponent second) {
+        return first.Name != second.Name;
+    }
+
 }
