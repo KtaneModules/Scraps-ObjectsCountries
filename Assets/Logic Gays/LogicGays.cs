@@ -388,7 +388,7 @@ public sealed class LogicGays : ModdedModule
         float height = 100.0f;
         GameObject result = GameObject.CreatePrimitive(PrimitiveType.Quad);
         result.transform.parent = component.Area.transform;
-        // result.GetComponent<MeshRenderer>().material = transparent;
+        result.GetComponent<MeshRenderer>().material = transparent;
         result.transform.localRotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
         result.transform.localScale = new Vector3(width / component.Texture.width, height / component.Texture.height, 1.0f);
         result.name = component.Name + " " + chosenLocation;
@@ -413,6 +413,8 @@ public sealed class LogicGays : ModdedModule
 
         var highlightObj = highlight.AddComponent<KMHighlightable>();
 
+        highlightObj.HighlightScale = new Vector3(1.0f, 1.0f, 1.0f);
+
         selectable.Parent = this.GetComponent<KMSelectable>();
 
         this.GetComponent<KMSelectable>().Children[selectableIndex] = selectable;
@@ -420,10 +422,6 @@ public sealed class LogicGays : ModdedModule
         selectableIndex++;
 
         selectable.Highlight = highlightObj;
-
-        selectable.Add(onHighlight: () => {
-            Log("Highlighting over {0}.", result.name);
-        });
         
         return result;
     }
