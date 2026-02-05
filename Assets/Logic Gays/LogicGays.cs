@@ -348,7 +348,7 @@ public sealed class LogicGays : ModdedModule
             // GenerateComponent(sludgeComponents[area.ChosenComponent], area.AreaName, sludge_base);
         }
         
-        // this.GetComponent<KMSelectable>().Notify();
+        this.GetComponent<KMSelectable>().Notify();
 
         foreach (string component in sludge_base.PlaceableAreas.Select(x => x.ChosenComponent)
                      .Where(x => x != string.Empty))
@@ -388,7 +388,7 @@ public sealed class LogicGays : ModdedModule
         float height = 100.0f;
         GameObject result = GameObject.CreatePrimitive(PrimitiveType.Quad);
         result.transform.parent = component.Area.transform;
-        result.GetComponent<MeshRenderer>().material = transparent;
+        // result.GetComponent<MeshRenderer>().material = transparent;
         result.transform.localRotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
         result.transform.localScale = new Vector3(width / component.Texture.width, height / component.Texture.height, 1.0f);
         result.name = component.Name + " " + chosenLocation;
@@ -397,19 +397,21 @@ public sealed class LogicGays : ModdedModule
         float topEdge = (component.Texture.height - height) / (2.0f * component.Texture.height);
         result.transform.localPosition = new Vector3(leftEdge + area.RelativeX, topEdge - area.RelativeY, -0.001f);
 
-        KMSelectable selectable = result.AddComponent<KMSelectable>() as KMSelectable;
+        var selectable = result.AddComponent<KMSelectable>();
+        selectable.Children = new KMSelectable[]{};
+        selectable.SelectableColliders = new Collider[]{};
 
-        GameObject highlight = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        GameObject highlight = GameObject.CreatePrimitive(PrimitiveType.Cube);
 
         highlight.transform.parent = result.transform;
-        highlight.transform.localPosition = Vector3.zero;
+        highlight.transform.localPosition = new Vector3(0.0f, 0.0f, -0.01f);
         highlight.transform.localRotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-        highlight.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
+        highlight.transform.localScale = new Vector3(1.2f, 1.2f, 0.01f);
         highlight.name = result.name + " HL";
 
         highlight.GetComponent<MeshRenderer>().enabled = false;
 
-        KMHighlightable highlightObj = highlight.AddComponent<KMHighlightable>() as KMHighlightable;
+        var highlightObj = highlight.AddComponent<KMHighlightable>();
 
         selectable.Parent = this.GetComponent<KMSelectable>();
 
@@ -418,6 +420,10 @@ public sealed class LogicGays : ModdedModule
         selectableIndex++;
 
         selectable.Highlight = highlightObj;
+
+        selectable.Add(onHighlight: () => {
+            Log("Highlighting over {0}.", result.name);
+        });
         
         return result;
     }
