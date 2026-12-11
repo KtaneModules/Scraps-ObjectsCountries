@@ -11,14 +11,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 615501dbe4f3fe94fbf4b564abb10237, type: 3}
   m_Name: ModConfig
   m_EditorClassIdentifier: 
-  id: obj-scraps
+  id: vice-scraps
   title: Scraps
   author: ObjectsCountries
-  description: "Old modules I'm only now resurrecting, all bundled into one workshop
-    item.\n\nContains:\n\n[list]\n    [*]3rd Strike ([url=ktane.timwi.de/HTML/3rd%20Strike.html]Manual[/url])\n
-    \   [*]Bro Says ([url=ktane.timwi.de/HTML/Bro%20Says.html]Manual[/url])\n    [*]The
-    Guilty Gear Strive Jukebox([url=ktane.timwi.de/HTML/The%20Guilty%20Gear%20Strive%20Jukebox.html]Manual[/url])\n[/list]"
+  description: "old modules i've let sit for anywhere from 1-8 years\n\ncontains:\n\n[list]\n
+    \   [*][s]3rd Strike (3rdstrike) ([url=ktane.timwi.de/HTML/3rd%20Strike.html]Manual[/url])[/s]\n
+    \   [*]Bro Says (brosays) ([url=ktane.timwi.de/HTML/Bro%20Says.html]Manual[/url])\n
+    \   [*][s]The Guilty Gear Strive Jukebox (GGSTjukebox) ([url=ktane.timwi.de/HTML/The%20Guilty%20Gear%20Strive%20Jukebox.html]Manual[/url])[/s]\n
+    \   [*][s]Logic Gays (logicgays) ([url=ktane.timwi.de/HTML/Logic%20Gays.html]Manual[/url])[/s]\n
+    \   [*][s]Minecraft Mobs (minecraftmobs) ([url=ktane.timwi.de/HTML/Minecraft%20Mobs.html]Manual[/url])[/s]\n
+    \   [*][s]Obama Module (obama) ([url=ktane.timwi.de/HTML/Obama%20Module.html]Manual[/url])[/s]\n
+    \   [*][s]Simon Scavenges (simonscavenges) ([url=ktane.timwi.de/HTML/Simon%20Scavenges.html]Manual[/url])[/s]\n
+    \   [*][s]Small Code (smallcode) ([url=ktane.timwi.de/HTML/Small%20Code.html]Manual[/url])[/s]\n
+    \   [*][s]Swag Module (moduleepicswag) ([url=ktane.timwi.de/HTML/Swag%20Module.html]Manual[/url])[/s]\n[/list]"
   version: 1
-  outputFolder: /home/kasra/.local/share/Steam/steamapps/common/Keep Talking and Nobody
+  outputFolder: /home/vice/.local/share/Steam/steamapps/common/Keep Talking and Nobody
     Explodes/mods
   previewImage: {fileID: 0}
