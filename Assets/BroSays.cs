@@ -65,6 +65,9 @@ public class BroSays : ModdedModule
             {
                 button.AddInteractionPunch(.5f);
                 StopAllCoroutines();
+                for (int i = 0; i < 4; i++) {
+                    buttons[i].GetComponent<MeshRenderer>().material = colorsDark[i];
+                }
                 if (Status.IsSolved)
                 {
                     return;

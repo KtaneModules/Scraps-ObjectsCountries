@@ -630,6 +630,10 @@ Prefab:
       propertyPath: m_RootOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1898497600503560, guid: aa2120d124e9c467da2535e8d1f2da52, type: 2}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: aa2120d124e9c467da2535e8d1f2da52, type: 2}
   m_IsPrefabParent: 0
@@ -674,7 +678,7 @@ Prefab:
       objectReference: {fileID: 0}
     - target: {fileID: 1895934484183336, guid: 7851d4299d6c445b9966a3fbde060a0e, type: 2}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 7851d4299d6c445b9966a3fbde060a0e, type: 2}
